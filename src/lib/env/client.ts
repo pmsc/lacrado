@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import { normalizeSupabaseUrl } from './normalize'
+
 /**
  * Variáveis públicas (expostas ao browser). Têm de ser referenciadas literalmente
  * (`process.env.NEXT_PUBLIC_X`) para o Next.js as substituir no build.
@@ -16,12 +18,8 @@ const clientSchema = z.object({
     .trim()
     .min(1)
     .regex(/^[a-z0-9.-]+(:\d+)?$/, 'Só o host (sem protocolo nem caminho)'),
-  // Tolera espaços e barra final colados por engano no painel da Vercel.
-  NEXT_PUBLIC_SUPABASE_URL: z
-    .string()
-    .trim()
-    .transform((v) => v.replace(/\/+$/, ''))
-    .pipe(z.url()),
+  // Tolera espaços e caminhos colados por engano (ex.: `…supabase.co/rest/v1/`).
+  NEXT_PUBLIC_SUPABASE_URL: z.string().trim().pipe(z.url()).transform(normalizeSupabaseUrl),
   /** Chave pública do Supabase: `sb_publishable_…` (nova) ou a chave `anon` (legada). */
   NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().trim().min(20),
 })

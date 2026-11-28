@@ -241,3 +241,66 @@ Diferenças em relação à proposta da especificação, e porquê:
   O seed de teste nunca é aplicado em produção.
 - Nota sobre o único projeto Supabase: os previews da Vercel de um PR com migrations novas
   só funcionam por completo depois do merge (o schema de produção só muda nesse momento).
+
+## Fase 2 — Motor de convites
+
+### Marca
+
+Direção visual **A · Lacre** (papel creme, vermelho-lacre, Cormorant Garamond + Inter), escolhida
+entre três propostas guardadas em `docs/brand/`. Aplicada ao backoffice (`globals.css`,
+`lib/brand-fonts.ts`), ao selo/logótipo (`components/brand/seal.tsx`) e ao tema `lacrado-classico`.
+
+### Rotas e cache
+
+- O proxy reescreve `slug.lacrado.pt/<rest>` e `/c/<slug>/<rest>` para
+  `/sites/<slug>/<língua>/<rest>`; sem língua no caminho usa-se `pt` (`/en` para inglês).
+  O admin fica em `/sites/<slug>/admin`. A root layout dos convites está em `[slug]/[lang]`,
+  para o `<html lang>` corresponder à língua.
+- A página lê o convite com `getPublicEvent(slug)` (`features/events/public.ts`):
+  RPC `get_public_event` com a service role, dentro de `'use cache'` com `cacheTag('event:<slug>')`
+  (`cacheLife('hours')`; um slug inexistente só fica em cache uns minutos). O Studio (Fase 4)
+  invalida com `updateTag(eventCacheTag(slug))`. Depois da primeira visita a página fica estática.
+- Convites com password: a RPC devolve só `{ locked: true }` à versão em cache. A password é
+  validada por uma Server Action (com rate limit) e guardada **encriptada** (AES-256-GCM, chave
+  `SITE_COOKIE_SECRET` ou derivada da chave secreta) num cookie httpOnly; em cada visita o
+  servidor volta a chamar a RPC com a password (fora da cache). Mudar a password invalida os
+  acessos antigos. Nada do conteúdo protegido entra em cache partilhada.
+- `X-Robots-Tag: noindex` em todas as respostas dos convites (proxy) e `robots` noindex no HTML.
+
+### Blocos (`src/features/blocks/`)
+
+- `schema.ts`: os 16 tipos e o formato das instâncias `{ id, type, visible, props }`.
+- `props.ts`: schema Zod do conteúdo de cada bloco + campos do editor (formato FieldSchema).
+  As props são todas opcionais: por omissão os blocos leem `events.details` (dados do tipo
+  de evento); as props sobrepõem títulos/textos ou dão conteúdo a blocos sem campo próprio.
+- `registry.tsx` junta schema, campos e componente; `renderer.tsx` desenha os blocos por ordem,
+  salta os escondidos e os inválidos (com aviso no log) sem derrubar a página.
+- Textos podem ser simples ou traduzidos (`{ pt, en }`) — `resolveText` escolhe a língua.
+- `form` mostra o cartão do formulário e o prazo; os campos e o envio chegam na Fase 3.
+
+### Temas (`src/features/themes/`)
+
+- `css.ts`: tokens → CSS variables (`--c-*`, `--theme-*`) no elemento `.invite`; a cor do texto
+  dos botões é calculada (`readableOn`). `src/styles/invite.css` usa só estas variáveis.
+- `fonts.ts`: as 13 fontes do catálogo via `next/font/google` (alojadas no site, `preload: false`);
+  só as do tema do convite ficam ativas, por isso o browser só descarrega essas.
+- Contraste AA dos temas do catálogo verificado num teste (`tests/unit/theme-catalog.test.ts`).
+- Animações: abertura (selo/envelope) uma vez por sessão e entrada das secções ao fazer scroll;
+  desligadas com `prefers-reduced-motion`; sem JavaScript o convite aparece completo.
+
+### Extras
+
+- `.ics` em `/api/ics/<slug>?lang=` e link do Google Calendar (`lib/calendar/ics.ts`).
+- Google Maps / Waze e mapa do OpenStreetMap só depois de um clique (sem chave, sem pedidos a
+  terceiros antes disso) — `lib/maps.ts`.
+- Imagem de partilha em `/api/og/<slug>` (`next/og`), com os nomes, a data e as cores do tema;
+  convites com password mostram uma imagem genérica.
+- "Evento terminado" (depois do fim, ou 12 h depois do início) e "RSVP fechado" (depois do
+  prazo ou com o convite em `closed`) são calculados no browser, para a página ficar em cache.
+
+### Demos e qualidade
+
+- Migration de dados `*_demo_events.sql`: 7 convites fictícios (um por tema), também em produção.
+- `pnpm lighthouse` (e no CI) exige ≥ 90 em telemóvel nas categorias desempenho,
+  acessibilidade, boas práticas e SEO (sem a auditoria de indexação: os convites são noindex).
+- e2e em `tests/e2e/invites.spec.ts`: abertura, blocos, línguas, subdomínio, password, .ics, OG, 404.

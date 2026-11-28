@@ -22,7 +22,8 @@
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
     "db:types": "supabase gen types typescript --local --schema public > src/types/database.ts",
-    "test:integration": "vitest run --config vitest.integration.config.mts"
+    "test:integration": "vitest run --config vitest.integration.config.mts",
+    "owner:promote": "node --env-file-if-exists=.env.local scripts/promote-owner.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

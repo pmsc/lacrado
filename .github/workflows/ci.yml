@@ -12,21 +12,16 @@ concurrency:
 permissions:
   contents: read
 
-# Valores fictícios só para o build e os testes (nada aqui é secreto).
-# O Supabase "real" não é necessário nesta fase: a hello page mostra "sem ligação".
 env:
   NEXT_TELEMETRY_DISABLED: '1'
   NEXT_PUBLIC_SITE_URL: http://localhost:3000
   NEXT_PUBLIC_ROOT_DOMAIN: localhost:3000
-  NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
-  NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_ci_placeholder_key
-  SUPABASE_SERVICE_ROLE_KEY: sb_secret_ci_placeholder_key
 
 jobs:
-  app:
-    name: Lint, tipos, testes e build
+  ci:
+    name: Lint, tipos, testes, BD e build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
 
@@ -52,6 +47,34 @@ jobs:
       - name: Testes unitários
         run: pnpm test
 
+      # ── Base de dados: Supabase local efémero (migrations + seed de teste) ──
+      - name: Arrancar o Supabase local
+        run: pnpm db:start
+
+      - name: Variáveis do Supabase local
+        run: |
+          eval "$(pnpm exec supabase status -o env)"
+          {
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
+            echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$PUBLISHABLE_KEY"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SECRET_KEY"
+            echo "MAILPIT_URL=$MAILPIT_URL"
+          } >> "$GITHUB_ENV"
+
+      - name: Testes de RLS (pgTAP)
+        run: pnpm db:test
+
+      - name: Tipos da BD atualizados
+        run: |
+          pnpm db:types
+          git diff --exit-code src/types/database.ts || {
+            echo "::error::src/types/database.ts está desatualizado. Corra 'pnpm db:types' e faça commit."
+            exit 1
+          }
+
+      - name: Testes de integração (RLS com sessões reais)
+        run: pnpm test:integration
+
       - name: Build
         run: pnpm build
 
@@ -60,6 +83,8 @@ jobs:
 
       - name: Testes e2e
         run: pnpm test:e2e
+        env:
+          E2E_SUPABASE: '1'
 
       - name: Relatório do Playwright
         if: failure()

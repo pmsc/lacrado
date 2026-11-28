@@ -16,6 +16,7 @@ import { bcp47 } from './format'
 import { EndedNotice } from './ended-notice'
 import { LanguageSwitcher } from './language-switcher'
 import { PasswordForm } from './password-form'
+import { RevealOnScroll } from './reveal'
 
 const ENDED_AFTER_START_MS = 12 * 60 * 60 * 1000
 
@@ -56,6 +57,7 @@ export async function InviteView({ event, lang }: { event: PublicEvent; lang: st
         <main id="conteudo">
           <PageRenderer ctx={ctx} />
         </main>
+        <RevealOnScroll />
       </div>
     </>
   )

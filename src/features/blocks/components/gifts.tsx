@@ -27,16 +27,16 @@ export function GiftsBlock({ id, props, ctx }: BlockComponentProps<BlockProps<'g
       {rows.length > 0 ? (
         <dl className="card mx-auto mt-8 max-w-md divide-y divide-[color:var(--c-accent)] p-2 text-left">
           {rows.map((row) => (
-            <div key={row.label} className="flex flex-wrap items-center justify-between gap-3 p-4">
-              <div>
-                <dt className="text-sm tracking-widest text-muted uppercase">{row.label}</dt>
-                <dd className="font-mono text-base break-all">{row.value}</dd>
-              </div>
-              <CopyButton
-                value={row.value}
-                label={ctx.t('gifts.copy')}
-                done={ctx.t('gifts.copied')}
-              />
+            <div key={row.label} className="p-4">
+              <dt className="text-sm tracking-widest text-muted uppercase">{row.label}</dt>
+              <dd className="mt-1 flex flex-wrap items-center justify-between gap-3">
+                <span className="font-mono text-base break-all">{row.value}</span>
+                <CopyButton
+                  value={row.value}
+                  label={ctx.t('gifts.copy')}
+                  done={ctx.t('gifts.copied')}
+                />
+              </dd>
             </div>
           ))}
         </dl>

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { Suspense } from 'react'
 
-import { eventHeadline, mainLocation } from '@/features/blocks/components/hero'
+import { eventHeadline, mainLocation } from '@/features/blocks/headline'
 import { getPublicEvent } from '@/features/events/public'
 import { buildBlockContext, effectiveLocale, uiLocale } from '@/features/invite/context'
 import { bcp47, formatShortDate } from '@/features/invite/format'

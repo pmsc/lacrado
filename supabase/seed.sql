@@ -60,7 +60,8 @@ values
     (select id from public.event_types where slug = 'personalizado'),
     (select id from public.themes where slug = 'lacrado-classico'),
     'published', (select id from public.packages where slug = 'exclusivo'), array['pt'], 'pt',
-    '2027-01-10 20:00+00', null, '{"title":"Jantar secreto"}', '[]');
+    '2027-01-10 20:00+00', null, '{"title":"Jantar secreto"}',
+    '[{"id":"capa","type":"hero","visible":true,"props":{"kicker":"Só para convidados"}}]');
 
 insert into public.event_members (event_id, user_id, role) values
   ('10000000-0000-4000-a000-00000000000a', '00000000-0000-4000-a000-000000000002', 'host'),

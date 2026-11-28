@@ -14,11 +14,13 @@ import {
   Quicksand,
 } from 'next/font/google'
 
+import type { ThemeFontFamily } from './font-families'
+
 /**
  * Fontes (Google Fonts, licença livre) disponíveis para os temas dos convites.
  * O next/font aloja-as no próprio site (sem pedidos ao Google em runtime).
  * `preload: false`: o browser só descarrega as que o tema do convite usa.
- * Para juntar uma fonte ao catálogo: declarar aqui e acrescentar ao mapa abaixo.
+ * Para juntar uma fonte ao catálogo: acrescentá-la a font-families.ts e declará-la aqui.
  */
 // O next/font exige opções literais em cada chamada (não aceita objetos partilhados).
 const cormorantGaramond = Cormorant_Garamond({
@@ -124,9 +126,7 @@ const FONTS = {
   'DM Sans': [dmSans, '--ff-dm-sans'],
   Jost: [jost, '--ff-jost'],
   Nunito: [nunito, '--ff-nunito'],
-} as const
-
-export const AVAILABLE_FONTS = Object.keys(FONTS)
+} as const satisfies Record<ThemeFontFamily, readonly [{ variable: string }, string]>
 
 type Family = keyof typeof FONTS
 

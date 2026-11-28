@@ -1,7 +1,7 @@
 import type { CalendarEvent } from '@/lib/calendar/ics'
 
 import type { BlockContext } from '../context'
-import { eventHeadline, mainLocation } from './hero'
+import { eventHeadline, mainLocation } from '../headline'
 
 /** Dados de calendário de um convite (usados pelo bloco e pela rota .ics). */
 export function calendarEventFor(ctx: BlockContext): CalendarEvent | null {

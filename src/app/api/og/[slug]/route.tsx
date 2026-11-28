@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 
 import { SEAL_PATH } from '@/components/brand/seal'
-import { eventHeadline, mainLocation } from '@/features/blocks/components/hero'
+import { eventHeadline, mainLocation } from '@/features/blocks/headline'
 import { getPublicEvent } from '@/features/events/public'
 import { readableOn } from '@/features/themes/css'
 import { buildBlockContext, effectiveLocale, FALLBACK_TOKENS } from '@/features/invite/context'
@@ -88,7 +88,10 @@ export async function GET(request: Request, { params }: RouteContext<'/api/og/[s
   const place = mainLocation(ctx)
   const date = event.starts_at ? formatShortDate(event.starts_at, locale, event.timezone) : ''
   const subtitle = [date, place?.name].filter(Boolean).join(' · ')
-  const headingFont = await loadFont(fonts.heading, title)
+  const [headingFont, bodyFont] = await Promise.all([
+    loadFont(fonts.heading, title),
+    subtitle ? loadFont(fonts.body, subtitle) : null,
+  ])
 
   return new ImageResponse(
     <div
@@ -126,7 +129,16 @@ export async function GET(request: Request, { params }: RouteContext<'/api/og/[s
           {title}
         </div>
         {subtitle ? (
-          <div style={{ display: 'flex', fontSize: 36, color: colors.muted }}>{subtitle}</div>
+          <div
+            style={{
+              display: 'flex',
+              fontSize: 36,
+              color: colors.muted,
+              fontFamily: bodyFont ? 'Body' : 'sans-serif',
+            }}
+          >
+            {subtitle}
+          </div>
         ) : null}
       </div>
     </div>,

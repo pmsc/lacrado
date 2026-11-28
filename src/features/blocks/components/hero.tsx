@@ -2,36 +2,10 @@ import Image from 'next/image'
 
 import { formatEventDate, formatEventTime } from '@/features/invite/format'
 
-import type { BlockComponentProps, BlockContext } from '../context'
+import type { BlockComponentProps } from '../context'
+import { eventHeadline, mainLocation } from '../headline'
 import type { BlockProps } from '../props'
 import { Ornament } from '../ui'
-import { locationSchema, readDetail } from '../values'
-
-/** Título por omissão a partir dos dados do tipo de evento. */
-export function eventHeadline(ctx: BlockContext) {
-  const d = ctx.event.details
-  const str = (k: string) => (typeof d[k] === 'string' ? (d[k] as string).trim() : '')
-  if (str('partner_1_name') && str('partner_2_name')) {
-    return `${str('partner_1_name')} & ${str('partner_2_name')}`
-  }
-  return (
-    str('celebrant_name') ||
-    str('child_name') ||
-    ctx.text(d.title) ||
-    str('company') ||
-    str('host_name') ||
-    ctx.t('meta.fallbackTitle')
-  )
-}
-
-export function mainLocation(ctx: BlockContext) {
-  const d = ctx.event.details
-  return (
-    readDetail(d, 'ceremony', locationSchema) ??
-    readDetail(d, 'venue', locationSchema) ??
-    readDetail(d, 'reception', locationSchema)
-  )
-}
 
 export function HeroBlock({ id, props, ctx }: BlockComponentProps<BlockProps<'hero'>>) {
   const { event, locale, t, text, tokens } = ctx

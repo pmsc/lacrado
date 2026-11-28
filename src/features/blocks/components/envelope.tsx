@@ -2,15 +2,8 @@ import { Seal } from '@/components/brand/seal'
 
 import type { BlockComponentProps } from '../context'
 import type { BlockProps } from '../props'
-import { eventHeadline } from './hero'
+import { eventHeadline, monogramFrom } from '../headline'
 import { Opening } from './opening.client'
-
-/** Iniciais para o monograma: "Inês & Duarte" → "ID"; "Marta" → "M". */
-export function monogramFrom(headline: string) {
-  const words = headline.split(/\s*&\s*|\s+e\s+|\s+and\s+/i).filter(Boolean)
-  const initials = words.map((w) => w.trim().charAt(0).toUpperCase()).join('')
-  return initials.slice(0, 2) || 'L'
-}
 
 export function EnvelopeBlock({ props, ctx }: BlockComponentProps<BlockProps<'envelope'>>) {
   const theme = ctx.tokens.motion.envelope

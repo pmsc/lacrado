@@ -205,13 +205,15 @@ sem mensalidade:
 
 Depois do primeiro deploy da BD (merge para a `main`):
 
-1. **Authentication → Users → Add user → Create new user**
+1. Criar o teu utilizador em **Authentication → Users → Add user → Create new user**
    ([abrir](https://supabase.com/dashboard/project/jwmxwiihajrhbujeilgi/auth/users)): o **email da tua
-   conta Supabase** (ver acima), sem password, com _Auto Confirm User_ marcado.
+   conta Supabase** (ver acima), sem password, com _Auto Confirm User_ marcado. Se já o criaste
+   antes do merge, não faz mal: a migration `*_backfill_profiles.sql` cria-lhe o perfil.
 2. Promover a owner, numa destas formas:
-   - localmente, com o `.env.local` a apontar para o projeto de produção:
-     `pnpm owner:promote <o-teu-email>`;
-   - ou no **SQL Editor**: `update public.profiles set role = 'owner' where email = '<o-teu-email>';`
+   - no **SQL Editor**: `update public.profiles set role = 'owner' where email = '<o-teu-email>';`
+     (deve responder "1 row affected");
+   - ou localmente, com o `.env.local` a apontar para o projeto de produção:
+     `pnpm owner:promote <o-teu-email>`.
 3. Entrar em `https://lacrado-dusky.vercel.app/studio`: pede o acesso e carrega no link do email.
 
 ## Deploy (Vercel)

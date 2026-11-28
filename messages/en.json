@@ -33,7 +33,7 @@
     "emailPlaceholder": "name@example.com",
     "sendCode": "Get access code",
     "sending": "Sending…",
-    "codeSent": "If this email has access, you have just received a 6-digit code and a sign-in link. Please check your spam folder too.",
+    "codeSent": "If this email has access, you have just received an email to sign in: click the link or, if the email includes a 6-digit code, enter it below. Please check your spam folder too.",
     "codeLabel": "6-digit code",
     "verify": "Sign in",
     "verifying": "Checking…",

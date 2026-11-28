@@ -33,7 +33,7 @@
     "emailPlaceholder": "nome@exemplo.pt",
     "sendCode": "Receber código de acesso",
     "sending": "A enviar…",
-    "codeSent": "Se este email tiver acesso, acabou de receber um código de 6 dígitos e um link para entrar. Verifique também o spam.",
+    "codeSent": "Se este email tiver acesso, acabou de receber um email para entrar: carregue no link ou, se o email trouxer um código de 6 dígitos, escreva-o abaixo. Verifique também o spam.",
     "codeLabel": "Código de 6 dígitos",
     "verify": "Entrar",
     "verifying": "A verificar…",

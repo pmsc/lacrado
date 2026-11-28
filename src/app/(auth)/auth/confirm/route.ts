@@ -15,25 +15,37 @@ const OTP_TYPES: EmailOtpType[] = [
 ]
 
 /**
- * Destino do link mágico dos emails: `/auth/confirm?token_hash=…&type=email`.
+ * Destino do link mágico dos emails. Aceita os dois formatos:
+ *  - `?token_hash=…&type=email` — templates próprios (supabase/templates/, com código);
+ *  - `?code=…` — template por defeito do Supabase ({{ .ConfirmationURL }}): o link passa
+ *    pelo /auth/v1/verify do Supabase e volta com um código PKCE, trocado aqui pela sessão
+ *    (o "code verifier" ficou num cookie quando o email foi pedido, no mesmo browser).
  * Funciona em qualquer host (o proxy deixa passar /auth/confirm), por isso a sessão
  * fica no domínio onde o utilizador pediu o acesso.
  */
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl
   const tokenHash = searchParams.get('token_hash')
+  const code = searchParams.get('code')
   const type = searchParams.get('type') as EmailOtpType | null
   const next = safeNext(request.cookies.get(AUTH_NEXT_COOKIE)?.value, '/studio')
   const origin = originFromHeaders(request.headers)
 
+  let ok = false
   if (tokenHash && type && OTP_TYPES.includes(type)) {
     const supabase = await createClient()
     const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash })
-    if (!error) {
-      const response = NextResponse.redirect(new URL(next, origin))
-      response.cookies.delete(AUTH_NEXT_COOKIE)
-      return response
-    }
+    ok = !error
+  } else if (code) {
+    const supabase = await createClient()
+    const { error } = await supabase.auth.exchangeCodeForSession(code)
+    ok = !error
+  }
+
+  if (ok) {
+    const response = NextResponse.redirect(new URL(next, origin))
+    response.cookies.delete(AUTH_NEXT_COOKIE)
+    return response
   }
 
   const login = new URL(loginPathFor(next), origin)

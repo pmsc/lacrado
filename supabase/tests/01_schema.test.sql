@@ -39,6 +39,12 @@ select is(has_function_privilege('service_role', 'public.get_public_event(text,t
 select is(has_column_privilege('authenticated', 'public.profiles', 'role', 'update'), false,
   'authenticated não pode atualizar profiles.role');
 
+-- Todos os utilizadores do Auth têm perfil (trigger + backfill da migration).
+select is_empty(
+  $$ select u.id from auth.users u left join public.profiles p on p.id = u.id where p.id is null $$,
+  'todos os utilizadores do Auth têm perfil'
+);
+
 -- Slugs.
 select ok(public.is_valid_slug('teresa-e-paulo'), 'slug válido');
 select ok(not public.is_valid_slug('studio'), 'slug reservado é inválido');

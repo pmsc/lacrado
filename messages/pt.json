@@ -24,5 +24,51 @@
     "title": "Página não encontrada",
     "body": "O endereço que abriu não existe ou já não está disponível.",
     "home": "Voltar ao início"
+  },
+  "auth": {
+    "studioTitle": "Entrar no Studio",
+    "adminTitle": "Área do anfitrião",
+    "adminSubtitle": "Entre com o email que nos indicou para ver e gerir as respostas do seu convite.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "nome@exemplo.pt",
+    "sendCode": "Receber código de acesso",
+    "sending": "A enviar…",
+    "codeSent": "Se este email tiver acesso, acabou de receber um email para entrar: carregue no link ou, se o email trouxer um código de 6 dígitos, escreva-o abaixo. Verifique também o spam.",
+    "codeLabel": "Código de 6 dígitos",
+    "verify": "Entrar",
+    "verifying": "A verificar…",
+    "otherEmail": "Usar outro email",
+    "signOut": "Terminar sessão",
+    "errors": {
+      "invalid_email": "Indique um email válido.",
+      "invalid_code": "O código não é válido ou já expirou. Peça um novo.",
+      "rate_limited": "Demasiadas tentativas. Aguarde um pouco e tente de novo.",
+      "unknown": "Ocorreu um erro. Tente de novo.",
+      "link": "O link expirou ou já foi usado. Peça um novo código."
+    }
+  },
+  "studio": {
+    "title": "Studio",
+    "greeting": "Olá, {name}",
+    "eventsByStatus": "Convites por estado",
+    "status": {
+      "draft": "Rascunho",
+      "published": "Publicado",
+      "closed": "Fechado",
+      "archived": "Arquivado"
+    },
+    "placeholder": "O backoffice completo (assistente de criação, clientes, temas) chega na Fase 4.",
+    "noAccess": "A sua conta não tem acesso ao Studio."
+  },
+  "admin": {
+    "title": "Área do anfitrião",
+    "replies": "{count, plural, =0 {Ainda sem respostas} one {# resposta} other {# respostas}}",
+    "role": {
+      "owner": "Dono da plataforma",
+      "host": "Anfitrião",
+      "viewer": "Só leitura"
+    },
+    "placeholder": "A tabela de respostas, as estatísticas e a exportação chegam na Fase 3.",
+    "noAccess": "A sua conta não tem acesso a este convite."
   }
 }

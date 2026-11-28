@@ -1,0 +1,100 @@
+name: Deploy da BD (produção)
+
+# Aplica as migrations novas ao projeto Supabase de produção depois do merge na main.
+# Nunca aplica o seed de teste (supabase/seed.sql).
+# Nos PRs faz só um ensaio (--dry-run): confirma que os secrets funcionam e mostra que
+# migrations vão entrar em produção, sem alterar nada.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/migrations/**'
+  pull_request:
+    paths:
+      - 'supabase/migrations/**'
+      - '.github/workflows/db-deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: db-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: ${{ github.event_name == 'pull_request' && 'supabase db push (ensaio)' || 'supabase db push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+    steps:
+      - name: Verificar secrets
+        run: |
+          missing=""
+          for name in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD SUPABASE_PROJECT_REF; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Faltam secrets do GitHub:$missing (Settings → Secrets and variables → Actions)"
+            exit 1
+          fi
+
+      # Lê a configuração do Auth de produção (Management API) e mostra só campos não
+      # secretos. Avisa (sem falhar) se faltar um Redirect URL ou se o sign-up estiver ligado.
+      - name: Configuração do Auth (produção)
+        env:
+          EXPECTED_REDIRECT_URLS: >-
+            https://lacrado-dusky.vercel.app/**
+            https://*-after26.vercel.app/**
+            http://localhost:3000/**
+        run: |
+          if ! cfg=$(curl -sSf -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+              "https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_REF/config/auth"); then
+            echo "::warning::Não foi possível ler a configuração do Auth (Management API)."
+            exit 0
+          fi
+          echo "$cfg" | jq -r '
+            "Site URL: \(.site_url)",
+            "Redirect URLs:",
+            ((.uri_allow_list // "") | split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(length > 0)) | map("  - " + .) | .[]),
+            "Sign-up público desligado: \(.disable_signup)",
+            "Login por email ligado: \(.external_email_enabled)",
+            "Dígitos do código por email: \(.mailer_otp_length)",
+            "Limite de emails por hora: \(.rate_limit_email_sent)",
+            "SMTP próprio: \(if (.smtp_host // "") != "" then "sim" else "não (servidor do Supabase: só membros da equipa)" end)"'
+          set -f # os URLs têm `*`: não expandir como ficheiros
+          for url in $EXPECTED_REDIRECT_URLS; do
+            echo "$cfg" | jq -e --arg u "$url" \
+              '(.uri_allow_list // "") | split(",") | map(gsub("^\\s+|\\s+$"; "")) | index($u) != null' \
+              > /dev/null || echo "::warning::Falta o Redirect URL $url (Authentication → URL Configuration)"
+          done
+          [ "$(echo "$cfg" | jq -r .disable_signup)" = "true" ] \
+            || echo "::warning::O sign-up público está ligado (Authentication → Sign In / Providers)"
+          [ "$(echo "$cfg" | jq -r .mailer_otp_length)" = "6" ] \
+            || echo "::warning::O código por email não tem 6 dígitos (Authentication → Sign In / Providers → Email → Email OTP Length)"
+
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependências
+        run: pnpm install --frozen-lockfile
+
+      - name: Ligar ao projeto
+        run: pnpm exec supabase link --project-ref "$SUPABASE_PROJECT_REF"
+
+      - name: Migrations a aplicar
+        run: pnpm exec supabase db push --remote --password "$SUPABASE_DB_PASSWORD" --dry-run
+
+      - name: Aplicar migrations
+        if: github.event_name != 'pull_request'
+        run: pnpm exec supabase db push --remote --password "$SUPABASE_DB_PASSWORD" --yes

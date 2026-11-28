@@ -107,3 +107,137 @@ normalmente num ambiente com acesso.
   desse PR pode falhar até lá — é esperado.
 - Se no futuro fizer falta um projeto de staging, basta criá-lo e mudar as variáveis de
   _Preview_ na Vercel; o código não muda.
+
+## Fase 1 — Dados, auth e permissões
+
+### Modelo de dados (`supabase/migrations/`)
+
+| Tabela                 | Para quê                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| `profiles`             | 1:1 com `auth.users`; papel global `owner` \| `client`                          |
+| `packages`             | pacotes (preço `NULL` = por definir), `features` JSONB, meses online, revisões  |
+| `event_types`          | presets: `field_schema`, `default_blocks`, `default_rsvp_schema`                |
+| `themes`               | design tokens (`tokens` JSONB); `event_type_id` NULL = universal                |
+| `events`               | convite: `details` + `blocks`, tema + `theme_overrides`, estado, línguas, datas |
+| `event_members`        | quem gere o convite do lado do cliente (`host` ou `viewer`)                     |
+| `event_forms`          | formulários do convite (RSVP, inscrição…), cada um com o seu `schema`           |
+| `submissions`          | respostas; soft delete; colunas `attending`/`party_size` para estatísticas      |
+| `submission_tokens`    | hash dos links "editar a minha resposta" (só service role)                      |
+| `event_internal`       | só owner: notas, preço acordado, hash da password da página                     |
+| `event_revisions`      | só owner: rondas de revisão usadas                                              |
+| `event_domains`        | domínios personalizados (estado técnico, visível ao cliente)                    |
+| `domain_registrations` | só owner: registrar, datas de renovação, custo e preço cobrado                  |
+| `leads`                | pedidos do site de marketing (só owner)                                         |
+| `page_views`           | visitas agregadas por dia, sem dados pessoais                                   |
+
+Diferenças em relação à proposta da especificação, e porquê:
+
+- **`events.details` + `events.blocks`** em vez de `content` + `blocks`: os dados do evento
+  (nomes, datas, locais) validam-se pelo `field_schema` do tipo e os blocos são instâncias
+  `{ id, type, visible, props }`. Assim não há duas listas a dessincronizar, e o mesmo
+  bloco pode aparecer duas vezes (ex.: dois textos livres).
+- **`event_forms`** em vez de `events.rsvp_schema`: o pacote Exclusivo tem vários
+  formulários, e os workshops precisam de vagas e prazo por formulário. `submissions.form_id`
+  é uma FK composta `(form_id, event_id)`, por isso uma resposta nunca aponta para o
+  formulário de outro convite.
+- **Os tipos de evento são moldes:** ao criar um convite, os defaults são copiados. Editar um
+  tipo depois não altera convites publicados.
+- **Dados comerciais/internos em tabelas próprias** (`event_internal`, `event_revisions`,
+  `domain_registrations`): o RLS filtra linhas, não colunas. Separar é a forma simples de o
+  cliente nunca ver custos, notas ou o hash da password.
+- **Retenção RGPD:** `online_until` e `data_retention_until` são calculados por trigger a
+  partir da data do evento e de `packages.online_months` (Essencial 3, Premium 12, Exclusivo
+  24 meses). O job que anonimiza os dados chega mais tarde. A regra e as colunas já existem.
+
+### Segurança (RLS)
+
+- RLS ativo em **todas** as tabelas (há um teste pgTAP que falha se aparecer uma sem RLS).
+- `anon` (a chave pública que vai no browser) **não tem privilégios** sobre nenhuma tabela
+  com dados de convites. Só lê o catálogo ativo (pacotes, tipos, temas públicos).
+- Helpers `SECURITY DEFINER` com `search_path = ''`: `is_owner()`, `is_event_member()`,
+  `is_event_host()`. São usados nas policies com `(select …)` para serem avaliados uma vez
+  por query.
+
+| Tabela                                                               | owner | client (membro do convite)                                  | anon             |
+| -------------------------------------------------------------------- | ----- | ----------------------------------------------------------- | ---------------- |
+| `profiles`                                                           | tudo  | lê/edita o próprio (nome, língua; **nunca o papel**)        | —                |
+| `packages`, `event_types`, `themes`                                  | tudo  | lê os ativos                                                | lê os ativos     |
+| `events`, `event_forms`, `event_members`, `event_domains`            | tudo  | lê os seus convites                                         | —                |
+| `submissions`                                                        | tudo  | lê; `host` insere (origem `admin`), edita e faz soft delete | —                |
+| `page_views`                                                         | tudo  | lê os seus                                                  | —                |
+| `event_internal`, `event_revisions`, `domain_registrations`, `leads` | tudo  | —                                                           | —                |
+| `submission_tokens`                                                  | —     | —                                                           | — (service role) |
+
+- **O RLS trata de _quem_; as features tratam de _o quê_.** Os limites de pacote (ex.: editar
+  respostas só no Premium) aplicam-se na app com `getEventFeatures()`, não no RLS.
+- **Papéis:** o trigger `handle_new_user` cria todos os perfis como `client`. `role` não tem
+  privilégio de UPDATE para `authenticated`, e um trigger reforça isto, por isso nem o owner o
+  muda pela API. Promoções fazem-se com a service role (`pnpm owner:promote`).
+- **API pública dos convites:** `get_public_event(slug, password?)` e `track_view(slug)` são
+  executáveis **só pela service role**, ou seja, pelo servidor Next.js. Devolvem só os
+  campos públicos de convites `published`/`closed`. Um convite com password devolve apenas
+  `{ locked: true }` até a password certa (bcrypt) ser enviada. Não dar estas funções ao
+  `anon` impede ataques de força bruta à password fora do rate limit da aplicação.
+- **Storage:** os buckets `event-media` e `theme-assets` são públicos (URLs estáveis, CDN,
+  `next/image`). Só o owner carrega, altera ou apaga ficheiros.
+
+### Autenticação
+
+- **Sem passwords e sem sign-up público.** O utilizador indica o email e recebe um email
+  (template PT-PT em `supabase/templates/`) com um **código de 6 dígitos** e um **link
+  mágico**:
+  - **Código:** verificado por Server Action (`verifyOtp`). Funciona em qualquer host,
+    incluindo domínios próprios, sem configurar redirects no Supabase.
+  - **Link:** aponta para `<host onde se pediu o acesso>/auth/confirm?token_hash=…`. O destino
+    fica num cookie `httpOnly` curto. Exige o host na lista de _Redirect URLs_ do Supabase.
+- **Sem SMTP próprio** (até à Fase 3) o Supabase usa o seu template por defeito, em inglês e
+  só com `{{ .ConfirmationURL }}`. Esse link passa pelo `/auth/v1/verify` do Supabase e volta a
+  `/auth/confirm?code=…` (fluxo PKCE, o _code verifier_ fica num cookie no mesmo browser), que
+  `/auth/confirm` troca pela sessão com `exchangeCodeForSession`. Com os templates próprios
+  o link traz `token_hash` (verificado com `verifyOtp`) e o email traz também o código de 6
+  dígitos. Os dois formatos foram testados contra o Supabase local.
+- Os pedidos nunca revelam se um email tem conta: a resposta é sempre "se este email tiver
+  acesso, recebeu um código".
+- **Cookies por host:** o login no admin de `ana.lacrado.pt` vale para esse host, e o do
+  Studio para `lacrado.pt`. Nada é partilhado entre convites.
+- **Duas camadas de verificação:**
+  1. o `proxy.ts` renova a sessão e devolve logo `307` → login (sem sessão) ou `403` (sem
+     permissão), com o status HTTP certo;
+  2. as páginas voltam a verificar com `requireOwner()` / `requireEventMember()`
+     (`src/lib/auth/guards.ts`), dentro de `<Suspense>` por causa do Cache Components.
+     Por fim, o RLS protege os dados mesmo que alguma destas falhe.
+- Um convite inexistente e um convite alheio dão a mesma resposta (403), para não revelar que
+  slugs existem.
+
+### Formatos JSON (`src/features/`)
+
+- `forms/schema.ts`: `FieldSchema` (`{ version: 1, fields: Field[] }`) com os 17 tipos de
+  campo da especificação, mais `showIf` (campo condicional) e `fields` (subcampos de um
+  `repeater`).
+- `forms/to-zod.ts`: `fieldSchemaToZod()` converte o JSON num validador Zod em runtime.
+  Valores vazios contam como "não preenchido", `required` só se aplica a campos visíveis, e
+  campos escondidos ou desconhecidos são descartados.
+- `blocks/schema.ts`: `BlockTemplate` (presets) e `BlockInstance` (com `id`), com os 16 tipos
+  de bloco.
+- `themes/schema.ts`: `ThemeTokens`, sobreposições por convite e `resolveThemeTokens()`.
+- `src/lib/features.ts`: `getEventFeatures(pacote, extras)` com defaults, tolerante a JSON
+  antigo ou inválido.
+- Nas respostas, as chaves `attending` e `party_size` alimentam as colunas normalizadas de
+  `submissions`, usadas nas estatísticas do admin.
+
+### Testes
+
+| Camada           | Onde                     | O quê                                                                  |
+| ---------------- | ------------------------ | ---------------------------------------------------------------------- |
+| SQL (pgTAP)      | `supabase/tests/`        | matriz RLS completa, papéis, anon, API pública, slugs, retenção        |
+| Integração       | `tests/integration/`     | o mesmo com sessões reais (JWT) via supabase-js; catálogo vs. Zod      |
+| Unitários        | `tests/unit/`            | `fieldSchemaToZod`, features, temas, caminhos de login, slugs SQL = TS |
+| e2e (Playwright) | `tests/e2e/auth.spec.ts` | login por código e por link (Mailpit), redirects, 403 entre clientes   |
+
+### Deploy da base de dados
+
+- O CI usa um Supabase local efémero (Docker). Nunca toca na produção.
+- `db-deploy.yml` corre `supabase db push --remote` na `main` quando há migrations novas.
+  O seed de teste nunca é aplicado em produção.
+- Nota sobre o único projeto Supabase: os previews da Vercel de um PR com migrations novas
+  só funcionam por completo depois do merge (o schema de produção só muda nesse momento).

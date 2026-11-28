@@ -211,7 +211,9 @@ Depois do primeiro deploy da BD (merge para a `main`):
    antes do merge, não faz mal: a migration `*_backfill_profiles.sql` cria-lhe o perfil.
 2. Promover a owner, numa destas formas:
    - no **SQL Editor**: `update public.profiles set role = 'owner' where email = '<o-teu-email>';`
-     (deve responder "1 row affected");
+     (o SQL Editor responde "Success. No rows returned", mesmo quando muda a linha; para
+     confirmar: `select email, role from public.profiles where email = '<o-teu-email>';` deve
+     mostrar `owner`);
    - ou localmente, com o `.env.local` a apontar para o projeto de produção:
      `pnpm owner:promote <o-teu-email>`.
 3. Entrar em `https://lacrado-dusky.vercel.app/studio`: pede o acesso e carrega no link do email.

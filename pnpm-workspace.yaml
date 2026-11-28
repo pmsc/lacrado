@@ -1,3 +1,10 @@
+# Dependências cujos scripts de instalação NÃO correm (pnpm 10 bloqueia-os por defeito).
+# Listá-las aqui torna a recusa explícita e tira o aviso "Ignored build scripts".
+# - @parcel/watcher, @swc/core: vêm do extractor opcional do next-intl; os binários
+#   pré-compilados já são instalados, os scripts só compilariam de raiz.
+# - sharp, unrs-resolver: idem (binários pré-compilados).
 ignoredBuiltDependencies:
+  - '@parcel/watcher'
+  - '@swc/core'
   - sharp
   - unrs-resolver

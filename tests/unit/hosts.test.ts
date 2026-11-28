@@ -17,7 +17,7 @@ describe('resolveRequest — produção', () => {
     expect(resolveRequest('teresa-e-paulo.lacrado.pt', '/', prod)).toEqual({
       type: 'site',
       slug: 'teresa-e-paulo',
-      pathname: '/sites/teresa-e-paulo',
+      pathname: '/sites/teresa-e-paulo/pt',
       basePath: '',
     })
     expect(resolveRequest('teresa-e-paulo.lacrado.pt', '/admin/login', prod)).toMatchObject({
@@ -51,12 +51,32 @@ describe('resolveRequest — produção', () => {
   })
 })
 
+describe('resolveRequest — língua do convite no caminho', () => {
+  it('sem língua = pt; /en e ficheiros do convite mantêm-se', () => {
+    const at = (path: string) =>
+      (resolveRequest('ana.lacrado.pt', path, prod) as { pathname: string }).pathname
+    expect(at('/')).toBe('/sites/ana/pt')
+    expect(at('/en')).toBe('/sites/ana/en')
+    expect(at('/en/')).toBe('/sites/ana/en')
+    expect(at('/pt')).toBe('/sites/ana/pt')
+    expect(at('/fr')).toBe('/sites/ana/pt/fr')
+    expect(at('/admin')).toBe('/sites/ana/admin')
+  })
+
+  it('também no fallback /c/<slug>', () => {
+    expect(resolveRequest('lacrado.vercel.app', '/c/ana/en', prod)).toMatchObject({
+      pathname: '/sites/ana/en',
+      basePath: '/c/ana',
+    })
+  })
+})
+
 describe('resolveRequest — fallback por caminho (/c/<slug>)', () => {
   it('funciona no domínio raiz e em *.vercel.app', () => {
     expect(resolveRequest('lacrado.vercel.app', '/c/ana-e-rui', prod)).toEqual({
       type: 'site',
       slug: 'ana-e-rui',
-      pathname: '/sites/ana-e-rui',
+      pathname: '/sites/ana-e-rui/pt',
       basePath: '/c/ana-e-rui',
     })
     expect(resolveRequest('lacrado.pt', '/c/ana-e-rui/admin', prod)).toMatchObject({
@@ -89,7 +109,7 @@ describe('resolveRequest — desenvolvimento', () => {
     expect(resolveRequest('teste.localhost:3000', '/', dev)).toMatchObject({
       type: 'site',
       slug: 'teste',
-      pathname: '/sites/teste',
+      pathname: '/sites/teste/pt',
     })
   })
 })

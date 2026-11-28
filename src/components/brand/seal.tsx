@@ -52,14 +52,14 @@ export function Seal({
       aria-label={title}
       aria-hidden={title ? undefined : true}
     >
-      <path d={SEAL_PATH} fill={wax} />
-      <circle cx="100" cy="100" r="64" fill="none" stroke={ring} strokeWidth="5" />
+      <path d={SEAL_PATH} style={{ fill: wax }} />
+      <circle cx="100" cy="100" r="64" fill="none" style={{ stroke: ring }} strokeWidth="5" />
       <circle
         cx="100"
         cy="100"
         r="54"
         fill="none"
-        stroke={ink}
+        style={{ stroke: ink }}
         strokeOpacity="0.35"
         strokeWidth="1.5"
       />
@@ -67,10 +67,12 @@ export function Seal({
         x="100"
         y={monogram.length > 1 ? 122 : 128}
         textAnchor="middle"
-        style={{ fontFamily: 'var(--font-heading, var(--font-brand-serif)), Georgia, serif' }}
+        style={{
+          fontFamily: 'var(--theme-heading, var(--font-brand-serif)), Georgia, serif',
+          fill: ink,
+        }}
         fontSize={fontSize}
         fontWeight="600"
-        fill={ink}
       >
         {monogram}
       </text>

@@ -16,10 +16,6 @@
       "error": "unreachable"
     }
   },
-  "site": {
-    "placeholderTitle": "Invitation: {slug}",
-    "placeholderBody": "This invitation page arrives in Phase 2."
-  },
   "notFound": {
     "title": "Page not found",
     "body": "The address you opened does not exist or is no longer available.",
@@ -70,5 +66,99 @@
     },
     "placeholder": "The replies table, statistics and export arrive in Phase 3.",
     "noAccess": "Your account does not have access to this invitation."
+  },
+  "invite": {
+    "opening": {
+      "seal": "Break the seal",
+      "envelope": "Open the envelope",
+      "hint": "Your invitation arrived sealed."
+    },
+    "hero": {
+      "birthday": "turns {age}",
+      "skip": "Skip to content"
+    },
+    "countdown": {
+      "title": "Counting down",
+      "days": "{count, plural, one {day} other {days}}",
+      "hours": "{count, plural, one {hour} other {hours}}",
+      "minutes": "{count, plural, one {minute} other {minutes}}",
+      "seconds": "{count, plural, one {second} other {seconds}}",
+      "today": "It's today!"
+    },
+    "story": {
+      "title": "Our story"
+    },
+    "schedule": {
+      "title": "Schedule"
+    },
+    "venue": {
+      "title": "Getting there",
+      "ceremony": "Ceremony",
+      "reception": "Reception",
+      "venue": "Venue",
+      "maps": "Google Maps",
+      "waze": "Waze",
+      "showMap": "Show map",
+      "mapTitle": "Map: {name}"
+    },
+    "dressCode": {
+      "title": "Dress code"
+    },
+    "accommodation": {
+      "title": "Where to stay",
+      "website": "See accommodation"
+    },
+    "gifts": {
+      "title": "Gifts",
+      "iban": "IBAN",
+      "mbway": "MB Way",
+      "list": "See gift list",
+      "copy": "Copy",
+      "copied": "Copied"
+    },
+    "gallery": {
+      "title": "Gallery"
+    },
+    "faq": {
+      "title": "Questions"
+    },
+    "contacts": {
+      "title": "Contacts",
+      "call": "Call {name}",
+      "email": "Email {name}"
+    },
+    "form": {
+      "title": "Will you join us?",
+      "deadline": "Please reply by {date}",
+      "soon": "The RSVP form will open here soon.",
+      "closed": "Replies are now closed. If you need to change anything, please contact the hosts directly."
+    },
+    "calendar": {
+      "title": "Save the date",
+      "google": "Google Calendar",
+      "ics": "Apple / Outlook (.ics)"
+    },
+    "footer": {
+      "madeWith": "Invitation made with Lacrado"
+    },
+    "state": {
+      "ended": "This event has already happened. Thank you to everyone who celebrated with us!"
+    },
+    "language": {
+      "label": "Invitation language"
+    },
+    "password": {
+      "title": "Private invitation",
+      "body": "This invitation is protected. Enter the password you received with it.",
+      "label": "Password",
+      "submit": "Open invitation",
+      "submitting": "Opening…",
+      "error": "That password is not correct. Please try again.",
+      "rateLimited": "Too many attempts. Please wait a minute and try again."
+    },
+    "meta": {
+      "wedding": "{names} are getting married",
+      "fallbackTitle": "Invitation"
+    }
   }
 }

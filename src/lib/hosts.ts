@@ -50,8 +50,20 @@ function startsWithSegment(pathname: string, prefix: string) {
   return pathname === prefix || pathname.startsWith(`${prefix}/`)
 }
 
+/** Línguas que um convite pode ter no caminho; sem língua no caminho = `pt`. */
+export const SITE_PATH_LOCALES = ['pt', 'en'] as const
+export const DEFAULT_SITE_PATH_LOCALE = 'pt'
+
+/**
+ * Caminho interno de um convite. O admin fica em `/sites/<slug>/admin…`; as páginas
+ * públicas levam sempre a língua: `/` → `/sites/<slug>/pt`, `/en/…` → `/sites/<slug>/en/…`.
+ */
 function sitePath(slug: string, rest: string) {
-  return `${SITES_PREFIX}/${slug}${rest === '/' ? '' : rest}`
+  const path = rest === '/' ? '' : rest.replace(/\/+$/, '')
+  const first = path.split('/')[1] ?? ''
+  const isLocale = (SITE_PATH_LOCALES as readonly string[]).includes(first)
+  if (first === 'admin' || isLocale) return `${SITES_PREFIX}/${slug}${path}`
+  return `${SITES_PREFIX}/${slug}/${DEFAULT_SITE_PATH_LOCALE}${path}`
 }
 
 export function resolveRequest(rawHost: string, pathname: string, config: HostConfig): Resolution {

@@ -43,6 +43,38 @@ jobs:
             exit 1
           fi
 
+      # Lê a configuração do Auth de produção (Management API) e mostra só campos não
+      # secretos. Avisa (sem falhar) se faltar um Redirect URL ou se o sign-up estiver ligado.
+      - name: Configuração do Auth (produção)
+        env:
+          EXPECTED_REDIRECT_URLS: >-
+            https://lacrado-dusky.vercel.app/**
+            https://*-after26.vercel.app/**
+            http://localhost:3000/**
+        run: |
+          if ! cfg=$(curl -sSf -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+              "https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_REF/config/auth"); then
+            echo "::warning::Não foi possível ler a configuração do Auth (Management API)."
+            exit 0
+          fi
+          echo "$cfg" | jq -r '
+            "Site URL: \(.site_url)",
+            "Redirect URLs:",
+            ((.uri_allow_list // "") | split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(length > 0)) | map("  - " + .) | .[]),
+            "Sign-up público desligado: \(.disable_signup)",
+            "Login por email ligado: \(.external_email_enabled)",
+            "Dígitos do código por email: \(.mailer_otp_length)",
+            "Limite de emails por hora: \(.rate_limit_email_sent)",
+            "SMTP próprio: \(if (.smtp_host // "") != "" then "sim" else "não (servidor do Supabase: só membros da equipa)" end)"'
+          set -f # os URLs têm `*`: não expandir como ficheiros
+          for url in $EXPECTED_REDIRECT_URLS; do
+            echo "$cfg" | jq -e --arg u "$url" \
+              '(.uri_allow_list // "") | split(",") | map(gsub("^\\s+|\\s+$"; "")) | index($u) != null' \
+              > /dev/null || echo "::warning::Falta o Redirect URL $url (Authentication → URL Configuration)"
+          done
+          [ "$(echo "$cfg" | jq -r .disable_signup)" = "true" ] \
+            || echo "::warning::O sign-up público está ligado (Authentication → Sign In / Providers)"
+
       - uses: actions/checkout@v5
 
       - uses: pnpm/action-setup@v4

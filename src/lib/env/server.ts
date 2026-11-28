@@ -1,0 +1,45 @@
+import 'server-only'
+
+import { z } from 'zod'
+
+const optional = z
+  .string()
+  .optional()
+  .transform((v) => (v === '' ? undefined : v))
+
+/**
+ * Variáveis só do servidor. Nunca importar este módulo em Client Components
+ * (o `server-only` faz o build falhar se isso acontecer).
+ *
+ * As que ainda não são usadas nesta fase ficam opcionais; passam a obrigatórias
+ * na fase em que a funcionalidade correspondente entra.
+ */
+const serverSchema = z.object({
+  /** Chave secreta do Supabase: `sb_secret_…` (nova) ou `service_role` (legada). */
+  SUPABASE_SERVICE_ROLE_KEY: z.string().min(20),
+  RESEND_API_KEY: optional,
+  EMAIL_FROM: optional,
+  OWNER_EMAIL: optional.pipe(z.email().optional()),
+  VERCEL_API_TOKEN: optional,
+  VERCEL_PROJECT_ID: optional,
+  VERCEL_TEAM_ID: optional,
+  TURNSTILE_SITE_KEY: optional,
+  TURNSTILE_SECRET_KEY: optional,
+})
+
+export type ServerEnv = z.infer<typeof serverSchema>
+
+let cached: ServerEnv | undefined
+
+/** Lido de forma preguiçosa, para não exigir secrets em páginas que não os usam. */
+export function serverEnv(): ServerEnv {
+  if (cached) return cached
+  const parsed = serverSchema.safeParse(process.env)
+  if (!parsed.success) {
+    throw new Error(
+      `Variáveis de ambiente do servidor inválidas ou em falta (ver .env.example):\n${z.prettifyError(parsed.error)}`,
+    )
+  }
+  cached = parsed.data
+  return cached
+}

@@ -1,0 +1,5 @@
+/*
+ * CSS base das páginas de convite. Não inclui o tema do backoffice (shadcn).
+ * Na Fase 2 recebe as CSS variables geradas a partir dos design tokens do tema.
+ */
+@import 'tailwindcss';

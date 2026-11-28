@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "Lacrado — convites digitais",
+    "description": "Convites digitais elegantes, feitos à medida, para casamentos, aniversários e outros eventos."
+  },
+  "home": {
+    "eyebrow": "Em construção",
+    "title": "Olá do Lacrado",
+    "subtitle": "Convites digitais feitos à medida. Está quase lacrado.",
+    "switchLocale": "English",
+    "status": {
+      "label": "Estado dos serviços",
+      "supabase": "Supabase",
+      "checking": "a verificar…",
+      "ok": "ligado",
+      "error": "sem ligação"
+    }
+  },
+  "site": {
+    "placeholderTitle": "Convite: {slug}",
+    "placeholderBody": "A página deste convite chega na Fase 2."
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "body": "O endereço que abriu não existe ou já não está disponível.",
+    "home": "Voltar ao início"
+  }
+}

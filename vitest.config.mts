@@ -1,0 +1,13 @@
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: { tsconfigPaths: true },
+  test: {
+    environment: 'node',
+    include: ['tests/unit/**/*.test.{ts,tsx}', 'src/**/*.test.{ts,tsx}'],
+    // `server-only` lança erro fora do bundler do Next; nos testes é um no-op.
+    alias: { 'server-only': new URL('./tests/stubs/server-only.ts', import.meta.url).pathname },
+  },
+})

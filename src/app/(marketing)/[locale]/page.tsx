@@ -55,7 +55,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
 }
 
 async function SupabaseStatus() {
-  const [status, t] = await Promise.all([checkSupabase(), getTranslations('home.status')])
+  const [{ status }, t] = await Promise.all([checkSupabase(), getTranslations('home.status')])
   return (
     <ServiceStatusRow
       label={t('supabase')}

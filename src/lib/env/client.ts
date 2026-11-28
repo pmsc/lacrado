@@ -5,15 +5,25 @@ import { z } from 'zod'
  * (`process.env.NEXT_PUBLIC_X`) para o Next.js as substituir no build.
  */
 const clientSchema = z.object({
-  NEXT_PUBLIC_SITE_URL: z.url(),
+  NEXT_PUBLIC_SITE_URL: z
+    .string()
+    .trim()
+    .transform((v) => v.replace(/\/+$/, ''))
+    .pipe(z.url()),
   /** Domínio raiz dos convites, sem protocolo. Ex.: `lacrado.pt` ou `localhost:3000`. */
   NEXT_PUBLIC_ROOT_DOMAIN: z
     .string()
+    .trim()
     .min(1)
     .regex(/^[a-z0-9.-]+(:\d+)?$/, 'Só o host (sem protocolo nem caminho)'),
-  NEXT_PUBLIC_SUPABASE_URL: z.url(),
+  // Tolera espaços e barra final colados por engano no painel da Vercel.
+  NEXT_PUBLIC_SUPABASE_URL: z
+    .string()
+    .trim()
+    .transform((v) => v.replace(/\/+$/, ''))
+    .pipe(z.url()),
   /** Chave pública do Supabase: `sb_publishable_…` (nova) ou a chave `anon` (legada). */
-  NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(20),
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().trim().min(20),
 })
 
 export type ClientEnv = z.infer<typeof clientSchema>

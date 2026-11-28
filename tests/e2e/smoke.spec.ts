@@ -8,8 +8,11 @@ test.describe('Fase 0 — smoke', () => {
     await expect(page).toHaveTitle(/Lacrado/)
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-PT')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Olá do Lacrado')
-    // O estado do Supabase resolve-se (ligado ou não, conforme o ambiente).
-    await expect(page.getByTestId('supabase-status')).not.toHaveAttribute('data-state', 'checking')
+    // O estado do Supabase resolve-se (ligado ou não, conforme o ambiente). Durante o
+    // streaming o fallback "a verificar…" e o resultado coexistem por instantes no DOM.
+    await expect(
+      page.locator('[data-testid="supabase-status"]:is([data-state="ok"], [data-state="error"])'),
+    ).toBeVisible()
   })
 
   test('a página hello renderiza em inglês em /en', async ({ page }) => {

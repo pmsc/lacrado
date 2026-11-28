@@ -167,31 +167,52 @@ No painel do Supabase do projeto. Os links abrem diretamente a página certa do 
 1. **Authentication → Sign In / Providers → Email**
    ([abrir](https://supabase.com/dashboard/project/jwmxwiihajrhbujeilgi/auth/providers)): desligar **Allow new users to sign up**
    (os clientes são convidados; ninguém se regista sozinho). Manter o provider Email ligado.
-2. **Authentication → Emails → Templates**
-   ([abrir](https://supabase.com/dashboard/project/jwmxwiihajrhbujeilgi/auth/templates)):
-   - _Magic Link_: assunto `O seu acesso ao Lacrado` e o conteúdo de
-     `supabase/templates/magic_link.html`;
-   - _Invite user_: assunto `Foi convidado para o Lacrado` e o conteúdo de
-     `supabase/templates/invite.html`.
-3. **Authentication → URL Configuration**
+2. **Authentication → URL Configuration**
    ([abrir](https://supabase.com/dashboard/project/jwmxwiihajrhbujeilgi/auth/url-configuration)):
    - _Site URL_: `https://lacrado-dusky.vercel.app` (mais tarde `https://lacrado.pt`);
    - _Redirect URLs_: `https://lacrado-dusky.vercel.app/**`, `https://*-after26.vercel.app/**`
      (previews) e `http://localhost:3000/**`. Quando houver domínio: `https://lacrado.pt/**` e
      `https://*.lacrado.pt/**`.
-4. **Envio de emails**: o servidor de email incluído no Supabase tem limites baixos (poucos
-   emails por hora). Na Fase 3 liga-se o Resend como SMTP (**Authentication → Emails → SMTP
-   Settings**).
+
+   O passo "Configuração do Auth (produção)" do `db-deploy.yml` mostra no log estes valores
+   e avisa se faltar algum.
+
+### Emails de login: sem custos até haver clientes reais
+
+Sem um SMTP próprio, o servidor de email incluído no Supabase **só envia para os membros da
+equipa** da organização no Supabase e no máximo **2 emails por hora**. Nesse modo o painel também
+não deixa editar os templates. Para já chega:
+
+- cria o teu utilizador com o **mesmo email da tua conta Supabase**;
+- o email que recebes é o do Supabase, em inglês e só com um link (sem o código de 6
+  dígitos). Carrega no link e entras: o `/auth/confirm` aceita os dois formatos.
+
+Antes do primeiro cliente real (Fase 3, junto com os emails de RSVP) é **obrigatório** ligar um
+SMTP próprio, porque sem ele o Supabase recusa enviar emails para os clientes. Plano previsto,
+sem mensalidade:
+
+1. comprar o domínio `lacrado.pt` (o Resend só envia a partir de um domínio verificado);
+2. conta no **Resend** (plano gratuito) e verificar o domínio (registos DNS);
+3. **Authentication → Emails → SMTP Settings**
+   ([abrir](https://supabase.com/dashboard/project/jwmxwiihajrhbujeilgi/auth/smtp)): ligar o SMTP
+   do Resend;
+4. **Authentication → Emails → Templates**
+   ([abrir](https://supabase.com/dashboard/project/jwmxwiihajrhbujeilgi/auth/templates)): colar os
+   templates PT-PT (_Magic Link_ ← `supabase/templates/magic_link.html`, assunto
+   `O seu acesso ao Lacrado`; _Invite user_ ← `supabase/templates/invite.html`, assunto
+   `Foi convidado para o Lacrado`). A partir daí o email traz também o código de 6 dígitos;
+5. **Authentication → Rate Limits**: subir o limite de emails por hora.
 
 Depois do primeiro deploy da BD (merge para a `main`):
 
-1. **Authentication → Users → Add user → Create new user**: o teu email (pode ficar sem
-   password; marcar _Auto Confirm User_).
+1. **Authentication → Users → Add user → Create new user**
+   ([abrir](https://supabase.com/dashboard/project/jwmxwiihajrhbujeilgi/auth/users)): o **email da tua
+   conta Supabase** (ver acima), sem password, com _Auto Confirm User_ marcado.
 2. Promover a owner, numa destas formas:
    - localmente, com o `.env.local` a apontar para o projeto de produção:
      `pnpm owner:promote <o-teu-email>`;
    - ou no **SQL Editor**: `update public.profiles set role = 'owner' where email = '<o-teu-email>';`
-3. Entrar em `https://lacrado-dusky.vercel.app/studio` com o código que chega por email.
+3. Entrar em `https://lacrado-dusky.vercel.app/studio`: pede o acesso e carrega no link do email.
 
 ## Deploy (Vercel)
 

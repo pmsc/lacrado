@@ -190,6 +190,12 @@ Diferenças em relação à proposta da especificação, e porquê:
     incluindo domínios próprios, sem configurar redirects no Supabase.
   - **Link:** aponta para `<host onde se pediu o acesso>/auth/confirm?token_hash=…`. O destino
     fica num cookie `httpOnly` curto. Exige o host na lista de _Redirect URLs_ do Supabase.
+- **Sem SMTP próprio** (até à Fase 3) o Supabase usa o seu template por defeito, em inglês e
+  só com `{{ .ConfirmationURL }}`. Esse link passa pelo `/auth/v1/verify` do Supabase e volta a
+  `/auth/confirm?code=…` (fluxo PKCE, o _code verifier_ fica num cookie no mesmo browser), que
+  `/auth/confirm` troca pela sessão com `exchangeCodeForSession`. Com os templates próprios
+  o link traz `token_hash` (verificado com `verifyOtp`) e o email traz também o código de 6
+  dígitos. Os dois formatos foram testados contra o Supabase local.
 - Os pedidos nunca revelam se um email tem conta: a resposta é sempre "se este email tiver
   acesso, recebeu um código".
 - **Cookies por host:** o login no admin de `ana.lacrado.pt` vale para esse host, e o do

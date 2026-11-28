@@ -17,7 +17,8 @@ export type LoginState = {
 }
 
 const emailSchema = z.email()
-const codeSchema = z.string().regex(/^\d{6}$/)
+// 6 dígitos por defeito; aceita até 10 (o Supabase permite configurar o tamanho do código).
+const codeSchema = z.string().regex(/^\d{6,10}$/)
 
 /** Origem do pedido atual (o login funciona em qualquer host: domínio, subdomínio, preview). */
 async function requestOrigin() {

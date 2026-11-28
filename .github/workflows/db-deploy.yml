@@ -74,6 +74,8 @@ jobs:
           done
           [ "$(echo "$cfg" | jq -r .disable_signup)" = "true" ] \
             || echo "::warning::O sign-up público está ligado (Authentication → Sign In / Providers)"
+          [ "$(echo "$cfg" | jq -r .mailer_otp_length)" = "6" ] \
+            || echo "::warning::O código por email não tem 6 dígitos (Authentication → Sign In / Providers → Email → Email OTP Length)"
 
       - uses: actions/checkout@v5
 

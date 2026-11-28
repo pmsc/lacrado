@@ -12,3 +12,14 @@ claude.ai), para ficarem versionados com o código. Cada `*.dc.html` é um board
 Os contrastes indicados em cada paleta são sobre o fundo da própria direção (WCAG AA ≥ 4,5:1 para
 texto). Os convites de exemplo são fictícios. A direção escolhida passa a definir os tokens dos
 temas e o selo do convite.
+
+## Decisão (28/11/2026)
+
+**Escolhida a direção A · Lacre.** Aplicada a:
+
+- login, Studio, admin do cliente e página inicial provisória (cores em `src/app/globals.css`,
+  fontes em `src/lib/brand-fonts.ts`);
+- logótipo e selo em `src/components/brand/seal.tsx` e favicon em `src/app/icon.svg`;
+- tema `lacrado-classico` dos convites e abertura "quebrar o selo".
+
+O site de marketing completo (Fase 5) parte desta direção.

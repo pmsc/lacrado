@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import { getTranslations } from 'next-intl/server'
 
 import { SignOutButton } from '@/components/auth/sign-out-button'
+import { Wordmark } from '@/components/brand/seal'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { requireOwner } from '@/lib/auth/guards'
 import { createClient } from '@/lib/supabase/server'
@@ -11,9 +12,12 @@ export default async function StudioPage() {
   const t = await getTranslations('studio')
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 space-y-8 px-6 py-10">
-      <p className="text-sm font-medium tracking-widest text-muted-foreground uppercase">
-        Lacrado · {t('title')}
-      </p>
+      <div className="flex items-center justify-between gap-4">
+        <Wordmark />
+        <p className="text-sm font-medium tracking-widest text-muted-foreground uppercase">
+          {t('title')}
+        </p>
+      </div>
       <Suspense fallback={<p className="text-muted-foreground">…</p>}>
         <Dashboard />
       </Suspense>

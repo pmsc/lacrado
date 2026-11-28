@@ -11,8 +11,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-brand-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-brand-serif), Georgia, serif;
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -36,25 +36,27 @@
 }
 
 :root {
+  /* Marca Lacrado — direção A "Lacre" (docs/brand/). Contrastes sobre o papel:
+     carvão 14,3:1 · pedra 5,4:1 · lacre 7,8:1 (branco sobre lacre 9,1:1). */
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --background: #f6f0e4;
+  --foreground: #23201d;
+  --card: #fffcf6;
+  --card-foreground: #23201d;
+  --popover: #fffcf6;
+  --popover-foreground: #23201d;
+  --primary: #8e1f2f;
+  --primary-foreground: #ffffff;
+  --secondary: #efe6d6;
+  --secondary-foreground: #23201d;
+  --muted: #efe6d6;
+  --muted-foreground: #6a6058;
+  --accent: #efe6d6;
+  --accent-foreground: #23201d;
+  --destructive: #b42318;
+  --border: #d9cdb8;
+  --input: #d9cdb8;
+  --ring: #8e1f2f;
 }
 
 .dark {

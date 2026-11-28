@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import { headers } from 'next/headers'
 import { getTranslations } from 'next-intl/server'
 
+import { Wordmark } from '@/components/brand/seal'
 import { LoginForm } from '@/components/auth/login-form'
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
 import { safeNext } from '@/lib/auth/paths'
@@ -13,10 +14,11 @@ export default async function AdminLoginPage({
 }: PageProps<'/sites/[slug]/admin/login'>) {
   const t = await getTranslations('auth')
   return (
-    <main className="flex flex-1 items-center justify-center px-4 py-16">
+    <main className="flex flex-1 flex-col items-center justify-center gap-8 px-4 py-16">
+      <Wordmark />
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <h1 className="text-xl leading-none font-semibold">{t('adminTitle')}</h1>
+          <h1 className="font-serif text-3xl leading-none font-semibold">{t('adminTitle')}</h1>
           <CardDescription>{t('adminSubtitle')}</CardDescription>
         </CardHeader>
         <CardContent>

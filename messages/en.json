@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "Lacrado — digital invitations",
+    "description": "Elegant, bespoke digital invitations for weddings, birthdays and other events."
+  },
+  "home": {
+    "eyebrow": "Under construction",
+    "title": "Hello from Lacrado",
+    "subtitle": "Bespoke digital invitations. Almost sealed.",
+    "switchLocale": "Português",
+    "status": {
+      "label": "Service status",
+      "supabase": "Supabase",
+      "checking": "checking…",
+      "ok": "connected",
+      "error": "unreachable"
+    }
+  },
+  "site": {
+    "placeholderTitle": "Invitation: {slug}",
+    "placeholderBody": "This invitation page arrives in Phase 2."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The address you opened does not exist or is no longer available.",
+    "home": "Back to home"
+  }
+}

@@ -16,7 +16,7 @@ Vercel.
 | Fase                         | Estado       |
 | ---------------------------- | ------------ |
 | 0 — Fundação                 | ✅ concluída |
-| 1 — Dados, auth e permissões | por fazer    |
+| 1 — Dados, auth e permissões | ✅ concluída |
 | 2 — Motor de convites        | por fazer    |
 | 3 — Formulários e admin      | por fazer    |
 | 4 — Studio                   | por fazer    |
@@ -28,8 +28,8 @@ Vercel.
 
 - Node.js 24 LTS (ver `.nvmrc`; funciona a partir do 22)
 - pnpm 10 (`corepack enable` ativa a versão fixada em `package.json`)
-- A partir da Fase 1: Docker + [Supabase CLI](https://supabase.com/docs/guides/local-development)
-  para correr o Supabase localmente
+- Docker (para o Supabase local). O [Supabase CLI](https://supabase.com/docs/guides/local-development)
+  já vem nas devDependencies (`pnpm exec supabase …`).
 
 ## Setup local
 
@@ -37,15 +37,44 @@ Vercel.
 pnpm install
 ```
 
+Arrancar o Supabase local (Postgres, Auth, Storage, Mailpit). A primeira vez descarrega as
+imagens Docker; aplica as migrations e o seed de teste:
+
+```bash
+pnpm db:start
+```
+
 ```bash
 cp .env.example .env.local
 ```
 
-Preencher `.env.local` (ver a tabela abaixo) e arrancar:
+Preencher `.env.local` com os valores do Supabase **local** (URL `http://127.0.0.1:54321`,
+_Publishable key_ e _Secret key_):
+
+```bash
+pnpm exec supabase status
+```
+
+E arrancar a app:
 
 ```bash
 pnpm dev
 ```
+
+### Utilizadores de teste (só local)
+
+O `supabase/seed.sql` cria estes utilizadores. O login é por email: o código de 6 dígitos e o
+link chegam ao **Mailpit** em http://127.0.0.1:54324 (nenhum email sai do teu computador).
+
+| Email                    | Papel                              | Onde entra                                   |
+| ------------------------ | ---------------------------------- | -------------------------------------------- |
+| `owner@lacrado.test`     | owner                              | http://localhost:3000/studio                 |
+| `cliente-a@lacrado.test` | host do convite `teresa-e-paulo`   | http://localhost:3000/c/teresa-e-paulo/admin |
+| `cliente-b@lacrado.test` | host do convite `festa-da-ana`     | http://festa-da-ana.localhost:3000/admin     |
+| `viewer-a@lacrado.test`  | viewer (só lê) de `teresa-e-paulo` | http://localhost:3000/c/teresa-e-paulo/admin |
+
+(Para scripts e testes de integração, todos têm a password `lacrado-dev-123`. Só existe no
+Supabase local.)
 
 | URL                              | O que é                                   |
 | -------------------------------- | ----------------------------------------- |
@@ -77,16 +106,22 @@ mensagem clara. **Nunca** fazer commit de valores reais (`.env*` está no `.giti
 
 ## Scripts
 
-| Comando          | O que faz                                            |
-| ---------------- | ---------------------------------------------------- |
-| `pnpm dev`       | Servidor de desenvolvimento (Turbopack)              |
-| `pnpm build`     | Build de produção                                    |
-| `pnpm start`     | Servir o build de produção                           |
-| `pnpm lint`      | ESLint (zero avisos)                                 |
-| `pnpm typecheck` | Gera os tipos das rotas e corre o `tsc`              |
-| `pnpm format`    | Prettier (escreve) · `pnpm format:check` só verifica |
-| `pnpm test`      | Testes unitários (Vitest)                            |
-| `pnpm test:e2e`  | Testes e2e (Playwright) — exige `pnpm build` antes   |
+| Comando                      | O que faz                                                                               |
+| ---------------------------- | --------------------------------------------------------------------------------------- |
+| `pnpm dev`                   | Servidor de desenvolvimento (Turbopack)                                                 |
+| `pnpm build`                 | Build de produção                                                                       |
+| `pnpm start`                 | Servir o build de produção                                                              |
+| `pnpm lint`                  | ESLint (zero avisos)                                                                    |
+| `pnpm typecheck`             | Gera os tipos das rotas e corre o `tsc`                                                 |
+| `pnpm format`                | Prettier (escreve) · `pnpm format:check` só verifica                                    |
+| `pnpm test`                  | Testes unitários (Vitest)                                                               |
+| `pnpm test:e2e`              | Testes e2e (Playwright) — exige `pnpm build` antes; `E2E_SUPABASE=1` inclui os de login |
+| `pnpm test:integration`      | Testes de integração contra o Supabase local (RLS com sessões reais)                    |
+| `pnpm db:start` / `db:stop`  | Liga / desliga o Supabase local                                                         |
+| `pnpm db:reset`              | Recria a BD local: migrations + `supabase/seed.sql`                                     |
+| `pnpm db:test`               | Testes de RLS em SQL (pgTAP, `supabase/tests/`)                                         |
+| `pnpm db:types`              | Regenera `src/types/database.ts` a partir do schema                                     |
+| `pnpm owner:promote <email>` | Promove um utilizador existente a owner (usa a service role do `.env.local`)            |
 
 Na primeira vez, instalar o browser do Playwright:
 
@@ -94,11 +129,64 @@ Na primeira vez, instalar o browser do Playwright:
 pnpm exec playwright install chromium
 ```
 
+## Base de dados
+
+- Toda a alteração ao schema é uma **migration nova** em `supabase/migrations/`
+  (`pnpm exec supabase migration new <nome>`). Nunca editar uma migration já aplicada.
+- Depois de mudar o schema: `pnpm db:reset`, `pnpm db:test`, `pnpm db:types` e commit dos tipos.
+- `supabase/seed.sql` tem só dados de teste e **nunca** vai para produção. O catálogo (tipos de
+  evento, temas, pacotes) é uma migration de dados (`*_seed_catalog.sql`).
+- Modelo de dados e permissões: ver `docs/ARCHITECTURE.md`.
+
 ## CI
 
-`.github/workflows/ci.yml` corre em cada PR e em cada push para `main`: formatação → lint →
-typecheck → testes unitários → build → testes e2e. Usa valores fictícios para as variáveis
-de ambiente (não precisa de secrets nesta fase).
+`.github/workflows/ci.yml` corre em cada PR e em cada push para `main`:
+
+1. formatação → lint → typecheck → testes unitários;
+2. Supabase local efémero → testes de RLS (pgTAP) → tipos atualizados → testes de integração;
+3. build → testes e2e (incluindo login por código e permissões).
+
+Não precisa de secrets: usa o Supabase local do próprio CI.
+
+`.github/workflows/db-deploy.yml` aplica as migrations ao Supabase de **produção** quando
+entram na `main` (`supabase db push`). Precisa de três secrets no GitHub
+(**Settings → Secrets and variables → Actions → New repository secret**):
+
+| Secret                  | Onde se obtém                                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `SUPABASE_ACCESS_TOKEN` | supabase.com → avatar → **Account preferences → Access Tokens → Generate new token**                              |
+| `SUPABASE_DB_PASSWORD`  | A password da base de dados (definida ao criar o projeto; pode ser redefinida em **Project Settings → Database**) |
+| `SUPABASE_PROJECT_REF`  | O identificador do projeto: a parte antes de `.supabase.co` no URL do projeto                                     |
+
+## Supabase de produção (passos manuais, uma vez)
+
+No painel do Supabase do projeto:
+
+1. **Authentication → Sign In / Providers → Email**: desligar **Allow new users to sign up**
+   (os clientes são convidados; ninguém se regista sozinho). Manter o provider Email ligado.
+2. **Authentication → Emails → Templates**:
+   - _Magic Link_: assunto `O seu acesso ao Lacrado` e o conteúdo de
+     `supabase/templates/magic_link.html`;
+   - _Invite user_: assunto `Foi convidado para o Lacrado` e o conteúdo de
+     `supabase/templates/invite.html`.
+3. **Authentication → URL Configuration**:
+   - _Site URL_: `https://lacrado-dusky.vercel.app` (mais tarde `https://lacrado.pt`);
+   - _Redirect URLs_: `https://lacrado-dusky.vercel.app/**`, `https://*-after26.vercel.app/**`
+     (previews) e `http://localhost:3000/**`. Quando houver domínio: `https://lacrado.pt/**` e
+     `https://*.lacrado.pt/**`.
+4. **Envio de emails**: o servidor de email incluído no Supabase tem limites baixos (poucos
+   emails por hora). Na Fase 3 liga-se o Resend como SMTP (**Authentication → Emails → SMTP
+   Settings**).
+
+Depois do primeiro deploy da BD (merge para a `main`):
+
+1. **Authentication → Users → Add user → Create new user**: o teu email (pode ficar sem
+   password; marcar _Auto Confirm User_).
+2. Promover a owner, numa destas formas:
+   - localmente, com o `.env.local` a apontar para o projeto de produção:
+     `pnpm owner:promote <o-teu-email>`;
+   - ou no **SQL Editor**: `update public.profiles set role = 'owner' where email = '<o-teu-email>';`
+3. Entrar em `https://lacrado-dusky.vercel.app/studio` com o código que chega por email.
 
 ## Deploy (Vercel)
 
@@ -131,11 +219,17 @@ src/
   app/
     (marketing)/[locale]/   site de marketing (root layout própria)
     (sites)/sites/[slug]/   página do convite (reescrita a partir do host; root layout própria)
+    (admin)/sites/[slug]/admin/  admin do cliente (login + área do anfitrião)
+    (studio)/studio/        backoffice (só owner)
+    (auth)/auth/            login do Studio, /auth/confirm (link do email), /auth/signout
     api/health/             estado da app
     global-not-found.tsx    404 global
   components/ui/            shadcn/ui
+  features/                 formatos JSON: forms (campos dinâmicos → Zod), blocks, themes
   i18n/                     configuração do next-intl
   lib/
+    auth/                   sessão, guards, Server Actions de login
+    features.ts             feature flags por convite (pacote + extras)
     env/                    variáveis de ambiente validadas (client/server)
     supabase/               clientes Supabase (server, browser, proxy, admin)
     hosts.ts                resolução host → superfície
@@ -143,5 +237,12 @@ src/
   proxy.ts                  "middleware" (renomeado no Next.js 16)
   styles/invite.css         CSS base dos convites
 messages/{pt,en}.json       textos da interface
-tests/{unit,e2e}/
+supabase/
+  config.jsonc              Supabase local (Auth: sem sign-up, OTP de 6 dígitos)
+  migrations/               schema + RLS + catálogo (fonte da verdade da BD)
+  seed.sql                  dados de teste (só local/CI)
+  templates/                emails do Auth em PT-PT
+  tests/                    testes pgTAP de RLS
+scripts/promote-owner.ts
+tests/{unit,integration,e2e}/
 ```

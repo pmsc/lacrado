@@ -24,5 +24,51 @@
     "title": "Page not found",
     "body": "The address you opened does not exist or is no longer available.",
     "home": "Back to home"
+  },
+  "auth": {
+    "studioTitle": "Sign in to Studio",
+    "adminTitle": "Host area",
+    "adminSubtitle": "Sign in with the email you gave us to see and manage your invitation's replies.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@example.com",
+    "sendCode": "Get access code",
+    "sending": "Sending…",
+    "codeSent": "If this email has access, you have just received a 6-digit code and a sign-in link. Please check your spam folder too.",
+    "codeLabel": "6-digit code",
+    "verify": "Sign in",
+    "verifying": "Checking…",
+    "otherEmail": "Use another email",
+    "signOut": "Sign out",
+    "errors": {
+      "invalid_email": "Please enter a valid email.",
+      "invalid_code": "The code is invalid or has expired. Request a new one.",
+      "rate_limited": "Too many attempts. Please wait a moment and try again.",
+      "unknown": "Something went wrong. Please try again.",
+      "link": "The link has expired or was already used. Request a new code."
+    }
+  },
+  "studio": {
+    "title": "Studio",
+    "greeting": "Hello, {name}",
+    "eventsByStatus": "Invitations by status",
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "closed": "Closed",
+      "archived": "Archived"
+    },
+    "placeholder": "The full back office (creation wizard, clients, themes) arrives in Phase 4.",
+    "noAccess": "Your account does not have access to Studio."
+  },
+  "admin": {
+    "title": "Host area",
+    "replies": "{count, plural, =0 {No replies yet} one {# reply} other {# replies}}",
+    "role": {
+      "owner": "Platform owner",
+      "host": "Host",
+      "viewer": "Read only"
+    },
+    "placeholder": "The replies table, statistics and export arrive in Phase 3.",
+    "noAccess": "Your account does not have access to this invitation."
   }
 }

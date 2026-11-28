@@ -1,19 +1,22 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import createIntlMiddleware from 'next-intl/middleware'
 
+import { routing } from '@/i18n/routing'
+import { loginUrl, SIGN_OUT_PATH } from '@/lib/auth/paths'
 import { clientEnv } from '@/lib/env/client'
 import { BASE_PATH_HEADER, resolveRequest } from '@/lib/hosts'
-import { updateSession } from '@/lib/supabase/proxy'
-import { routing } from '@/i18n/routing'
+import { forbiddenPage, notFoundPage } from '@/lib/http-pages'
+import { carrySession, updateSession, type ProxySession } from '@/lib/supabase/proxy'
 
 /**
  * Proxy (antigo "middleware" — renomeado no Next.js 16). Corre antes de cada pedido:
  *  1. resolve o host → marketing/Studio, convite (subdomínio ou /c/<slug>) ou 404;
- *  2. renova a sessão Supabase só onde há áreas autenticadas (/studio, /auth, /admin);
+ *  2. nas áreas autenticadas (/studio, /admin do convite) renova a sessão e devolve
+ *     logo o redirect para o login ou um 403 (com o status HTTP certo);
  *  3. aplica o routing de línguas (next-intl) às páginas de marketing.
  *
- * Nota: o proxy não é a única barreira de segurança — cada página/ação protegida
- * verifica de novo a sessão e as permissões no servidor.
+ * O proxy não é a única barreira: as páginas e Server Actions protegidas voltam a
+ * verificar a sessão e as permissões (src/lib/auth/guards.ts), e o RLS protege os dados.
  */
 
 const intl = createIntlMiddleware(routing)
@@ -27,11 +30,15 @@ function startsWithSegment(pathname: string, prefix: string) {
   return pathname === prefix || pathname.startsWith(`${prefix}/`)
 }
 
-function notFound() {
-  return new NextResponse(
-    '<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 · Lacrado</title></head><body style="font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#222"><main style="text-align:center;padding:2rem"><h1 style="font-weight:500">Página não encontrada</h1><p>Este endereço não existe. · This address does not exist.</p></main></body></html>',
-    { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } },
-  )
+function toLogin(request: NextRequest, session: ProxySession) {
+  const { pathname, search } = request.nextUrl
+  const target = new URL(loginUrl(pathname + search), request.url)
+  return carrySession(session.response(), NextResponse.redirect(target))
+}
+
+function forbidden(request: NextRequest, session: ProxySession) {
+  const { pathname, search } = request.nextUrl
+  return carrySession(session.response(), forbiddenPage(SIGN_OUT_PATH, pathname + search))
 }
 
 export async function proxy(request: NextRequest) {
@@ -42,7 +49,7 @@ export async function proxy(request: NextRequest) {
   switch (resolution.type) {
     case 'not-found':
     case 'custom-domain': // Fase 6: procurar o domínio em event_domains.
-      return notFound()
+      return notFoundPage()
 
     case 'site': {
       const url = request.nextUrl.clone()
@@ -52,13 +59,35 @@ export async function proxy(request: NextRequest) {
         headers.set(BASE_PATH_HEADER, resolution.basePath)
         return NextResponse.rewrite(url, { request: { headers } })
       }
-      const isAdmin = startsWithSegment(resolution.pathname, `/sites/${resolution.slug}/admin`)
-      return isAdmin ? updateSession(request, rewrite) : rewrite(request)
+
+      const adminRoot = `/sites/${resolution.slug}/admin`
+      if (!startsWithSegment(resolution.pathname, adminRoot)) return rewrite(request)
+
+      const session = await updateSession(request, rewrite)
+      if (startsWithSegment(resolution.pathname, `${adminRoot}/login`)) return session.response()
+      if (!session.supabase || !session.userId) return toLogin(request, session)
+
+      // O RLS só devolve o convite a membros e ao owner.
+      const { data: event } = await session.supabase
+        .from('events')
+        .select('id')
+        .eq('slug', resolution.slug)
+        .maybeSingle()
+      if (!event) return forbidden(request, session)
+      return session.response()
     }
 
     case 'root': {
-      if (startsWithSegment(pathname, '/studio') || startsWithSegment(pathname, '/auth')) {
-        return updateSession(request, (req) => NextResponse.next({ request: req }))
+      if (startsWithSegment(pathname, '/studio')) {
+        const session = await updateSession(request, (req) => NextResponse.next({ request: req }))
+        if (!session.supabase || !session.userId) return toLogin(request, session)
+        const { data: isOwner } = await session.supabase.rpc('is_owner')
+        if (!isOwner) return forbidden(request, session)
+        return session.response()
+      }
+      if (startsWithSegment(pathname, '/auth')) {
+        const session = await updateSession(request, (req) => NextResponse.next({ request: req }))
+        return session.response()
       }
       if (startsWithSegment(pathname, '/api')) return NextResponse.next()
       return intl(request)

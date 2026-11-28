@@ -149,27 +149,32 @@ pnpm exec playwright install chromium
 Não precisa de secrets: usa o Supabase local do próprio CI.
 
 `.github/workflows/db-deploy.yml` aplica as migrations ao Supabase de **produção** quando
-entram na `main` (`supabase db push`). Precisa de três secrets no GitHub
+entram na `main` (`supabase db push`). Nos PRs que mexem em migrations faz só um ensaio
+(`--dry-run`): confirma os secrets e mostra o que vai ser aplicado, sem alterar nada. Precisa de três secrets no GitHub
 (**Settings → Secrets and variables → Actions → New repository secret**):
 
-| Secret                  | Onde se obtém                                                                                                     |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `SUPABASE_ACCESS_TOKEN` | supabase.com → avatar → **Account preferences → Access Tokens → Generate new token**                              |
-| `SUPABASE_DB_PASSWORD`  | A password da base de dados (definida ao criar o projeto; pode ser redefinida em **Project Settings → Database**) |
-| `SUPABASE_PROJECT_REF`  | O identificador do projeto: a parte antes de `.supabase.co` no URL do projeto                                     |
+| Secret                  | Onde se obtém                                                                                                                                                                                                                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `SUPABASE_ACCESS_TOKEN` | supabase.com → avatar → **Account preferences → Access Tokens → Generate new token**                                                                                                                                                                               |
+| `SUPABASE_DB_PASSWORD`  | A password da base de dados. Não pode ser consultada, só redefinida: **Database → Settings → Reset database password** ([abrir](https://supabase.com/dashboard/project/jwmxwiihajrhbujeilgi/database/settings)). Redefini-la não afeta a app, que usa as API keys. |
+| `SUPABASE_PROJECT_REF`  | O identificador do projeto: a parte antes de `.supabase.co` no URL do projeto                                                                                                                                                                                      |
 
 ## Supabase de produção (passos manuais, uma vez)
 
-No painel do Supabase do projeto:
+No painel do Supabase do projeto. Os links abrem diretamente a página certa do projeto
+`jwmxwiihajrhbujeilgi`: noutro projeto, troca o ref no URL.
 
-1. **Authentication → Sign In / Providers → Email**: desligar **Allow new users to sign up**
+1. **Authentication → Sign In / Providers → Email**
+   ([abrir](https://supabase.com/dashboard/project/jwmxwiihajrhbujeilgi/auth/providers)): desligar **Allow new users to sign up**
    (os clientes são convidados; ninguém se regista sozinho). Manter o provider Email ligado.
-2. **Authentication → Emails → Templates**:
+2. **Authentication → Emails → Templates**
+   ([abrir](https://supabase.com/dashboard/project/jwmxwiihajrhbujeilgi/auth/templates)):
    - _Magic Link_: assunto `O seu acesso ao Lacrado` e o conteúdo de
      `supabase/templates/magic_link.html`;
    - _Invite user_: assunto `Foi convidado para o Lacrado` e o conteúdo de
      `supabase/templates/invite.html`.
-3. **Authentication → URL Configuration**:
+3. **Authentication → URL Configuration**
+   ([abrir](https://supabase.com/dashboard/project/jwmxwiihajrhbujeilgi/auth/url-configuration)):
    - _Site URL_: `https://lacrado-dusky.vercel.app` (mais tarde `https://lacrado.pt`);
    - _Redirect URLs_: `https://lacrado-dusky.vercel.app/**`, `https://*-after26.vercel.app/**`
      (previews) e `http://localhost:3000/**`. Quando houver domínio: `https://lacrado.pt/**` e

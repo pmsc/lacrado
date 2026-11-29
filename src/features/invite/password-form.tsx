@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useActionState, useEffect, useState } from 'react'
 
 import { Seal } from '@/components/brand/seal'
 import { unlockInvite, type UnlockState } from '@/features/events/actions'
@@ -15,8 +15,24 @@ type Labels = {
   rateLimited: string
 }
 
-export function PasswordForm({ slug, labels }: { slug: string; labels: Labels }) {
+/**
+ * `placeholder`: versão inerte mostrada enquanto o servidor confirma o cookie de acesso
+ * (fallback do Suspense) — um envio aí perdia-se quando o formulário verdadeiro chega.
+ */
+export function PasswordForm({
+  slug,
+  labels,
+  placeholder = false,
+}: {
+  slug: string
+  labels: Labels
+  placeholder?: boolean
+}) {
   const [state, action, pending] = useActionState<UnlockState, FormData>(unlockInvite, {})
+  // Até o formulário estar pronto no browser, um envio "nativo" não mostraria o erro.
+  const [ready, setReady] = useState(false)
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- marca a hidratação
+  useEffect(() => setReady(true), [])
   const error =
     state.error === 'rate_limited' ? labels.rateLimited : state.error ? labels.error : null
 
@@ -36,6 +52,7 @@ export function PasswordForm({ slug, labels }: { slug: string; labels: Labels })
           type="password"
           required
           autoComplete="current-password"
+          disabled={placeholder}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? 'password-erro' : undefined}
           className="input mt-2"
@@ -45,7 +62,11 @@ export function PasswordForm({ slug, labels }: { slug: string; labels: Labels })
             {error}
           </p>
         ) : null}
-        <button type="submit" className="btn btn-primary mt-6 w-full" disabled={pending}>
+        <button
+          type="submit"
+          className="btn btn-primary mt-6 w-full"
+          disabled={pending || !ready || placeholder}
+        >
           {pending ? labels.submitting : labels.submit}
         </button>
       </form>

@@ -6,7 +6,10 @@ const MAILPIT_URL = process.env.MAILPIT_URL ?? 'http://127.0.0.1:54324'
 /** Só corre os testes com base de dados quando o Supabase local está ligado. */
 export const hasSupabase = process.env.E2E_SUPABASE === '1'
 
-type MailpitMessage = { ID: string; Created: string; To: { Address: string }[] }
+type MailpitMessage = { ID: string; Created: string; Subject: string; To: { Address: string }[] }
+
+/** Assunto do email de login (supabase/config.jsonc); a caixa também recebe os emails da app. */
+const LOGIN_SUBJECT = 'O seu acesso ao Lacrado'
 
 /** Espera pelo email de login mais recente para `email`, enviado depois de `since`. */
 export async function waitForLoginEmail(email: string, since: Date) {
@@ -19,6 +22,7 @@ export async function waitForLoginEmail(email: string, since: Date) {
         )
         const body = (await res.json()) as { messages: MailpitMessage[] }
         found = body.messages
+          .filter((m) => m.Subject === LOGIN_SUBJECT)
           .filter((m) => new Date(m.Created).getTime() >= since.getTime() - 1000)
           .sort((a, b) => b.Created.localeCompare(a.Created))[0]
         return Boolean(found)

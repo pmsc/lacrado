@@ -64,8 +64,90 @@
       "host": "Anfitrião",
       "viewer": "Só leitura"
     },
-    "placeholder": "A tabela de respostas, as estatísticas e a exportação chegam na Fase 3.",
-    "noAccess": "A sua conta não tem acesso a este convite."
+    "noAccess": "A sua conta não tem acesso a este convite.",
+    "viewInvite": "Ver convite",
+    "share": {
+      "title": "Partilhar o convite",
+      "copy": "Copiar link",
+      "copied": "Link copiado",
+      "qr": "Código QR do convite",
+      "downloadQr": "Descarregar QR (SVG)"
+    },
+    "stats": {
+      "title": "Resumo",
+      "replies": "Respostas",
+      "yes": "Vão",
+      "no": "Não vão",
+      "people": "Pessoas confirmadas",
+      "noReply": "Sem resposta",
+      "noReplyNote": "Disponível quando houver lista de convidados (links pessoais).",
+      "options": "Escolhas de quem vai",
+      "dietary": "Alergias e restrições",
+      "none": "Nenhuma indicada.",
+      "upgrade": "As estatísticas detalhadas estão incluídas a partir do pacote Premium."
+    },
+    "table": {
+      "title": "Respostas",
+      "search": "Pesquisar",
+      "searchPlaceholder": "Nome, email, mensagem…",
+      "attending": "Presença",
+      "all": "Todas",
+      "yes": "Vão",
+      "no": "Não vão",
+      "unknown": "Sem indicação",
+      "filterBy": "{field}",
+      "any": "Qualquer",
+      "received": "Recebida",
+      "origin": "Origem",
+      "originGuest": "Convidado",
+      "originAdmin": "Anfitrião",
+      "originImport": "Importada",
+      "sortBy": "Ordenar por {field}",
+      "empty": "Ainda não há respostas.",
+      "noMatches": "Nenhuma resposta corresponde aos filtros.",
+      "count": "{shown, plural, one {# resposta} other {# respostas}} de {total}",
+      "clear": "Limpar filtros",
+      "actions": "Ações",
+      "edit": "Editar",
+      "delete": "Apagar",
+      "add": "Adicionar resposta",
+      "form": "Formulário"
+    },
+    "export": {
+      "excel": "Exportar Excel",
+      "pdf": "Exportar PDF",
+      "note": "A exportação respeita os filtros ativos.",
+      "pdfUpgrade": "O PDF está incluído a partir do pacote Premium."
+    },
+    "editor": {
+      "addTitle": "Adicionar resposta",
+      "editTitle": "Editar resposta",
+      "save": "Guardar",
+      "saving": "A guardar…",
+      "cancel": "Cancelar",
+      "saved": "Resposta guardada.",
+      "fixErrors": "Verifique os campos assinalados.",
+      "forbidden": "Não tem permissão para alterar respostas.",
+      "unknown": "Ocorreu um erro. Tente de novo.",
+      "required": "Este campo é obrigatório.",
+      "invalid": "Verifique este campo.",
+      "optional": "opcional"
+    },
+    "delete": {
+      "title": "Apagar resposta?",
+      "body": "A resposta de {name} deixa de aparecer na lista e nas exportações.",
+      "confirm": "Apagar",
+      "cancel": "Cancelar"
+    },
+    "settings": {
+      "title": "Notificações",
+      "notify": "Receber um email a cada nova resposta",
+      "digest": "Receber um resumo diário (só nos dias com respostas novas)",
+      "saved": "Preferências guardadas.",
+      "save": "Guardar preferências",
+      "emailOff": "Os emails ainda não estão ativos nesta plataforma; as preferências ficam guardadas."
+    },
+    "editUpgrade": "Editar e apagar respostas está incluído a partir do pacote Premium."
   },
   "invite": {
     "opening": {

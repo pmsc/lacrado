@@ -64,8 +64,90 @@
       "host": "Host",
       "viewer": "Read only"
     },
-    "placeholder": "The replies table, statistics and export arrive in Phase 3.",
-    "noAccess": "Your account does not have access to this invitation."
+    "noAccess": "Your account does not have access to this invitation.",
+    "viewInvite": "View invitation",
+    "share": {
+      "title": "Share the invitation",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "qr": "Invitation QR code",
+      "downloadQr": "Download QR (SVG)"
+    },
+    "stats": {
+      "title": "Summary",
+      "replies": "Replies",
+      "yes": "Attending",
+      "no": "Not attending",
+      "people": "Confirmed guests",
+      "noReply": "No reply",
+      "noReplyNote": "Available once there is a guest list (personal links).",
+      "options": "Choices of those attending",
+      "dietary": "Allergies and dietary needs",
+      "none": "None given.",
+      "upgrade": "Detailed statistics are included from the Premium package."
+    },
+    "table": {
+      "title": "Replies",
+      "search": "Search",
+      "searchPlaceholder": "Name, email, message…",
+      "attending": "Attendance",
+      "all": "All",
+      "yes": "Attending",
+      "no": "Not attending",
+      "unknown": "Not stated",
+      "filterBy": "{field}",
+      "any": "Any",
+      "received": "Received",
+      "origin": "Source",
+      "originGuest": "Guest",
+      "originAdmin": "Host",
+      "originImport": "Imported",
+      "sortBy": "Sort by {field}",
+      "empty": "No replies yet.",
+      "noMatches": "No replies match the filters.",
+      "count": "{shown, plural, one {# reply} other {# replies}} of {total}",
+      "clear": "Clear filters",
+      "actions": "Actions",
+      "edit": "Edit",
+      "delete": "Delete",
+      "add": "Add reply",
+      "form": "Form"
+    },
+    "export": {
+      "excel": "Export Excel",
+      "pdf": "Export PDF",
+      "note": "Exports follow the active filters.",
+      "pdfUpgrade": "PDF export is included from the Premium package."
+    },
+    "editor": {
+      "addTitle": "Add reply",
+      "editTitle": "Edit reply",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "saved": "Reply saved.",
+      "fixErrors": "Please check the highlighted fields.",
+      "forbidden": "You are not allowed to change replies.",
+      "unknown": "Something went wrong. Please try again.",
+      "required": "This field is required.",
+      "invalid": "Please check this field.",
+      "optional": "optional"
+    },
+    "delete": {
+      "title": "Delete reply?",
+      "body": "The reply from {name} will no longer appear in the list or exports.",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    },
+    "settings": {
+      "title": "Notifications",
+      "notify": "Email me for every new reply",
+      "digest": "Send me a daily summary (only on days with new replies)",
+      "saved": "Preferences saved.",
+      "save": "Save preferences",
+      "emailOff": "Emails are not active on this platform yet; your preferences are saved."
+    },
+    "editUpgrade": "Editing and deleting replies is included from the Premium package."
   },
   "invite": {
     "opening": {

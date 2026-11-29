@@ -50,8 +50,8 @@ export async function InviteView({ event, lang }: { event: PublicEvent; lang: st
         <a href="#conteudo" className="skip-link">
           {t('hero.skip')}
         </a>
-        {event.locales.length > 1 ? (
-          <LanguageSwitcher locales={event.locales} current={locale} label={t('language.label')} />
+        {ctx.locales.length > 1 ? (
+          <LanguageSwitcher locales={ctx.locales} current={locale} label={t('language.label')} />
         ) : null}
         {endsAt ? <EndedNotice endsAt={endsAt} text={t('state.ended')} /> : null}
         <main id="conteudo">

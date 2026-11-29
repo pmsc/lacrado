@@ -3,13 +3,16 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { effectiveLocale } from '@/features/invite/context'
 
 describe('língua efetiva do convite', () => {
-  const event = { locales: ['pt', 'en'], default_locale: 'pt' }
+  const event = { locales: ['pt', 'en'], default_locale: 'pt', features: { max_locales: 2 } }
   it('usa a língua pedida se o convite a tiver', () => {
     expect(effectiveLocale(event, 'en')).toBe('en')
     expect(effectiveLocale(event, 'pt')).toBe('pt')
   })
   it('caminho sem língua num convite sem PT → língua por defeito', () => {
     expect(effectiveLocale({ locales: ['en'], default_locale: 'en' }, 'pt')).toBe('en')
+  })
+  it('língua acima do limite do pacote → null (404)', () => {
+    expect(effectiveLocale({ ...event, features: { max_locales: 1 } }, 'en')).toBeNull()
   })
   it('língua que o convite não tem → null (404)', () => {
     expect(effectiveLocale({ locales: ['pt'], default_locale: 'pt' }, 'en')).toBeNull()

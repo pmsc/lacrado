@@ -20,6 +20,8 @@ export const BLOCK_TYPES = [
   'form',
   'calendar',
   'text',
+  'people',
+  'info',
   'footer',
 ] as const
 

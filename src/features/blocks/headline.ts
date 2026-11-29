@@ -29,6 +29,7 @@ export function mainLocation(ctx: HeadlineContext) {
   return (
     readDetail(d, 'ceremony', locationSchema) ??
     readDetail(d, 'venue', locationSchema) ??
+    readDetail(d, 'church', locationSchema) ??
     readDetail(d, 'reception', locationSchema)
   )
 }

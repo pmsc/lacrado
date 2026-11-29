@@ -40,6 +40,15 @@ const galleryImage = z.object({
   alt: textValueSchema.optional(),
 })
 
+const personItem = z.object({
+  name: z.string().min(1),
+  role: textValueSchema.optional(),
+  bio: textValueSchema.optional(),
+  photo: z.string().optional(),
+})
+
+const infoItem = z.object({ label: textValueSchema, value: textValueSchema })
+
 const venueItem = locationSchema.extend({
   label: textValueSchema.optional(),
   time: z.string().optional(),
@@ -76,6 +85,10 @@ export const blockPropsSchemas = {
   form: z.object({ title, form_key: z.string().default('rsvp') }),
   calendar: z.object({ title }),
   text: z.object({ title, text: textValueSchema.optional() }),
+  /** Pessoas: formadores, oradores, padrinhos… (por omissão de details.trainers/speakers/godparents). */
+  people: z.object({ title, items: z.array(personItem).optional() }),
+  /** Informações práticas: preço, vagas, materiais, o que levar… */
+  info: z.object({ title, items: z.array(infoItem).optional() }),
   footer: z.object({ text: textValueSchema.optional() }),
 } satisfies Record<BlockType, z.ZodType>
 
@@ -159,7 +172,10 @@ export const blockEditorFields: Record<BlockType, FieldSchema> = {
             label: L('Etiqueta (ex.: Cerimónia)', 'Label (e.g. Ceremony)'),
           },
           { key: 'time', type: 'time', label: L('Hora', 'Time') },
-          { key: 'location', type: 'location', label: L('Local', 'Venue'), required: true },
+          { key: 'name', type: 'text', label: L('Nome do local', 'Place name') },
+          { key: 'address', type: 'text', label: L('Morada', 'Address'), required: true },
+          { key: 'lat', type: 'number', label: L('Latitude', 'Latitude'), min: -90, max: 90 },
+          { key: 'lng', type: 'number', label: L('Longitude', 'Longitude'), min: -180, max: 180 },
         ],
       },
     ],
@@ -243,6 +259,43 @@ export const blockEditorFields: Record<BlockType, FieldSchema> = {
   text: {
     version: 1,
     fields: [titleField, { key: 'text', type: 'richtext', label: L('Texto', 'Text') }],
+  },
+  people: {
+    version: 1,
+    fields: [
+      titleField,
+      {
+        key: 'items',
+        type: 'repeater',
+        label: L('Pessoas', 'People'),
+        fields: [
+          { key: 'name', type: 'text', label: L('Nome', 'Name'), required: true },
+          { key: 'role', type: 'text', label: L('Papel / cargo', 'Role') },
+          { key: 'bio', type: 'textarea', label: L('Apresentação', 'Bio') },
+          { key: 'photo', type: 'image', label: L('Fotografia', 'Photo') },
+        ],
+      },
+    ],
+  },
+  info: {
+    version: 1,
+    fields: [
+      titleField,
+      {
+        key: 'items',
+        type: 'repeater',
+        label: L('Informações', 'Details'),
+        fields: [
+          {
+            key: 'label',
+            type: 'text',
+            label: L('Etiqueta (ex.: Preço)', 'Label (e.g. Price)'),
+            required: true,
+          },
+          { key: 'value', type: 'text', label: L('Valor', 'Value'), required: true },
+        ],
+      },
+    ],
   },
   footer: {
     version: 1,

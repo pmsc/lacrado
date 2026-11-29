@@ -6,14 +6,17 @@ import { themeTokensSchema } from '@/features/themes/schema'
 
 import { jsonLiterals } from './sql-json'
 
-const tokens = jsonLiterals('20261129100000_theme_tokens_fase2.sql')
+const tokens = [
+  ...jsonLiterals('20261129100000_theme_tokens_fase2.sql'),
+  ...jsonLiterals('20261129180000_catalog_fase4.sql'),
+]
   .map((value) => themeTokensSchema.safeParse(value))
   .filter((r) => r.success)
   .map((r) => r.data)
 
 describe('temas do catálogo (Fase 2)', () => {
-  it('a migration traz os 7 temas com tokens válidos', () => {
-    expect(tokens).toHaveLength(7)
+  it('as migrations trazem os 7 + 15 temas com tokens válidos', () => {
+    expect(tokens).toHaveLength(22)
   })
 
   it.each(tokens.map((t, i) => [i, t] as const))('tema %i cumpre o contraste AA', (_, t) => {

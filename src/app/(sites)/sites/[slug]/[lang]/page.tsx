@@ -70,7 +70,7 @@ async function Invite({ params }: Pick<Props, 'params'>) {
       <Suspense
         fallback={
           <BrandShell>
-            <PasswordForm slug={slug} labels={labels} />
+            <PasswordForm slug={slug} labels={labels} placeholder />
           </BrandShell>
         }
       >

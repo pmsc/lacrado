@@ -40,13 +40,20 @@ describe('catálogo (migration de dados)', () => {
     }
   })
 
-  it('temas: tokens válidos; 3 por tipo inicial + 1 universal', async () => {
+  it('temas: tokens válidos; 3 por tipo (exceto Personalizado) + 1 universal', async () => {
     const { data } = await anonClient().from('themes').select('slug, tokens, event_type_id')
     for (const th of data!) {
       expect(themeTokensSchema.safeParse(th.tokens).error?.issues, th.slug).toBeUndefined()
     }
     expect(data!.filter((t) => t.event_type_id === null)).toHaveLength(1)
-    expect(data).toHaveLength(7)
+    expect(data).toHaveLength(22)
+    const { data: types } = await anonClient().from('event_types').select('id, slug')
+    for (const type of types!.filter((t) => t.slug !== 'personalizado')) {
+      expect(
+        data!.filter((t) => t.event_type_id === type.id).length,
+        type.slug,
+      ).toBeGreaterThanOrEqual(3)
+    }
   })
 
   it('pacotes: features completas e preços por definir (placeholder)', async () => {

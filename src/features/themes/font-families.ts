@@ -17,6 +17,8 @@ export const THEME_FONT_FAMILIES = [
   'DM Sans',
   'Jost',
   'Nunito',
+  'Space Grotesk',
+  'Libre Baskerville',
 ] as const
 
 export type ThemeFontFamily = (typeof THEME_FONT_FAMILIES)[number]

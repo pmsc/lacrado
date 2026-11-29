@@ -11,6 +11,7 @@ import type { BlockType } from './schema'
 export const ESSENTIAL_BLOCKS: readonly BlockType[] = [
   'hero',
   'text',
+  'info',
   'schedule',
   'venue',
   'dress_code',

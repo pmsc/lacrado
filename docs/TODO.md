@@ -93,14 +93,19 @@ prevista · 🔧 melhoria técnica · 💶 custo.
 
 ## 🧩 Funcionalidades previstas na especificação
 
-### Fase 4 — Studio (em curso)
+### Fase 4 — Studio (em revisão)
 
-- [ ] Assistente de criação com pré-visualização ao vivo
-- [ ] Upload de imagens
-- [ ] Gestão de clientes (convidar, associar a convites)
-- [ ] Restantes tipos de evento e temas (Noivado, Batizado, Churrasco, Workshop, Corporativo)
-- [ ] Editor de tipo personalizado e de tema personalizado
-- [ ] Aceitação: criar um convite de Workshop do zero, sem código, e publicá-lo
+- [x] Assistente de criação com pré-visualização ao vivo
+- [x] Upload de imagens
+- [x] Gestão de clientes (convidar, associar a convites)
+- [x] Restantes tipos de evento e temas (Noivado, Batizado, Churrasco, Workshop, Corporativo)
+- [x] Editor de tipo personalizado e de tema personalizado
+- [x] Aceitação: criar um convite de Workshop do zero, sem código, e publicá-lo (e2e)
+- [ ] **Validar em produção:** entrar em `/studio` com o email da conta Supabase, criar um
+      convite de teste e convidar-se a si próprio como cliente (outro email) pelo link
+- [ ] Ainda no Studio (melhorias): registo das rondas de revisão (`event_revisions`),
+      apagar/arquivar convites em lote, notas internas (`event_internal.notes`), preços dos
+      pacotes editáveis, galeria com reordenação por arrastar
 
 ### Fase 5 — Site de marketing
 
@@ -141,6 +146,12 @@ prevista · 🔧 melhoria técnica · 💶 custo.
 - [ ] Rever as traduções EN e o tom dos textos (PT-PT) de toda a app.
 - [ ] Ilustrações/fotografias próprias para os temas e imagens de pré-visualização dos temas
       (`themes.preview_image_path`).
+- [ ] Temas personalizados (`is_custom`) não são legíveis pelo anfitrião (RLS): o PDF do
+      admin usa então as cores de recurso. Expor só os tokens do tema do seu convite.
+- [ ] Imagens carregadas no Studio: limpar ficheiros órfãos do Storage (quando se troca ou
+      remove uma imagem) e gerar variantes otimizadas.
+- [ ] O CSS das fontes dos convites inclui as 15 famílias (só as usadas são descarregadas);
+      se o Lighthouse descer, gerar o CSS das fontes por tema.
 - [ ] Mostrar "Já não há vagas" no convite antes de o convidado responder (hoje só aparece ao
       enviar, para a página continuar em cache).
 

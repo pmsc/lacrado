@@ -1,20 +1,8 @@
 {
   "meta": {
-    "title": "Lacrado — digital invitations",
-    "description": "Elegant, bespoke digital invitations for weddings, birthdays and other events."
-  },
-  "home": {
-    "eyebrow": "Under construction",
-    "title": "Hello from Lacrado",
-    "subtitle": "Bespoke digital invitations. Almost sealed.",
-    "switchLocale": "Português",
-    "status": {
-      "label": "Service status",
-      "supabase": "Supabase",
-      "checking": "checking…",
-      "ok": "connected",
-      "error": "unreachable"
-    }
+    "title": "Lacrado — bespoke digital invitations",
+    "description": "Elegant digital invitations for weddings, birthdays, christenings and events. Designed for you, with replies neatly organised.",
+    "siteName": "Lacrado"
   },
   "notFound": {
     "title": "Page not found",
@@ -59,7 +47,8 @@
       "clients": "Clients",
       "types": "Event types",
       "themes": "Themes",
-      "new": "New invitation"
+      "new": "New invitation",
+      "leads": "Requests"
     },
     "list": {
       "title": "Invitations",
@@ -329,6 +318,25 @@
       "coordsHelp": "Optional: in Google Maps, right-click the place and copy the coordinates. With them, the map appears on the invitation.",
       "altText": "Image description (for screen readers)",
       "addImage": "Add image"
+    },
+    "leads": {
+      "title": "Quote requests",
+      "empty": "No requests yet.",
+      "date": "Received",
+      "name": "Name",
+      "contact": "Contact",
+      "event": "Event",
+      "package": "Package",
+      "message": "Message",
+      "status": "Status",
+      "statuses": {
+        "new": "New",
+        "contacted": "Contacted",
+        "won": "Won",
+        "lost": "Lost",
+        "spam": "Spam"
+      },
+      "reply": "Reply by email"
     }
   },
   "admin": {
@@ -593,7 +601,268 @@
     "what": "What information: whatever you fill in on the invitation form (for example name, contact, attendance and dietary needs).",
     "why": "What for: only to organise the event you replied to. It is not used for advertising or shared with third parties.",
     "how": "For how long: until the end of the period the invitation stays online; after that it is anonymised or deleted.",
-    "rights": "Your rights: you can ask the hosts, or Lacrado, to access, correct or delete your information.",
-    "back": "Back"
+    "rights": "Your rights: you can ask the hosts, or Lacrado, to access, correct or delete your information."
+  },
+  "site": {
+    "nav": {
+      "how": "How it works",
+      "themes": "Themes & examples",
+      "packages": "Packages",
+      "contact": "Contact",
+      "cta": "Request a quote",
+      "menu": "Menu",
+      "language": "Language",
+      "switchTo": "Português",
+      "home": "Home"
+    },
+    "footer": {
+      "tagline": "Bespoke digital invitations. They open like a letter and organise the replies for you.",
+      "legal": "Legal",
+      "privacy": "Privacy policy",
+      "terms": "Terms and conditions",
+      "cookies": "Cookies",
+      "rights": "© {year} Lacrado. All rights reserved.",
+      "clients": "Host area",
+      "clientsHelp": "Hosts sign in through their invitation link."
+    },
+    "home": {
+      "eyebrow": "Digital invitations · made for you",
+      "title": "The invitation arrives <em>sealed</em>. Excitement opens it.",
+      "subtitle": "We design your digital invitation, send you the link to share and take care of the RSVPs. All you need to choose is the song for the first dance.",
+      "ctaPrimary": "Request a quote",
+      "ctaSecondary": "See example invitations",
+      "trust": "Weddings · birthdays · christenings · engagements · workshops · company events",
+      "howTitle": "From the first email to the last toast",
+      "steps": {
+        "1": {
+          "title": "Tell us about the event",
+          "body": "Date, venues, your story, what you want to ask your guests. No endless forms."
+        },
+        "2": {
+          "title": "We design and write",
+          "body": "We choose the theme with you, put the sections together and show you the invitation before it goes live."
+        },
+        "3": {
+          "title": "Share the link",
+          "body": "By WhatsApp, email or QR code. Replies arrive neatly in your host area."
+        }
+      },
+      "featuresTitle": "Designed for hosts — and for guests",
+      "features": {
+        "mobile": {
+          "title": "Made for phones",
+          "body": "Fast, easy to read and works on any phone. That's where almost everyone will open it."
+        },
+        "rsvp": {
+          "title": "Replies, organised",
+          "body": "Who's coming, how many, menus and allergies. All in a table you can filter and export to Excel or PDF."
+        },
+        "seal": {
+          "title": "Opens like a letter",
+          "body": "A wax-seal or envelope opening, subtle and elegant, that respects those who prefer less motion."
+        },
+        "languages": {
+          "title": "Portuguese and English",
+          "body": "For guests coming from abroad: the invitation switches language with one tap."
+        },
+        "practical": {
+          "title": "Everything at hand",
+          "body": "Add to calendar, open in Google Maps or Waze, IBAN and MB Way for gifts."
+        },
+        "private": {
+          "title": "For guests only",
+          "body": "Invitations don't show up on Google and can have a password. Only the hosts see the replies."
+        }
+      },
+      "demosTitle": "Example invitations",
+      "demosSubtitle": "Fictional invitations that really work. Open them on your phone.",
+      "demoOpen": "Open invitation",
+      "packagesTitle": "Three packages, no small print",
+      "packagesSubtitle": "From the essentials to fully bespoke.",
+      "packagesLink": "Compare packages",
+      "faqTitle": "Frequently asked questions",
+      "faq": {
+        "1": {
+          "q": "How long does it take?",
+          "a": "It depends on the package and the revisions. Our quote includes the timeline for your event — and if you're in a hurry, let us know."
+        },
+        "2": {
+          "q": "Do guests need to install anything?",
+          "a": "No. The invitation is a web page that opens in the browser on any phone or computer."
+        },
+        "3": {
+          "q": "Can we change things after it goes live?",
+          "a": "Yes. We always handle small fixes; bigger changes count towards your package's revision rounds."
+        },
+        "4": {
+          "q": "How do we see the replies?",
+          "a": "You get your own host area with a summary, the list of replies and Excel export (and PDF from Premium)."
+        },
+        "5": {
+          "q": "Can the invitation use our own domain?",
+          "a": "Yes, with the Exclusive package we handle everything, including the domain for the first year."
+        }
+      },
+      "ctaTitle": "Shall we seal your invitation?",
+      "ctaBody": "Tell us what you're planning. We'll reply with a tailored quote, no strings attached."
+    },
+    "how": {
+      "title": "How it works",
+      "intro": "A Lacrado invitation is made by us, for you. No complicated editors or generic templates: we talk to you, design it and hand over an invitation ready to share.",
+      "stepsTitle": "Step by step",
+      "steps": {
+        "1": {
+          "title": "Quote request",
+          "body": "Fill in the contact form. We reply with questions, theme suggestions and a quote."
+        },
+        "2": {
+          "title": "Event details",
+          "body": "Send us dates, venues, times, texts and photos (if you like). We help write whatever's missing."
+        },
+        "3": {
+          "title": "First version",
+          "body": "We build the invitation and send you a preview link."
+        },
+        "4": {
+          "title": "Revisions",
+          "body": "We fine-tune texts, colours and sections until it's just as you pictured, within your package's rounds."
+        },
+        "5": {
+          "title": "Going live",
+          "body": "The invitation goes online at its own address. Share the link or the QR code."
+        },
+        "6": {
+          "title": "Replies",
+          "body": "Follow the RSVPs in your host area and get email notifications."
+        }
+      },
+      "needTitle": "What we need from you",
+      "need": [
+        "Names, date and time of the event",
+        "Venues (addresses or Google Maps links)",
+        "What you'd like to ask your guests",
+        "Texts and photos, if you have them (optional)"
+      ],
+      "afterTitle": "After the event",
+      "afterBody": "The invitation stays online for your package's period. After that, guest data is anonymised or deleted, as GDPR requires."
+    },
+    "themes": {
+      "title": "Themes and example invitations",
+      "intro": "Each kind of event has themes with their own personality. All of them can be adjusted to your colours and fonts.",
+      "demosTitle": "Try them live",
+      "typesTitle": "Themes by event type",
+      "fonts": "{heading} · {body}",
+      "custom": "Want something different? With the Exclusive package we create a fully bespoke theme."
+    },
+    "packages": {
+      "title": "Packages",
+      "intro": "Every invitation is made by us and includes the host area. Choose the level of detail.",
+      "popular": "Most popular",
+      "choose": "Request a quote",
+      "online": "Online for {months} months after the event",
+      "revisions": "{count, plural, one {# revision round} other {# revision rounds}}",
+      "revisionsUnlimited": "Unlimited revisions before going live",
+      "compareTitle": "Detailed comparison",
+      "feature": "Feature",
+      "yes": "Included",
+      "no": "—",
+      "rows": {
+        "theme_level": "Themes",
+        "section_level": "Sections",
+        "max_locales": "Languages",
+        "custom_rsvp": "Custom RSVP questions",
+        "multiple_forms": "Multiple forms",
+        "excel_export": "Excel export",
+        "admin_edit": "Edit and delete replies",
+        "stats": "Statistics",
+        "pdf_export": "PDF export",
+        "email_notifications": "Email for every reply",
+        "daily_digest": "Daily summary",
+        "multiple_hosts": "Multiple hosts",
+        "countdown": "Countdown",
+        "calendar": "Add to calendar",
+        "seal_animation": "Wax-seal opening",
+        "custom_domain": "Own domain"
+      },
+      "values": {
+        "single": "1 theme",
+        "all": "All themes + adjustments",
+        "custom": "Fully bespoke theme",
+        "essential": "Essentials",
+        "allSections": "All",
+        "customSections": "All + bespoke",
+        "unlimited": "Unlimited"
+      },
+      "extrasTitle": "Add-ons",
+      "extras": [
+        "Extra language",
+        "Extra revision round",
+        "Save-the-date",
+        "Own domain",
+        "Longer online period"
+      ],
+      "extrasNote": "Add-ons can be added to any package.",
+      "priceNote": "PLACEHOLDER — prices are still being defined. Request a quote and we'll reply with the price for your event."
+    },
+    "contact": {
+      "title": "Request a quote",
+      "intro": "Tell us what you're planning. We'll reply with questions, suggestions and a tailored quote.",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "eventType": "Type of event",
+      "eventDate": "Event date",
+      "package": "Package",
+      "packageUnsure": "Not sure yet",
+      "message": "Message",
+      "messagePlaceholder": "E.g. wedding for 120 guests, ceremony in Sintra and reception at the same estate…",
+      "consent": "I agree that Lacrado may use this information to reply to my request.",
+      "privacy": "Privacy policy",
+      "submit": "Send request",
+      "submitting": "Sending…",
+      "successTitle": "It's sealed.",
+      "successBody": "We have your request and will reply soon to the email you gave us.",
+      "errors": {
+        "invalid": "Please check the highlighted fields.",
+        "required": "This field is required.",
+        "consent": "To send, please agree to the use of your information.",
+        "spam": "We couldn't send it. Wait a few seconds and try again.",
+        "rateLimited": "Too many attempts. Please try again later.",
+        "captcha": "Please confirm you are not a robot and try again.",
+        "unknown": "Something went wrong. Please try again."
+      },
+      "optional": "optional"
+    },
+    "legal": {
+      "placeholder": "PLACEHOLDER — provisional legal text, to be reviewed by a lawyer before launch.",
+      "termsTitle": "Terms and conditions",
+      "terms": [
+        "These terms govern Lacrado services (designing and publishing digital invitations and the host area).",
+        "Price, package and revision rounds are those of the quote accepted by the client.",
+        "The client confirms they may use the texts and images they send us and that they inform guests about how their data is handled.",
+        "The invitation stays online for the package period; after that, guest data is anonymised or deleted.",
+        "For any question, please use the contact form."
+      ],
+      "cookiesTitle": "Cookies",
+      "cookies": [
+        "The site and the invitations only use strictly necessary cookies: the session of those who sign in to the host area or the Studio and, for password-protected invitations, the access already granted.",
+        "We don't use advertising or third-party analytics cookies, so we don't ask for cookie consent.",
+        "You can delete cookies in your browser settings; you will then need to sign in again."
+      ]
+    },
+    "email": {
+      "ownerSubject": "New quote request: {name}",
+      "ownerTitle": "New quote request",
+      "ownerIntro": "{name} requested a quote on the website.",
+      "ownerButton": "See requests in the Studio",
+      "leadSubject": "We have your request · Lacrado",
+      "leadTitle": "It's sealed.",
+      "leadIntro": "Hello {name}, thank you for getting in touch! We have your request and will reply soon.",
+      "footer": "Sent by Lacrado — digital invitations."
+    },
+    "og": {
+      "title": "Bespoke digital invitations",
+      "subtitle": "Weddings, birthdays, christenings and events — with replies neatly organised."
+    }
   }
 }

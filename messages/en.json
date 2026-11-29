@@ -105,7 +105,7 @@
       "sortBy": "Sort by {field}",
       "empty": "No replies yet.",
       "noMatches": "No replies match the filters.",
-      "count": "{shown, plural, one {# reply} other {# replies}} of {total}",
+      "count": "{shown, plural, =0 {No replies} one {# reply} other {# replies}} of {total}",
       "clear": "Clear filters",
       "actions": "Actions",
       "edit": "Edit",

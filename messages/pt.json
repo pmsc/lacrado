@@ -105,7 +105,7 @@
       "sortBy": "Ordenar por {field}",
       "empty": "Ainda não há respostas.",
       "noMatches": "Nenhuma resposta corresponde aos filtros.",
-      "count": "{shown, plural, one {# resposta} other {# respostas}} de {total}",
+      "count": "{shown, plural, =0 {Nenhuma resposta} one {# resposta} other {# respostas}} de {total}",
       "clear": "Limpar filtros",
       "actions": "Ações",
       "edit": "Editar",

@@ -71,6 +71,12 @@ describe('filtros e ordenação das respostas', () => {
     expect(fish.map((r) => r.data.name).sort()).toEqual(['Inês', 'Maria Oliveira'])
   })
 
+  it('um filtro de opção vazio ("Qualquer") não filtra', () => {
+    expect(applyFilters(rows, schema, { ...DEFAULT_FILTERS, options: { menu: '' } })).toHaveLength(
+      4,
+    )
+  })
+
   it('ordena por campo e pela data', () => {
     const byName = applyFilters(rows, schema, { ...DEFAULT_FILTERS, sort: 'name', dir: 'asc' })
     expect(byName.map((r) => r.data.name)).toEqual([

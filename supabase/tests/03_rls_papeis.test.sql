@@ -43,13 +43,14 @@ select is_empty($$ select 1 from public.submissions $$, 'utilizador sem convites
 reset role;
 select pg_temp.as_user('00000000-0000-4000-a000-000000000001');
 
--- (os convites demo-* vêm da migration de demonstração e também são visíveis)
-select is((select count(*)::int from public.events where slug not like 'demo-%'), 4, 'owner vê todos os convites (incluindo rascunhos)');
-select is((select count(*)::int from public.submissions), 3, 'owner vê todas as respostas');
+-- (os demo-* vêm da migration de demonstração; rsvp-* são do seed do e2e)
+select is((select count(*)::int from public.events where slug not like 'demo-%' and slug not like 'rsvp-%'), 4,
+  'owner vê todos os convites (incluindo rascunhos)');
+select is((select count(*)::int from public.submissions), 4, 'owner vê todas as respostas (3 + 1 do convite rsvp-teste)');
 select is((select count(*)::int from public.event_internal), 2, 'owner vê os dados internos');
 select is((select count(*)::int from public.domain_registrations), 1, 'owner vê os custos de domínios');
 select is((select count(*)::int from public.leads), 1, 'owner vê os leads');
-select is((select count(*)::int from public.profiles), 5, 'owner vê todos os perfis (4 do seed + 1 criado neste teste)');
+select is((select count(*)::int from public.profiles), 7, 'owner vê todos os perfis (6 do seed + 1 criado neste teste)');
 select is(pg_temp.affected($$ update public.events set title = 'Novo título' where slug = 'festa-da-ana' $$),
   1, 'owner edita qualquer convite');
 select lives_ok(

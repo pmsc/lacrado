@@ -89,6 +89,7 @@ export function filterSubmissions(
     if (filters.attending === 'no' && row.attending !== false) return false
     if (filters.attending === 'unknown' && row.attending !== null) return false
     for (const [key, value] of Object.entries(filters.options)) {
+      if (!value) continue
       const answer = row.data[key]
       if (Array.isArray(answer) ? !answer.includes(value) : answer !== value) return false
     }

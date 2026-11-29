@@ -1,4 +1,5 @@
 import { headers } from 'next/headers'
+import { connection } from 'next/server'
 import { getTranslations } from 'next-intl/server'
 import QRCode from 'qrcode'
 import { Suspense } from 'react'
@@ -30,6 +31,8 @@ export default function AdminPage({ params }: PageProps<'/sites/[slug]/admin'>) 
 }
 
 async function AdminHome({ slug: slugPromise }: { slug: Promise<string> }) {
+  // Sempre por pedido (sessão do utilizador): nada desta página é pré-renderizado.
+  await connection()
   const [slug, h, t] = await Promise.all([slugPromise, headers(), getTranslations('admin')])
   const base = h.get(BASE_PATH_HEADER) ?? ''
   const data = await loadAdminData(slug, `${base}/admin`)

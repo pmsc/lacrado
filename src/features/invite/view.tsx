@@ -1,8 +1,9 @@
 import { cookies } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
+import type { BlockContext } from '@/features/blocks/context'
 import { PageRenderer } from '@/features/blocks/renderer'
 import { openPassword, unlockCookieName } from '@/features/events/password'
 import { getUnlockedEvent } from '@/features/events/public'
@@ -25,8 +26,7 @@ export async function InviteView({ event, lang }: { event: PublicEvent; lang: st
   const locale = effectiveLocale(event, lang)
   if (!locale) notFound()
   const ctx = await buildBlockContext(event, locale)
-  const { tokens, t } = ctx
-  const vars = themeCssVariables(tokens, fontVariable)
+  const { t } = ctx
   const endsAt =
     event.ends_at ??
     (event.starts_at
@@ -34,30 +34,40 @@ export async function InviteView({ event, lang }: { event: PublicEvent; lang: st
       : null)
 
   return (
+    <ThemedShell ctx={ctx}>
+      <a href="#conteudo" className="skip-link">
+        {t('hero.skip')}
+      </a>
+      {ctx.locales.length > 1 ? (
+        <LanguageSwitcher locales={ctx.locales} current={locale} label={t('language.label')} />
+      ) : null}
+      {endsAt ? <EndedNotice endsAt={endsAt} text={t('state.ended')} /> : null}
+      <main id="conteudo">
+        <PageRenderer ctx={ctx} />
+      </main>
+      <RevealOnScroll />
+    </ThemedShell>
+  )
+}
+
+/** Moldura com o tema do convite (CSS variables + fontes), sem os blocos. */
+export function ThemedShell({ ctx, children }: { ctx: BlockContext; children: ReactNode }) {
+  const { tokens } = ctx
+  return (
     <>
       {/* Fundo do documento (overscroll) com a cor do tema. */}
-      <style href={`tema-${event.slug}`} precedence="default">
+      <style href={`tema-${ctx.event.slug}`} precedence="default">
         {cssRule('html', { background: tokens.colors.background, 'color-scheme': 'light dark' })}
       </style>
       <div
-        lang={bcp47(locale)}
+        lang={bcp47(ctx.locale)}
         className={`invite ${fontClassNames([tokens.fonts.heading, tokens.fonts.body])}`}
-        style={vars as CSSProperties}
+        style={themeCssVariables(tokens, fontVariable) as CSSProperties}
         data-texture={tokens.texture}
         data-button={tokens.buttonStyle}
         data-entrance={tokens.motion.entrance}
       >
-        <a href="#conteudo" className="skip-link">
-          {t('hero.skip')}
-        </a>
-        {ctx.locales.length > 1 ? (
-          <LanguageSwitcher locales={ctx.locales} current={locale} label={t('language.label')} />
-        ) : null}
-        {endsAt ? <EndedNotice endsAt={endsAt} text={t('state.ended')} /> : null}
-        <main id="conteudo">
-          <PageRenderer ctx={ctx} />
-        </main>
-        <RevealOnScroll />
+        {children}
       </div>
     </>
   )

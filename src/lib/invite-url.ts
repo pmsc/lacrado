@@ -1,0 +1,18 @@
+import { clientEnv } from '@/lib/env/client'
+
+import { siteUrl } from './hosts'
+
+/**
+ * URL público de um convite. Usa o subdomínio (`slug.lacrado.pt`) só quando o site
+ * principal está no domínio raiz; até lá (vercel.app, localhost) usa `/c/<slug>`.
+ */
+export function inviteBaseUrl(slug: string) {
+  const root = clientEnv.NEXT_PUBLIC_ROOT_DOMAIN
+  const site = clientEnv.NEXT_PUBLIC_SITE_URL
+  const siteHost = new URL(site).host
+  const useSubdomain =
+    !root.startsWith('localhost') &&
+    !root.endsWith('vercel.app') &&
+    (siteHost === root || siteHost === `www.${root}`)
+  return siteUrl(slug, { rootDomain: root, siteUrl: site, useSubdomain })
+}

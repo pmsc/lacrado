@@ -6,6 +6,8 @@ cada cliente recebe o link do convite e acesso a uma área onde gere as resposta
 
 - Especificação completa: [`PROMPT-plataforma-convites.md`](./PROMPT-plataforma-convites.md)
 - Decisões técnicas: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md)
+- **O que falta fazer** (domínio, emails, textos legais, opcionais, próximas fases):
+  [`docs/TODO.md`](./docs/TODO.md) — atualizado em cada fase
 
 **Stack:** Next.js 16 (App Router, Cache Components) · TypeScript estrito · Tailwind CSS v4 ·
 shadcn/ui · Supabase (Postgres, Auth, Storage, RLS) · next-intl · Zod · Vitest · Playwright ·

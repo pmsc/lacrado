@@ -20,8 +20,8 @@ Vercel.
 | 0 — Fundação                 | ✅ concluída  |
 | 1 — Dados, auth e permissões | ✅ concluída  |
 | 2 — Motor de convites        | ✅ concluída  |
-| 3 — Formulários e admin      | 🔍 em revisão |
-| 4 — Studio                   | por fazer     |
+| 3 — Formulários e admin      | ✅ concluída  |
+| 4 — Studio                   | 🔍 em revisão |
 | 5 — Site de marketing        | por fazer     |
 | 6 — Domínios personalizados  | por fazer     |
 | 7 — Extras                   | por fazer     |
@@ -151,6 +151,23 @@ Com a app a correr (`pnpm dev` ou `pnpm build && pnpm start`) e o Supabase local
 
 Os 7 convites `demo-*` vêm de uma migration de dados, por isso existem também em produção
 (`https://lacrado-dusky.vercel.app/c/demo-casamento`). Todo o conteúdo é fictício.
+
+## Studio (Fase 4)
+
+Backoffice do dono da plataforma em `/studio` (só owner; entrar com o email da conta):
+
+- **Convites** — lista com estado e respostas; **Novo convite**: tipo → nome, endereço,
+  data, pacote e línguas → rascunho com as secções e o formulário do tipo.
+- **Editor** — separadores Básicos, Detalhes, Secções, Tema, Formulários, Anfitriões e
+  Publicar, com gravação automática e **pré-visualização ao vivo** (telemóvel/computador,
+  PT/EN). Imagens carregadas para o Supabase Storage (bucket `event-media`, até 10 MB).
+- **Clientes** — criar o acesso de um cliente e obter um **link de acesso para enviar por
+  WhatsApp** (funciona sem SMTP próprio; com Resend, segue também por email). No editor, em
+  "Anfitriões", dá-se acesso a um convite como anfitrião ou só de leitura.
+- **Tipos de evento** e **Temas** — editores com construtor de campos, secções por defeito,
+  tokens de cor/letra com verificação de contraste e pré-visualização de temas por gravar.
+
+Ao publicar (ou gravar um convite publicado) a página pública é atualizada de imediato.
 
 ## Respostas e área do anfitrião (Fase 3)
 

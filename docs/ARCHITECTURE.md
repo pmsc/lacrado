@@ -369,3 +369,46 @@ O motor de convites respeita as feature flags do pacote:
 
 Os extras avulsos (`events.features`) sobrepõem-se ao pacote. As demos passaram para o
 Exclusivo (casamento) e o Premium (aniversário).
+
+## Fase 4 — Studio
+
+### Rotas
+
+- `(studio)/studio/(painel)/…`: AppDocument, marca A, só owner. Contém o painel, `convites/novo`, `convites/[id]` (editor), `clientes`, `tipos/[id]` e `temas/[id]`.
+- `(studio)/studio/pre-visualizar/[id]/[lang]`:
+  - root layout própria com o CSS dos convites;
+  - lê o convite (também em rascunho) pelo RLS do owner (`features/studio/data.ts → previewEvent`) e reutiliza o `InviteView`;
+  - `?tema=<base64url>` pré-visualiza tokens ainda não gravados, para o editor de temas.
+
+### Gravação
+
+- Server Actions em `features/studio/actions.ts`. Todas exigem o owner e o RLS volta a verificar.
+- O editor grava sozinho (`useAutosave`, com debounce) e recarrega o iframe da pré-visualização.
+- Ao gravar um convite, `updateTag(eventCacheTag(slug))` invalida a página pública. Ao gravar um tema, invalida todos os convites que o usam.
+- Os presets do tipo (blocos e formulário) são **copiados** ao criar o convite, por isso mudar o tipo depois não mexe em convites existentes.
+- Formulários com respostas não se apagam: ficam desativados, para não perder respostas.
+- Datas: os inputs `datetime-local` são convertidos no fuso do evento (`lib/dates.ts`), não no fuso do servidor.
+
+### Campos e editores
+
+- `FieldEditor` edita valores em JSON a partir de um FieldSchema:
+  - textos por língua (`{ pt, en }` quando o convite tem várias);
+  - local, imagem, galeria e listas (recursivo).
+    Serve os detalhes do convite e o conteúdo das secções (`blockEditorFields`).
+- `SchemaBuilder`: construtor de perguntas e campos (tipo, PT/EN, obrigatório, opções, "mostrar só se", subcampos).
+- `TokenEditor`: tokens do tema com contraste AA em tempo real (`themes/diff.ts → contrastChecks`). Os ajustes por convite guardam só a diferença para o tema base (`diffTokens`). No editor de temas, a gravação fica bloqueada se o contraste não chegar.
+- **Imagens:** são carregadas pelo browser com a sessão do owner para `event-media/events/<id>/…`, pelas policies do Storage que já existiam. O `next/image` aceita o host do Supabase (`images.remotePatterns`).
+
+### Clientes sem SMTP próprio
+
+- "Criar acesso" faz `auth.admin.createUser`, se a conta ainda não existir, e depois `generateLink({ type: 'magiclink' })`.
+- O Studio mostra um link `…/auth/confirm?token_hash=…&type=magiclink&next=/c/<slug>/admin` para enviar ao cliente. O `/auth/confirm` aceita `next` no URL.
+- Isto funciona sem SMTP próprio no Supabase; com Resend, o link também segue por email.
+- O limite de anfitriões (`multiple_hosts`) é verificado antes de dar acesso.
+
+### Catálogo
+
+- 15 temas novos (3 por tipo), com contraste testado.
+- Blocos `people` (formadores, oradores e padrinhos, a partir dos campos do tipo) e `info` (preço, vagas, materiais, o que levar).
+- No local, igreja e almoço (Batizado).
+- Presets dos tipos atualizados numa migration de dados nova.

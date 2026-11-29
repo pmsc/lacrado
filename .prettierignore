@@ -8,3 +8,5 @@ test-results
 PROMPT-plataforma-convites.md
 supabase/config.jsonc
 supabase/templates
+docs/brand/*.dc.html
+lighthouse-report

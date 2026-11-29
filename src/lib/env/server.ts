@@ -17,6 +17,8 @@ const optional = z
 const serverSchema = z.object({
   /** Chave secreta do Supabase: `sb_secret_…` (nova) ou `service_role` (legada). */
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(20),
+  /** Chave dos cookies de acesso a convites com password (opcional; ver features/events/password.ts). */
+  SITE_COOKIE_SECRET: optional.pipe(z.string().min(32).optional()),
   RESEND_API_KEY: optional,
   EMAIL_FROM: optional,
   OWNER_EMAIL: optional.pipe(z.email().optional()),

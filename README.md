@@ -13,16 +13,16 @@ Vercel.
 
 ## Estado
 
-| Fase                         | Estado       |
-| ---------------------------- | ------------ |
-| 0 — Fundação                 | ✅ concluída |
-| 1 — Dados, auth e permissões | ✅ concluída |
-| 2 — Motor de convites        | por fazer    |
-| 3 — Formulários e admin      | por fazer    |
-| 4 — Studio                   | por fazer    |
-| 5 — Site de marketing        | por fazer    |
-| 6 — Domínios personalizados  | por fazer    |
-| 7 — Extras                   | por fazer    |
+| Fase                         | Estado        |
+| ---------------------------- | ------------- |
+| 0 — Fundação                 | ✅ concluída  |
+| 1 — Dados, auth e permissões | ✅ concluída  |
+| 2 — Motor de convites        | 🔍 em revisão |
+| 3 — Formulários e admin      | por fazer     |
+| 4 — Studio                   | por fazer     |
+| 5 — Site de marketing        | por fazer     |
+| 6 — Domínios personalizados  | por fazer     |
+| 7 — Extras                   | por fazer     |
 
 ## Requisitos
 
@@ -92,42 +92,61 @@ Todas estão documentadas em [`.env.example`](./.env.example) e são validadas c
 `src/lib/env/` — se faltar uma obrigatória, a app falha ao arrancar/compilar com uma
 mensagem clara. **Nunca** fazer commit de valores reais (`.env*` está no `.gitignore`).
 
-| Variável                                                  | Obrigatória | Onde se obtém / notas                                                         |
-| --------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                                    | sim         | URL público do site, sem barra final                                          |
-| `NEXT_PUBLIC_ROOT_DOMAIN`                                 | sim         | Domínio dos convites, só o host (`lacrado.pt`; em dev `localhost:3000`)       |
-| `NEXT_PUBLIC_SUPABASE_URL`                                | sim         | Supabase → Project Settings → API                                             |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY`                           | sim         | Supabase → API Keys → _Publishable key_ (ou a _anon key_ em projetos antigos) |
-| `SUPABASE_SERVICE_ROLE_KEY`                               | sim         | Supabase → API Keys → _Secret key_ (ou _service_role_). **Só servidor**       |
-| `RESEND_API_KEY`, `EMAIL_FROM`                            | Fase 3      | Resend                                                                        |
-| `OWNER_EMAIL`                                             | Fase 3      | O teu email (leads e alertas)                                                 |
-| `VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID` | Fase 6      | Vercel → Account Settings → Tokens; Project Settings                          |
-| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`              | Fase 3      | Cloudflare Turnstile                                                          |
+| Variável                                                  | Obrigatória | Onde se obtém / notas                                                                                                  |
+| --------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                                    | sim         | URL público do site, sem barra final                                                                                   |
+| `NEXT_PUBLIC_ROOT_DOMAIN`                                 | sim         | Domínio dos convites, só o host (`lacrado.pt`; em dev `localhost:3000`)                                                |
+| `NEXT_PUBLIC_SUPABASE_URL`                                | sim         | Supabase → Project Settings → API                                                                                      |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY`                           | sim         | Supabase → API Keys → _Publishable key_ (ou a _anon key_ em projetos antigos)                                          |
+| `SUPABASE_SERVICE_ROLE_KEY`                               | sim         | Supabase → API Keys → _Secret key_ (ou _service_role_). **Só servidor**                                                |
+| `SITE_COOKIE_SECRET`                                      | não         | Chave dos cookies de acesso a convites com password (≥ 32 caracteres). Sem ela, deriva-se da chave secreta do Supabase |
+| `RESEND_API_KEY`, `EMAIL_FROM`                            | Fase 3      | Resend                                                                                                                 |
+| `OWNER_EMAIL`                                             | Fase 3      | O teu email (leads e alertas)                                                                                          |
+| `VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID` | Fase 6      | Vercel → Account Settings → Tokens; Project Settings                                                                   |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`              | Fase 3      | Cloudflare Turnstile                                                                                                   |
 
 ## Scripts
 
-| Comando                      | O que faz                                                                               |
-| ---------------------------- | --------------------------------------------------------------------------------------- |
-| `pnpm dev`                   | Servidor de desenvolvimento (Turbopack)                                                 |
-| `pnpm build`                 | Build de produção                                                                       |
-| `pnpm start`                 | Servir o build de produção                                                              |
-| `pnpm lint`                  | ESLint (zero avisos)                                                                    |
-| `pnpm typecheck`             | Gera os tipos das rotas e corre o `tsc`                                                 |
-| `pnpm format`                | Prettier (escreve) · `pnpm format:check` só verifica                                    |
-| `pnpm test`                  | Testes unitários (Vitest)                                                               |
-| `pnpm test:e2e`              | Testes e2e (Playwright) — exige `pnpm build` antes; `E2E_SUPABASE=1` inclui os de login |
-| `pnpm test:integration`      | Testes de integração contra o Supabase local (RLS com sessões reais)                    |
-| `pnpm db:start` / `db:stop`  | Liga / desliga o Supabase local                                                         |
-| `pnpm db:reset`              | Recria a BD local: migrations + `supabase/seed.sql`                                     |
-| `pnpm db:test`               | Testes de RLS em SQL (pgTAP, `supabase/tests/`)                                         |
-| `pnpm db:types`              | Regenera `src/types/database.ts` a partir do schema                                     |
-| `pnpm owner:promote <email>` | Promove um utilizador existente a owner (usa a service role do `.env.local`)            |
+| Comando                      | O que faz                                                                                 |
+| ---------------------------- | ----------------------------------------------------------------------------------------- |
+| `pnpm dev`                   | Servidor de desenvolvimento (Turbopack)                                                   |
+| `pnpm build`                 | Build de produção                                                                         |
+| `pnpm start`                 | Servir o build de produção                                                                |
+| `pnpm lint`                  | ESLint (zero avisos)                                                                      |
+| `pnpm typecheck`             | Gera os tipos das rotas e corre o `tsc`                                                   |
+| `pnpm format`                | Prettier (escreve) · `pnpm format:check` só verifica                                      |
+| `pnpm test`                  | Testes unitários (Vitest)                                                                 |
+| `pnpm test:e2e`              | Testes e2e (Playwright) — exige `pnpm build` antes; `E2E_SUPABASE=1` inclui os de login   |
+| `pnpm test:integration`      | Testes de integração contra o Supabase local (RLS com sessões reais)                      |
+| `pnpm db:start` / `db:stop`  | Liga / desliga o Supabase local                                                           |
+| `pnpm db:reset`              | Recria a BD local: migrations + `supabase/seed.sql`                                       |
+| `pnpm db:test`               | Testes de RLS em SQL (pgTAP, `supabase/tests/`)                                           |
+| `pnpm db:types`              | Regenera `src/types/database.ts` a partir do schema                                       |
+| `pnpm lighthouse`            | Lighthouse (telemóvel) às demos; falha abaixo de 90 — exige a app a correr (`pnpm start`) |
+| `pnpm owner:promote <email>` | Promove um utilizador existente a owner (usa a service role do `.env.local`)              |
 
 Na primeira vez, instalar o browser do Playwright:
 
 ```bash
 pnpm exec playwright install chromium
 ```
+
+## Convites (Fase 2)
+
+Com a app a correr (`pnpm dev` ou `pnpm build && pnpm start`) e o Supabase local:
+
+| Endereço                                             | O que é                                                    |
+| ---------------------------------------------------- | ---------------------------------------------------------- |
+| `/c/demo-casamento`                                  | Casamento, tema Lacrado clássico (quebrar o selo), PT + EN |
+| `/c/demo-casamento-romantico` · `-minimal` · `-boho` | O mesmo casamento nos 3 temas de Casamento                 |
+| `/c/demo-aniversario` · `-noturno` · `-pastel`       | Aniversário nos 3 temas de Aniversário                     |
+| `/c/demo-casamento/en`                               | Versão em inglês (seletor de língua no canto)              |
+| `demo-casamento.localhost:3000`                      | O mesmo convite por subdomínio (como `slug.lacrado.pt`)    |
+| `/c/jantar-secreto`                                  | Convite com password (`segredo`) — só no seed local        |
+| `/api/ics/<slug>?lang=pt` · `/api/og/<slug>`         | Ficheiro de calendário · imagem de partilha                |
+
+Os 7 convites `demo-*` vêm de uma migration de dados, por isso existem também em produção
+(`https://lacrado-dusky.vercel.app/c/demo-casamento`). Todo o conteúdo é fictício.
 
 ## Base de dados
 
@@ -211,7 +230,9 @@ Depois do primeiro deploy da BD (merge para a `main`):
    antes do merge, não faz mal: a migration `*_backfill_profiles.sql` cria-lhe o perfil.
 2. Promover a owner, numa destas formas:
    - no **SQL Editor**: `update public.profiles set role = 'owner' where email = '<o-teu-email>';`
-     (deve responder "1 row affected");
+     (o SQL Editor responde "Success. No rows returned", mesmo quando muda a linha; para
+     confirmar: `select email, role from public.profiles where email = '<o-teu-email>';` deve
+     mostrar `owner`);
    - ou localmente, com o `.env.local` a apontar para o projeto de produção:
      `pnpm owner:promote <o-teu-email>`.
 3. Entrar em `https://lacrado-dusky.vercel.app/studio`: pede o acesso e carrega no link do email.
@@ -246,14 +267,21 @@ juntar o domínio wildcard `*.lacrado.pt`, e atualizar `NEXT_PUBLIC_SITE_URL` pa
 src/
   app/
     (marketing)/[locale]/   site de marketing (root layout própria)
-    (sites)/sites/[slug]/   página do convite (reescrita a partir do host; root layout própria)
+    (sites)/sites/[slug]/[lang]/  página do convite (reescrita a partir do host; root layout própria)
     (admin)/sites/[slug]/admin/  admin do cliente (login + área do anfitrião)
     (studio)/studio/        backoffice (só owner)
     (auth)/auth/            login do Studio, /auth/confirm (link do email), /auth/signout
     api/health/             estado da app
+    api/ics/ · api/og/      calendário (.ics) e imagem de partilha de cada convite
     global-not-found.tsx    404 global
   components/ui/            shadcn/ui
-  features/                 formatos JSON: forms (campos dinâmicos → Zod), blocks, themes
+  components/brand/         selo e logótipo (direção de marca A, ver docs/brand/)
+  features/
+    blocks/                 16 blocos: schema do conteúdo, campos do editor, componentes, renderer
+    themes/                 tokens → CSS variables, fontes (next/font), contraste
+    events/                 leitura pública (cache), password do convite
+    invite/                 página do convite (língua, abertura, password, estados)
+    forms/                  campos dinâmicos → Zod
   i18n/                     configuração do next-intl
   lib/
     auth/                   sessão, guards, Server Actions de login
@@ -271,6 +299,7 @@ supabase/
   seed.sql                  dados de teste (só local/CI)
   templates/                emails do Auth em PT-PT
   tests/                    testes pgTAP de RLS
-scripts/promote-owner.ts
+scripts/promote-owner.ts, scripts/lighthouse.mjs
+public/demo/                ilustrações SVG próprias das demos
 tests/{unit,integration,e2e}/
 ```

@@ -43,7 +43,8 @@ select is_empty($$ select 1 from public.submissions $$, 'utilizador sem convites
 reset role;
 select pg_temp.as_user('00000000-0000-4000-a000-000000000001');
 
-select is((select count(*)::int from public.events), 4, 'owner vê todos os convites (incluindo rascunhos)');
+-- (os convites demo-* vêm da migration de demonstração e também são visíveis)
+select is((select count(*)::int from public.events where slug not like 'demo-%'), 4, 'owner vê todos os convites (incluindo rascunhos)');
 select is((select count(*)::int from public.submissions), 3, 'owner vê todas as respostas');
 select is((select count(*)::int from public.event_internal), 2, 'owner vê os dados internos');
 select is((select count(*)::int from public.domain_registrations), 1, 'owner vê os custos de domínios');

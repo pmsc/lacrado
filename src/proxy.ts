@@ -57,7 +57,10 @@ export async function proxy(request: NextRequest) {
       const rewrite = (req: NextRequest) => {
         const headers = new Headers(req.headers)
         headers.set(BASE_PATH_HEADER, resolution.basePath)
-        return NextResponse.rewrite(url, { request: { headers } })
+        const response = NextResponse.rewrite(url, { request: { headers } })
+        // Convites e admin nunca são indexados (além do <meta name="robots">).
+        response.headers.set('X-Robots-Tag', 'noindex, nofollow')
+        return response
       }
 
       const adminRoot = `/sites/${resolution.slug}/admin`

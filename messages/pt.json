@@ -16,10 +16,6 @@
       "error": "sem ligação"
     }
   },
-  "site": {
-    "placeholderTitle": "Convite: {slug}",
-    "placeholderBody": "A página deste convite chega na Fase 2."
-  },
   "notFound": {
     "title": "Página não encontrada",
     "body": "O endereço que abriu não existe ou já não está disponível.",
@@ -70,5 +66,99 @@
     },
     "placeholder": "A tabela de respostas, as estatísticas e a exportação chegam na Fase 3.",
     "noAccess": "A sua conta não tem acesso a este convite."
+  },
+  "invite": {
+    "opening": {
+      "seal": "Quebrar o selo",
+      "envelope": "Abrir o envelope",
+      "hint": "O seu convite chegou lacrado."
+    },
+    "hero": {
+      "birthday": "faz {age} anos",
+      "skip": "Saltar para o conteúdo"
+    },
+    "countdown": {
+      "title": "Faltam",
+      "days": "{count, plural, one {dia} other {dias}}",
+      "hours": "{count, plural, one {hora} other {horas}}",
+      "minutes": "{count, plural, one {minuto} other {minutos}}",
+      "seconds": "{count, plural, one {segundo} other {segundos}}",
+      "today": "É hoje!"
+    },
+    "story": {
+      "title": "A nossa história"
+    },
+    "schedule": {
+      "title": "Programa"
+    },
+    "venue": {
+      "title": "Como chegar",
+      "ceremony": "Cerimónia",
+      "reception": "Copo-d'água",
+      "venue": "Local",
+      "maps": "Google Maps",
+      "waze": "Waze",
+      "showMap": "Ver mapa",
+      "mapTitle": "Mapa: {name}"
+    },
+    "dressCode": {
+      "title": "Dress code"
+    },
+    "accommodation": {
+      "title": "Onde ficar",
+      "website": "Ver alojamento"
+    },
+    "gifts": {
+      "title": "Presentes",
+      "iban": "IBAN",
+      "mbway": "MB Way",
+      "list": "Ver lista de presentes",
+      "copy": "Copiar",
+      "copied": "Copiado"
+    },
+    "gallery": {
+      "title": "Galeria"
+    },
+    "faq": {
+      "title": "Perguntas frequentes"
+    },
+    "contacts": {
+      "title": "Contactos",
+      "call": "Ligar a {name}",
+      "email": "Enviar email a {name}"
+    },
+    "form": {
+      "title": "Confirme a sua presença",
+      "deadline": "Responda até {date}",
+      "soon": "O formulário de confirmação abre em breve aqui mesmo.",
+      "closed": "As confirmações já fecharam. Se precisar de alterar alguma coisa, fale diretamente com os anfitriões."
+    },
+    "calendar": {
+      "title": "Guarde a data",
+      "google": "Google Calendar",
+      "ics": "Apple / Outlook (.ics)"
+    },
+    "footer": {
+      "madeWith": "Convite feito com Lacrado"
+    },
+    "state": {
+      "ended": "Este evento já aconteceu. Obrigado a todos os que celebraram connosco!"
+    },
+    "language": {
+      "label": "Língua do convite"
+    },
+    "password": {
+      "title": "Convite privado",
+      "body": "Este convite está protegido. Escreva a password que recebeu com o convite.",
+      "label": "Password",
+      "submit": "Abrir convite",
+      "submitting": "A abrir…",
+      "error": "A password não está correta. Tente de novo.",
+      "rateLimited": "Demasiadas tentativas. Aguarde um minuto e tente de novo."
+    },
+    "meta": {
+      "wedding": "{names} vão casar",
+      "fallbackTitle": "Convite"
+    }
   }
 }

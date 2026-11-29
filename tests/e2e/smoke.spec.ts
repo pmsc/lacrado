@@ -29,18 +29,6 @@ test.describe('Fase 0 — smoke', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Olá do Lacrado')
   })
 
-  test('convite por subdomínio (slug.localhost)', async ({ page }) => {
-    const res = await page.goto(`http://teste.localhost:${PORT}/`)
-    expect(res?.status()).toBe(200)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Convite: teste')
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
-  })
-
-  test('convite pelo fallback /c/<slug>', async ({ page }) => {
-    await page.goto('/c/teste')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Convite: teste')
-  })
-
   test('subdomínio reservado, /sites direto e rotas inexistentes dão 404', async ({ page }) => {
     expect((await page.goto(`http://studio.localhost:${PORT}/`))?.status()).toBe(404)
     expect((await page.goto('/sites/teste'))?.status()).toBe(404)

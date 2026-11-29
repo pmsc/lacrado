@@ -3,6 +3,7 @@ import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
+import { Wordmark } from '@/components/brand/seal'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { routing } from '@/i18n/routing'
 import { Link } from '@/i18n/navigation'
@@ -18,9 +19,12 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-10 px-6 py-24">
+      <Wordmark size={44} />
       <div className="space-y-4">
         <p className="text-sm tracking-widest text-muted-foreground uppercase">{t('eyebrow')}</p>
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{t('title')}</h1>
+        <h1 className="font-serif text-5xl font-semibold tracking-tight sm:text-6xl">
+          {t('title')}
+        </h1>
         <p className="text-lg text-muted-foreground">{t('subtitle')}</p>
       </div>
 

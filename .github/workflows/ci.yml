@@ -86,6 +86,21 @@ jobs:
         env:
           E2E_SUPABASE: '1'
 
+      - name: Lighthouse (telemóvel) aos convites de demonstração
+        run: |
+          pnpm start &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/ >/dev/null && break; sleep 1; done
+          pnpm lighthouse
+
+      - name: Relatórios do Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: lighthouse-report/
+          retention-days: 7
+          if-no-files-found: ignore
+
       - name: Relatório do Playwright
         if: failure()
         uses: actions/upload-artifact@v4

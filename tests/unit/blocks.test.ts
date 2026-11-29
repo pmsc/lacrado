@@ -26,6 +26,12 @@ describe('registo de blocos', () => {
     }
   })
 
+  it('os presets novos (Fase 4) são blocos válidos', () => {
+    const presets = jsonLiterals('20261129180000_catalog_fase4.sql').filter(Array.isArray)
+    expect(presets).toHaveLength(5)
+    for (const preset of presets) blockTemplatesSchema.parse(preset)
+  })
+
   it('os blocos das demos são válidos (ids únicos, props válidas)', () => {
     const lists = jsonLiterals('20261129100100_demo_events.sql').filter(Array.isArray)
     expect(lists).toHaveLength(2)

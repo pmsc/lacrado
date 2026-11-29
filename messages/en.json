@@ -181,7 +181,9 @@
       "maps": "Google Maps",
       "waze": "Waze",
       "showMap": "Show map",
-      "mapTitle": "Map: {name}"
+      "mapTitle": "Map: {name}",
+      "church": "Church",
+      "lunch": "Lunch"
     },
     "dressCode": {
       "title": "Dress code"
@@ -272,6 +274,19 @@
       "unknown": "Something went wrong. Please try again.",
       "yes": "Yes",
       "no": "No"
+    },
+    "people": {
+      "default": "Who will be there",
+      "trainers": "Trainers",
+      "speakers": "Speakers",
+      "godparents": "Godparents"
+    },
+    "info": {
+      "title": "Good to know",
+      "price": "Price",
+      "seats": "Places",
+      "materials": "Materials",
+      "whatToBring": "What to bring"
     }
   },
   "email": {

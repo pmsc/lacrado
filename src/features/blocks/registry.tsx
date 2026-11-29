@@ -9,7 +9,9 @@ import { FormBlock } from './components/form'
 import { GalleryBlock } from './components/gallery'
 import { GiftsBlock } from './components/gifts'
 import { HeroBlock } from './components/hero'
+import { InfoBlock } from './components/info'
 import { AccommodationBlock, ContactsBlock, FaqBlock } from './components/lists'
+import { PeopleBlock } from './components/people'
 import { ScheduleBlock } from './components/schedule'
 import { VenueBlock } from './components/venue'
 import type { BlockComponentProps } from './context'
@@ -45,6 +47,8 @@ const components: { [T in BlockType]: Registry[T]['Component'] } = {
   form: FormBlock,
   calendar: CalendarBlock,
   text: TextBlock,
+  people: PeopleBlock,
+  info: InfoBlock,
   footer: FooterBlock,
 }
 

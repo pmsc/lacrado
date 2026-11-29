@@ -181,7 +181,9 @@
       "maps": "Google Maps",
       "waze": "Waze",
       "showMap": "Ver mapa",
-      "mapTitle": "Mapa: {name}"
+      "mapTitle": "Mapa: {name}",
+      "church": "Igreja",
+      "lunch": "Almoço"
     },
     "dressCode": {
       "title": "Dress code"
@@ -272,6 +274,19 @@
       "unknown": "Ocorreu um erro. Tente de novo.",
       "yes": "Sim",
       "no": "Não"
+    },
+    "people": {
+      "default": "Quem vai estar",
+      "trainers": "Formadores",
+      "speakers": "Oradores",
+      "godparents": "Padrinhos"
+    },
+    "info": {
+      "title": "Informações",
+      "price": "Preço",
+      "seats": "Vagas",
+      "materials": "Materiais",
+      "whatToBring": "O que levar"
     }
   },
   "email": {

@@ -8,10 +8,12 @@ import {
   Italiana,
   Jost,
   Lato,
+  Libre_Baskerville,
   Nunito,
   Nunito_Sans,
   Playfair_Display,
   Quicksand,
+  Space_Grotesk,
 } from 'next/font/google'
 
 import type { ThemeFontFamily } from './font-families'
@@ -104,6 +106,19 @@ const jost = Jost({
   display: 'swap',
   preload: false,
 })
+const spaceGrotesk = Space_Grotesk({
+  variable: '--ff-space-grotesk',
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  preload: false,
+})
+const libreBaskerville = Libre_Baskerville({
+  variable: '--ff-libre-baskerville',
+  weight: ['400', '700'],
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  preload: false,
+})
 const nunito = Nunito({
   variable: '--ff-nunito',
   subsets: ['latin', 'latin-ext'],
@@ -126,6 +141,8 @@ const FONTS = {
   'DM Sans': [dmSans, '--ff-dm-sans'],
   Jost: [jost, '--ff-jost'],
   Nunito: [nunito, '--ff-nunito'],
+  'Space Grotesk': [spaceGrotesk, '--ff-space-grotesk'],
+  'Libre Baskerville': [libreBaskerville, '--ff-libre-baskerville'],
 } as const satisfies Record<ThemeFontFamily, readonly [{ variable: string }, string]>
 
 type Family = keyof typeof FONTS

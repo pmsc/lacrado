@@ -304,3 +304,68 @@ entre três propostas guardadas em `docs/brand/`. Aplicada ao backoffice (`globa
 - `pnpm lighthouse` (e no CI) exige ≥ 90 em telemóvel nas categorias desempenho,
   acessibilidade, boas práticas e SEO (sem a auditoria de indexação: os convites são noindex).
 - e2e em `tests/e2e/invites.spec.ts`: abertura, blocos, línguas, subdomínio, password, .ics, OG, 404.
+
+## Fase 3 — Formulários e admin do cliente
+
+### Respostas públicas
+
+- O convidado nunca escreve diretamente na BD. A Server Action `submitResponse`
+  (`features/forms/actions.ts`):
+  1. passa o anti-spam (`lib/anti-spam.ts`);
+  2. valida os dados com o schema do formulário (`fieldSchemaToZod`, campos `showIf` escondidos descartados);
+  3. exige o consentimento RGPD;
+  4. chama a RPC `submit_form` com a service role.
+- `submit_form` (migration `*_public_forms.sql`) confirma de forma atómica:
+  - convite publicado (e password, se tiver) e formulário ativo;
+  - janela `opens_at`/`closes_at` (ou o prazo do convite);
+  - vagas (`capacity`), com `select … for update` na linha do formulário.
+    Grava `attending`/`party_size` normalizados (`normalizeRsvp`) para as estatísticas.
+- **Link de edição:** token aleatório de 32 bytes no URL; na BD só o SHA-256
+  (`submission_tokens`). Vale até 30 dias depois do prazo. `update_submission_by_token`
+  respeita o prazo e as vagas, descontando a própria resposta.
+- **Anti-spam por camadas:**
+  - campo-armadilha (um bot recebe um "ok" falso);
+  - tempo mínimo de 3 s, posto pelo browser (compatível com a página em cache);
+  - limite de 10 envios / 10 min por IP e convite;
+  - Turnstile só com `TURNSTILE_SECRET_KEY`.
+    O rate limit é em memória, por instância: chega para abusos óbvios. Se for preciso,
+    passa para um store partilhado (ex.: Upstash) sem mudar a interface.
+
+### Emails (`lib/email/`)
+
+- Transporte: Resend (API HTTP, sem SDK) → SMTP (`SMTP_URL`, Mailpit em dev/CI) → nada (log).
+  O envio corre em `after()`, sem atrasar a resposta ao convidado.
+- Templates em `lib/email/layout.ts`: HTML com estilos inline, cores do tema e conteúdo do
+  convidado sempre escapado; versão em texto simples incluída.
+- Aviso aos anfitriões: feature `email_notifications` + `events.settings.notify_each_response`
+  (ligado por omissão).
+- Resumo diário: feature `daily_digest` + `settings.daily_digest` (desligado por omissão).
+  É gerado por `/api/cron/digest` (Vercel Cron, `CRON_SECRET`).
+- As preferências mudam-se pela RPC `update_event_settings`, que aceita só estas duas chaves e só hosts e owner.
+
+### Admin do cliente
+
+- `features/admin/load.ts` lê tudo com a sessão do utilizador (RLS: membros e owner).
+  - `canEdit` = owner, ou host com `admin_edit`;
+  - o viewer só lê;
+  - as Server Actions verificam de novo e o RLS é a barreira final.
+- Filtros, ordenação e estatísticas são funções puras (`features/admin/responses.ts`),
+  partilhadas pela tabela (browser, estado no URL) e pelas exportações
+  (`/api/export/<slug>?format=xlsx|pdf&<filtros>`). Por isso o ficheiro tem exatamente o que está no ecrã.
+- Exportações:
+  - Excel com `exceljs` (folha de respostas + resumo), em todos os pacotes;
+  - PDF com `@react-pdf/renderer` (A4 horizontal, cores do tema, fontes base do PDF), a partir do Premium.
+- Apagar é soft delete (`deleted_at`): a linha sai da tabela, das estatísticas e das exportações.
+- "Sem resposta" precisa de uma lista de convidados (links pessoais, Fase 7). Até lá, mostra "—".
+
+### Funcionalidades por pacote
+
+O motor de convites respeita as feature flags do pacote:
+
+- `section_level: essential` → só hero, texto, programa, local, dress code, contactos, formulário e rodapé;
+- contagem decrescente e calendário a partir do Premium;
+- abertura com selo no Exclusivo;
+- `max_locales`.
+
+Os extras avulsos (`events.features`) sobrepõem-se ao pacote. As demos passaram para o
+Exclusivo (casamento) e o Premium (aniversário).

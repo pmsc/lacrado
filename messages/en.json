@@ -64,8 +64,90 @@
       "host": "Host",
       "viewer": "Read only"
     },
-    "placeholder": "The replies table, statistics and export arrive in Phase 3.",
-    "noAccess": "Your account does not have access to this invitation."
+    "noAccess": "Your account does not have access to this invitation.",
+    "viewInvite": "View invitation",
+    "share": {
+      "title": "Share the invitation",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "qr": "Invitation QR code",
+      "downloadQr": "Download QR (SVG)"
+    },
+    "stats": {
+      "title": "Summary",
+      "replies": "Replies",
+      "yes": "Attending",
+      "no": "Not attending",
+      "people": "Confirmed guests",
+      "noReply": "No reply",
+      "noReplyNote": "Available once there is a guest list (personal links).",
+      "options": "Choices of those attending",
+      "dietary": "Allergies and dietary needs",
+      "none": "None given.",
+      "upgrade": "Detailed statistics are included from the Premium package."
+    },
+    "table": {
+      "title": "Replies",
+      "search": "Search",
+      "searchPlaceholder": "Name, email, message…",
+      "attending": "Attendance",
+      "all": "All",
+      "yes": "Attending",
+      "no": "Not attending",
+      "unknown": "Not stated",
+      "filterBy": "{field}",
+      "any": "Any",
+      "received": "Received",
+      "origin": "Source",
+      "originGuest": "Guest",
+      "originAdmin": "Host",
+      "originImport": "Imported",
+      "sortBy": "Sort by {field}",
+      "empty": "No replies yet.",
+      "noMatches": "No replies match the filters.",
+      "count": "{shown, plural, =0 {No replies} one {# reply} other {# replies}} of {total}",
+      "clear": "Clear filters",
+      "actions": "Actions",
+      "edit": "Edit",
+      "delete": "Delete",
+      "add": "Add reply",
+      "form": "Form"
+    },
+    "export": {
+      "excel": "Export Excel",
+      "pdf": "Export PDF",
+      "note": "Exports follow the active filters.",
+      "pdfUpgrade": "PDF export is included from the Premium package."
+    },
+    "editor": {
+      "addTitle": "Add reply",
+      "editTitle": "Edit reply",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "saved": "Reply saved.",
+      "fixErrors": "Please check the highlighted fields.",
+      "forbidden": "You are not allowed to change replies.",
+      "unknown": "Something went wrong. Please try again.",
+      "required": "This field is required.",
+      "invalid": "Please check this field.",
+      "optional": "optional"
+    },
+    "delete": {
+      "title": "Delete reply?",
+      "body": "The reply from {name} will no longer appear in the list or exports.",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    },
+    "settings": {
+      "title": "Notifications",
+      "notify": "Email me for every new reply",
+      "digest": "Send me a daily summary (only on days with new replies)",
+      "saved": "Preferences saved.",
+      "save": "Save preferences",
+      "emailOff": "Emails are not active on this platform yet; your preferences are saved."
+    },
+    "editUpgrade": "Editing and deleting replies is included from the Premium package."
   },
   "invite": {
     "opening": {
@@ -130,7 +212,6 @@
     "form": {
       "title": "Will you join us?",
       "deadline": "Please reply by {date}",
-      "soon": "The RSVP form will open here soon.",
       "closed": "Replies are now closed. If you need to change anything, please contact the hosts directly."
     },
     "calendar": {
@@ -159,6 +240,70 @@
     "meta": {
       "wedding": "{names} are getting married",
       "fallbackTitle": "Invitation"
+    },
+    "rsvp": {
+      "submit": "Send reply",
+      "submitting": "Sending…",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "required": "This field is required.",
+      "invalid": "Please check this field.",
+      "optional": "optional",
+      "consent": "I agree that the hosts may keep this information to organise the event.",
+      "privacy": "Privacy policy",
+      "successTitle": "It's sealed.",
+      "successBody": "We have your reply. You can change it until the deadline:",
+      "editLink": "Change my reply",
+      "copyLink": "Copy link",
+      "linkCopied": "Link copied",
+      "editTitle": "Change your reply",
+      "editSaved": "Reply updated. Still sealed.",
+      "editClosed": "This reply can no longer be changed: replies are closed.",
+      "editNotFound": "This link is no longer valid. If you need to change your reply, please contact the hosts.",
+      "backToInvite": "Back to the invitation",
+      "notOpen": "Replies are not open yet.",
+      "closed": "Replies are closed.",
+      "full": "There are no places left.",
+      "consentRequired": "To send, please agree to the use of your information.",
+      "fixErrors": "Please check the highlighted fields.",
+      "spam": "We couldn't send it. Wait a few seconds and try again.",
+      "rateLimited": "Too many attempts. Please try again in a few minutes.",
+      "captcha": "Please confirm you are not a robot and try again.",
+      "unknown": "Something went wrong. Please try again.",
+      "yes": "Yes",
+      "no": "No"
     }
+  },
+  "email": {
+    "guestSubject": "It's sealed: we have your reply · {event}",
+    "guestTitle": "It's sealed.",
+    "guestIntro": "Thank you, {name}! We have your reply to {event}.",
+    "guestEditNote": "You can change your reply until {date}.",
+    "guestEditNoteNoDate": "You can change your reply using the link below.",
+    "guestButton": "Change my reply",
+    "guestPreheader": "Your reply has been saved.",
+    "hostSubject": "New reply: {name} · {event}",
+    "hostTitle": "New reply",
+    "hostIntro": "{name} replied to {event}.",
+    "hostButton": "See all replies",
+    "hostSettings": "You can turn these emails off in the host area settings.",
+    "digestSubject": "Daily summary · {event}",
+    "digestTitle": "Last 24 hours",
+    "digestIntro": "{count, plural, one {# new reply} other {# new replies}} to {event}.",
+    "digestTotals": "So far: {yes} attending ({people} people) and {no} not attending.",
+    "footer": "Sent by Lacrado — digital invitations.",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "placeholder": "PLACEHOLDER — provisional legal text, to be reviewed by a lawyer before launch.",
+    "intro": "This page briefly explains how the information you leave on a Lacrado invitation is handled.",
+    "who": "Who handles it: the event hosts (controllers) and Lacrado (processor), which hosts the invitation and the replies.",
+    "what": "What information: whatever you fill in on the invitation form (for example name, contact, attendance and dietary needs).",
+    "why": "What for: only to organise the event you replied to. It is not used for advertising or shared with third parties.",
+    "how": "For how long: until the end of the period the invitation stays online; after that it is anonymised or deleted.",
+    "rights": "Your rights: you can ask the hosts, or Lacrado, to access, correct or delete your information.",
+    "back": "Back"
   }
 }

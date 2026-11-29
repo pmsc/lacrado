@@ -1,12 +1,13 @@
 import type { ComponentType } from 'react'
 
 import type { BlockComponentProps, BlockContext } from './context'
+import { isBlockAllowed } from './gating'
 import { blockRegistry } from './registry'
 import { blockInstanceSchema } from './schema'
 
 /**
- * Desenha os blocos de um convite, pela ordem guardada. Blocos escondidos são
- * ignorados; um bloco com conteúdo inválido é saltado (e registado), sem derrubar
+ * Desenha os blocos de um convite, pela ordem guardada. Blocos escondidos ou fora
+ * do pacote (feature flags) são ignorados; um bloco com conteúdo inválido é saltado (e registado), sem derrubar
  * o resto da página.
  */
 export function PageRenderer({ ctx }: { ctx: BlockContext }) {
@@ -17,7 +18,7 @@ export function PageRenderer({ ctx }: { ctx: BlockContext }) {
       return null
     }
     const { id, type, visible, props } = block.data
-    if (!visible) return null
+    if (!visible || !isBlockAllowed(type, ctx.features)) return null
     const entry = blockRegistry[type]
     const parsed = entry.propsSchema.safeParse(props)
     if (!parsed.success) {

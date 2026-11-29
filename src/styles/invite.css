@@ -328,3 +328,68 @@ html[data-opened] .opening {
     transition: none !important;
   }
 }
+
+/* Formulários (RSVP). */
+.rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.rsvp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.rsvp-label {
+  font-weight: 600;
+  padding: 0;
+}
+.rsvp-help {
+  color: var(--c-muted);
+  font-size: 0.9rem;
+}
+.rsvp-form textarea.input {
+  min-height: 96px;
+  padding: 0.75rem 0.875rem;
+}
+.rsvp-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.6rem 0;
+  cursor: pointer;
+}
+.rsvp-choice input {
+  margin-top: 0.2rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  accent-color: var(--c-primary);
+}
+.rsvp-consent {
+  font-size: 0.95rem;
+}
+.rsvp-error {
+  color: var(--c-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.rsvp-error-summary {
+  text-align: center;
+}
+.rsvp-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.input[aria-invalid='true'] {
+  border-color: var(--c-primary);
+  border-width: 2px;
+}

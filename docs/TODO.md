@@ -1,0 +1,162 @@
+# Lacrado — o que falta fazer
+
+Lista viva de tudo o que ficou por fazer ou por decidir. Marca com `[x]` o que estiver feito e
+acrescenta tarefas novas onde fizer sentido (ou na secção **Ideias e tarefas para depois**, no fim).
+
+Legenda: 🔴 necessário antes de ter clientes reais · 🟡 opcional/recomendado · 🧩 funcionalidade
+prevista · 🔧 melhoria técnica · 💶 custo.
+
+---
+
+## 🔴 Antes de ter clientes reais
+
+### Domínio
+
+- [ ] **Comprar `lacrado.pt`** 💶 (num registrar `.pt`, ex.: PTisp, Amen, Dominios.pt).
+- [ ] **Vercel → Settings → Domains:** adicionar `lacrado.pt`, `www.lacrado.pt` e o wildcard
+      `*.lacrado.pt` (os convites ficam em `slug.lacrado.pt`). O wildcard exige os nameservers da
+      Vercel no domínio (a Vercel mostra as instruções).
+- [ ] **Vercel → Environment Variables (Production):** `NEXT_PUBLIC_SITE_URL=https://lacrado.pt` e
+      `NEXT_PUBLIC_ROOT_DOMAIN=lacrado.pt`; fazer redeploy.
+- [ ] **Supabase → Authentication → URL Configuration:** _Site URL_ `https://lacrado.pt` e, em
+      _Redirect URLs_, juntar `https://lacrado.pt/**` e `https://*.lacrado.pt/**`
+      ([abrir](https://supabase.com/dashboard/project/jwmxwiihajrhbujeilgi/auth/url-configuration)).
+- [ ] Verificar no log do workflow "Deploy da BD" (passo "Configuração do Auth") que os URLs
+      novos aparecem sem avisos.
+
+### Emails (Resend — plano gratuito: 3 000 emails/mês, 100/dia)
+
+- [ ] Criar conta em [resend.com](https://resend.com) e adicionar o domínio `lacrado.pt`.
+- [ ] Criar os registos DNS que o Resend indica (SPF, DKIM e, recomendado, DMARC) e esperar
+      pela verificação.
+- [ ] Criar uma API key (permissão _Sending access_).
+- [ ] **Vercel:** `RESEND_API_KEY` e `EMAIL_FROM` (ex.: `Lacrado <convites@lacrado.pt>`). A partir
+      daí saem os emails da app: confirmação ao convidado, aviso ao anfitrião e resumo diário.
+- [ ] Enviar uma resposta de teste num convite e confirmar que os dois emails chegam (e não vão
+      para o spam).
+
+### Emails de login (Supabase Auth)
+
+> Sem SMTP próprio, o Supabase só envia emails de login a **membros da equipa da organização
+> Supabase** e no máximo **2 por hora**. Os clientes (anfitriões) não conseguiriam entrar no admin.
+
+- [ ] **Supabase → Authentication → Emails → SMTP Settings:** ativar _Custom SMTP_ com o Resend
+      (host `smtp.resend.com`, porta `465`, utilizador `resend`, password = API key do Resend,
+      remetente `convites@lacrado.pt`).
+- [ ] Subir o limite em **Authentication → Rate Limits** (emails por hora) para um valor razoável.
+- [ ] Colar os templates em PT-PT (Authentication → Emails → Templates):
+  - [ ] _Magic Link_ ← `supabase/templates/magic_link.html` (assunto: "O seu acesso ao Lacrado")
+  - [ ] _Invite user_ ← `supabase/templates/invite.html` (assunto: "Foi convidado para o Lacrado")
+- [ ] Testar o login de um cliente (não-membro da equipa) com o código de 6 dígitos.
+
+### Textos legais e preços
+
+- [ ] **Política de privacidade definitiva** — hoje é um texto PLACEHOLDER em `/privacidade`
+      (mensagens `privacy` em `messages/pt.json` e `messages/en.json`). Rever com um jurista:
+      responsáveis (anfitriões) vs. subcontratante (Lacrado), bases legais, prazos, direitos,
+      contacto do responsável e da CNPD.
+- [ ] **Termos e condições** do serviço (para os clientes) — ainda não existem (Fase 5).
+- [ ] **Preços reais dos pacotes** — hoje `PLACEHOLDER` na tabela `packages` (`price_cents`,
+      `price_label`). Mudam-se numa migration nova ou no Studio (Fase 4). Definir também o preço
+      dos extras avulsos (língua extra, ronda de revisão, save-the-date, domínio próprio, extensão).
+- [ ] Rever o texto do consentimento do RSVP ("Aceito que os anfitriões guardem estes dados…").
+
+### RGPD (organização)
+
+- [ ] Assinar/aceitar os acordos de tratamento de dados (DPA) dos subcontratantes: Supabase,
+      Vercel, Resend e (se usado) Cloudflare.
+- [ ] Escolher a região dos dados (o projeto Supabase está numa região da UE? confirmar).
+- [ ] Registo das atividades de tratamento (documento interno).
+- [ ] Decidir o contacto para pedidos dos titulares (email `privacidade@lacrado.pt`?).
+
+---
+
+## 🟡 Configuração opcional / recomendada
+
+- [ ] **Cloudflare Turnstile** (anti-spam do RSVP, gratuito): Cloudflare → Turnstile → _Add
+      widget_ com os hostnames `lacrado-dusky.vercel.app` (e depois `lacrado.pt`,
+      `*.lacrado.pt`), modo _Managed_. Na Vercel: `TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY`.
+      Sem elas o RSVP já tem campo-armadilha, tempo mínimo e limite por IP.
+- [ ] **Resumo diário:** `CRON_SECRET` na Vercel (`openssl rand -base64 32`). A tarefa agendada
+      já está em `vercel.json` (08:00 UTC). Sem a variável, o resumo não corre.
+- [ ] **`SITE_COOKIE_SECRET`** na Vercel (≥ 32 caracteres): chave própria dos cookies dos
+      convites com password. Sem ela é derivada da chave secreta do Supabase (funciona, mas
+      rodar a chave do Supabase invalidaria esses acessos).
+- [ ] **`OWNER_EMAIL`** na Vercel — destino dos pedidos de proposta (leads) do site (Fase 5).
+- [ ] **Projeto Supabase de staging** (grátis) para os previews da Vercel não usarem a BD de
+      produção. Só exige variáveis diferentes no ambiente _Preview_ da Vercel e um segundo
+      `SUPABASE_PROJECT_REF` no deploy.
+- [ ] Ativar o **Vercel Analytics / Speed Insights** (opcional) para medir os convites reais.
+- [ ] Ativar **backups/PITR** no Supabase quando houver dados reais (planos pagos 💶).
+
+---
+
+## 🧩 Funcionalidades previstas na especificação
+
+### Fase 4 — Studio (em curso)
+
+- [ ] Assistente de criação com pré-visualização ao vivo
+- [ ] Upload de imagens
+- [ ] Gestão de clientes (convidar, associar a convites)
+- [ ] Restantes tipos de evento e temas (Noivado, Batizado, Churrasco, Workshop, Corporativo)
+- [ ] Editor de tipo personalizado e de tema personalizado
+- [ ] Aceitação: criar um convite de Workshop do zero, sem código, e publicá-lo
+
+### Fase 5 — Site de marketing
+
+- [ ] Todas as páginas (início, como funciona, temas, pacotes, contacto), com a direção A
+- [ ] Demos ao vivo (os convites `demo-*` já existem)
+- [ ] Pacotes (com os preços definidos acima)
+- [ ] Formulário de pedido de proposta (leads) com anti-spam e email ao owner
+- [ ] Páginas legais (privacidade, termos, cookies) e SEO (sitemap, robots, metadados)
+
+### Fase 6 — Domínios personalizados (pacote Exclusivo)
+
+- [ ] Integração com a Vercel Domains API (`VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID`)
+- [ ] UI no Studio: estado do domínio, DNS, datas de compra/renovação e alertas
+- [ ] Proxy por host (domínio próprio → convite)
+
+### Fase 7 — Extras
+
+- [ ] Links pessoais por convidado e lista de convidados (com isto passa a existir "sem resposta")
+- [ ] Importar convidados (CSV) e grupos
+- [ ] Saber quem abriu o convite; analytics simples por convite (`page_views` / `track_view`)
+- [ ] Lembretes por email antes do prazo do RSVP
+- [ ] Galeria pós-evento
+- [ ] Save-the-date e música (extras do Exclusivo)
+- [ ] **Job RGPD:** anonimizar/apagar os dados dos convidados depois de
+      `events.data_retention_until` (a coluna e a regra já existem; falta o job agendado)
+
+---
+
+## 🔧 Melhorias técnicas conhecidas
+
+- [ ] Rate limit partilhado entre instâncias (ex.: Upstash Redis, plano gratuito) em vez de
+      memória por instância (`src/lib/rate-limit.ts`).
+- [ ] Aviso ao anfitrião com assunto próprio quando a resposta é **alterada** (hoje diz
+      "Nova resposta").
+- [ ] PDF das respostas com as fontes do tema (hoje usa Helvetica/Times, sem downloads).
+- [ ] Admin do anfitrião em inglês (as mensagens EN já existem; a interface está fixa em PT).
+- [ ] GitHub Actions: atualizar `pnpm/action-setup` (aviso de Node 20 obsoleto nos logs).
+- [ ] Rever as traduções EN e o tom dos textos (PT-PT) de toda a app.
+- [ ] Ilustrações/fotografias próprias para os temas e imagens de pré-visualização dos temas
+      (`themes.preview_image_path`).
+- [ ] Mostrar "Já não há vagas" no convite antes de o convidado responder (hoje só aparece ao
+      enviar, para a página continuar em cache).
+
+---
+
+## 📝 Decisões em aberto
+
+- [ ] Nome/endereço de remetente dos emails (`convites@`? `ola@`?).
+- [ ] Período de retenção exato por pacote (hoje = período online: 3 / 12 / 24 meses).
+- [ ] Quem é o "responsável pelo tratamento" nos convites (os anfitriões) e como isso aparece
+      no texto legal.
+
+---
+
+## 💡 Ideias e tarefas para depois
+
+<!-- Acrescenta aqui o que for surgindo. -->
+
+- [ ] …

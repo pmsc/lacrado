@@ -34,8 +34,8 @@ test.describe('Fase 1 — autenticação e permissões', () => {
     await loginWithCode(page, OWNER)
     await expect(page).toHaveURL(/\/studio$/)
     await expect(page.getByTestId('studio-greeting')).toHaveText('Olá, Dono Lacrado')
-    // 3 do seed + 7 demos (migration *_demo_events.sql).
-    await expect(page.getByTestId('count-published')).toHaveText('10')
+    // 5 do seed + 7 demos (migration *_demo_events.sql).
+    await expect(page.getByTestId('count-published')).toHaveText('12')
   })
 
   test('o cliente A vê o seu convite e recebe 403 no convite de outro cliente e no Studio', async ({

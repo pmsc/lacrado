@@ -305,8 +305,17 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "get_public_event":
+            "form_seats_used":
+{ Args: { "p_exclude"?: string,"p_form_id": string }; Returns: number
+                           },
+"form_window_state":
+{ Args: { "e": Omit<Database["public"]['Tables']["events"]['Row'], Database["public"]['Tables']["events"]['ComputedFields']>,"f": Omit<Database["public"]['Tables']["event_forms"]['Row'], Database["public"]['Tables']["event_forms"]['ComputedFields']> }; Returns: string
+                           },
+"get_public_event":
 { Args: { "p_password"?: string,"p_slug": string }; Returns: Json
+                           },
+"get_submission_by_token":
+{ Args: { "p_token_hash": string }; Returns: Json
                            },
 "is_event_host":
 { Args: { "p_event_id": string }; Returns: boolean
@@ -332,8 +341,17 @@ isOneToOne: false
 "set_event_password":
 { Args: { "p_event_id": string,"p_password": string }; Returns: undefined
                            },
+"submit_form":
+{ Args: { "p_attending": boolean,"p_consent": boolean,"p_data": Json,"p_form_key": string,"p_locale": string,"p_party_size": number,"p_password"?: string,"p_slug": string,"p_token_expires_at": string,"p_token_hash": string }; Returns: Json
+                           },
 "track_view":
 { Args: { "p_slug": string }; Returns: undefined
+                           },
+"update_event_settings":
+{ Args: { "p_event_id": string,"p_settings": Json }; Returns: Json
+                           },
+"update_submission_by_token":
+{ Args: { "p_attending": boolean,"p_data": Json,"p_party_size": number,"p_token_hash": string }; Returns: Json
                            }
           }
           Enums: {

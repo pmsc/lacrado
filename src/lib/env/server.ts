@@ -21,6 +21,10 @@ const serverSchema = z.object({
   SITE_COOKIE_SECRET: optional.pipe(z.string().min(32).optional()),
   RESEND_API_KEY: optional,
   EMAIL_FROM: optional,
+  /** Só desenvolvimento/CI: SMTP de teste (Mailpit do Supabase local), ex. smtp://127.0.0.1:54325 */
+  SMTP_URL: optional.pipe(z.url().optional()),
+  /** Protege /api/cron/* (a Vercel envia-o como Bearer nas tarefas agendadas). */
+  CRON_SECRET: optional.pipe(z.string().min(16).optional()),
   OWNER_EMAIL: optional.pipe(z.email().optional()),
   VERCEL_API_TOKEN: optional,
   VERCEL_PROJECT_ID: optional,

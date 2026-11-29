@@ -64,8 +64,90 @@
       "host": "Anfitrião",
       "viewer": "Só leitura"
     },
-    "placeholder": "A tabela de respostas, as estatísticas e a exportação chegam na Fase 3.",
-    "noAccess": "A sua conta não tem acesso a este convite."
+    "noAccess": "A sua conta não tem acesso a este convite.",
+    "viewInvite": "Ver convite",
+    "share": {
+      "title": "Partilhar o convite",
+      "copy": "Copiar link",
+      "copied": "Link copiado",
+      "qr": "Código QR do convite",
+      "downloadQr": "Descarregar QR (SVG)"
+    },
+    "stats": {
+      "title": "Resumo",
+      "replies": "Respostas",
+      "yes": "Vão",
+      "no": "Não vão",
+      "people": "Pessoas confirmadas",
+      "noReply": "Sem resposta",
+      "noReplyNote": "Disponível quando houver lista de convidados (links pessoais).",
+      "options": "Escolhas de quem vai",
+      "dietary": "Alergias e restrições",
+      "none": "Nenhuma indicada.",
+      "upgrade": "As estatísticas detalhadas estão incluídas a partir do pacote Premium."
+    },
+    "table": {
+      "title": "Respostas",
+      "search": "Pesquisar",
+      "searchPlaceholder": "Nome, email, mensagem…",
+      "attending": "Presença",
+      "all": "Todas",
+      "yes": "Vão",
+      "no": "Não vão",
+      "unknown": "Sem indicação",
+      "filterBy": "{field}",
+      "any": "Qualquer",
+      "received": "Recebida",
+      "origin": "Origem",
+      "originGuest": "Convidado",
+      "originAdmin": "Anfitrião",
+      "originImport": "Importada",
+      "sortBy": "Ordenar por {field}",
+      "empty": "Ainda não há respostas.",
+      "noMatches": "Nenhuma resposta corresponde aos filtros.",
+      "count": "{shown, plural, =0 {Nenhuma resposta} one {# resposta} other {# respostas}} de {total}",
+      "clear": "Limpar filtros",
+      "actions": "Ações",
+      "edit": "Editar",
+      "delete": "Apagar",
+      "add": "Adicionar resposta",
+      "form": "Formulário"
+    },
+    "export": {
+      "excel": "Exportar Excel",
+      "pdf": "Exportar PDF",
+      "note": "A exportação respeita os filtros ativos.",
+      "pdfUpgrade": "O PDF está incluído a partir do pacote Premium."
+    },
+    "editor": {
+      "addTitle": "Adicionar resposta",
+      "editTitle": "Editar resposta",
+      "save": "Guardar",
+      "saving": "A guardar…",
+      "cancel": "Cancelar",
+      "saved": "Resposta guardada.",
+      "fixErrors": "Verifique os campos assinalados.",
+      "forbidden": "Não tem permissão para alterar respostas.",
+      "unknown": "Ocorreu um erro. Tente de novo.",
+      "required": "Este campo é obrigatório.",
+      "invalid": "Verifique este campo.",
+      "optional": "opcional"
+    },
+    "delete": {
+      "title": "Apagar resposta?",
+      "body": "A resposta de {name} deixa de aparecer na lista e nas exportações.",
+      "confirm": "Apagar",
+      "cancel": "Cancelar"
+    },
+    "settings": {
+      "title": "Notificações",
+      "notify": "Receber um email a cada nova resposta",
+      "digest": "Receber um resumo diário (só nos dias com respostas novas)",
+      "saved": "Preferências guardadas.",
+      "save": "Guardar preferências",
+      "emailOff": "Os emails ainda não estão ativos nesta plataforma; as preferências ficam guardadas."
+    },
+    "editUpgrade": "Editar e apagar respostas está incluído a partir do pacote Premium."
   },
   "invite": {
     "opening": {
@@ -130,7 +212,6 @@
     "form": {
       "title": "Confirme a sua presença",
       "deadline": "Responda até {date}",
-      "soon": "O formulário de confirmação abre em breve aqui mesmo.",
       "closed": "As confirmações já fecharam. Se precisar de alterar alguma coisa, fale diretamente com os anfitriões."
     },
     "calendar": {
@@ -159,6 +240,70 @@
     "meta": {
       "wedding": "{names} vão casar",
       "fallbackTitle": "Convite"
+    },
+    "rsvp": {
+      "submit": "Enviar resposta",
+      "submitting": "A enviar…",
+      "save": "Guardar alterações",
+      "saving": "A guardar…",
+      "required": "Este campo é obrigatório.",
+      "invalid": "Verifique este campo.",
+      "optional": "opcional",
+      "consent": "Aceito que os anfitriões guardem estes dados para organizar o evento.",
+      "privacy": "Política de privacidade",
+      "successTitle": "Está lacrado.",
+      "successBody": "Recebemos a sua resposta. Pode alterá-la até ao prazo:",
+      "editLink": "Alterar a resposta",
+      "copyLink": "Copiar o link",
+      "linkCopied": "Link copiado",
+      "editTitle": "Alterar a resposta",
+      "editSaved": "Resposta atualizada. Continua lacrado.",
+      "editClosed": "Já não é possível alterar esta resposta: as respostas fecharam.",
+      "editNotFound": "Este link já não é válido. Se precisar de alterar a resposta, fale com os anfitriões.",
+      "backToInvite": "Voltar ao convite",
+      "notOpen": "As respostas ainda não abriram.",
+      "closed": "As respostas já fecharam.",
+      "full": "Já não há vagas disponíveis.",
+      "consentRequired": "Para enviar, aceite o uso dos dados.",
+      "fixErrors": "Verifique os campos assinalados.",
+      "spam": "Não foi possível enviar. Aguarde uns segundos e tente de novo.",
+      "rateLimited": "Demasiados envios. Tente de novo daqui a uns minutos.",
+      "captcha": "Confirme que não é um robô e tente de novo.",
+      "unknown": "Ocorreu um erro. Tente de novo.",
+      "yes": "Sim",
+      "no": "Não"
     }
+  },
+  "email": {
+    "guestSubject": "Está lacrado: recebemos a sua resposta · {event}",
+    "guestTitle": "Está lacrado.",
+    "guestIntro": "Obrigado, {name}! Recebemos a sua resposta ao convite {event}.",
+    "guestEditNote": "Pode alterar a resposta até {date}.",
+    "guestEditNoteNoDate": "Pode alterar a resposta no link abaixo.",
+    "guestButton": "Alterar a resposta",
+    "guestPreheader": "A sua resposta ficou guardada.",
+    "hostSubject": "Nova resposta: {name} · {event}",
+    "hostTitle": "Nova resposta",
+    "hostIntro": "{name} respondeu ao convite {event}.",
+    "hostButton": "Ver todas as respostas",
+    "hostSettings": "Pode desligar estes avisos nas definições da área do anfitrião.",
+    "digestSubject": "Resumo diário · {event}",
+    "digestTitle": "Resumo das últimas 24 horas",
+    "digestIntro": "{count, plural, one {# nova resposta} other {# novas respostas}} ao convite {event}.",
+    "digestTotals": "Até agora: {yes} confirmados ({people} pessoas) e {no} que não vão.",
+    "footer": "Enviado por Lacrado — convites digitais.",
+    "yes": "Sim",
+    "no": "Não"
+  },
+  "privacy": {
+    "title": "Política de privacidade",
+    "placeholder": "PLACEHOLDER — texto legal provisório, a rever por um jurista antes do lançamento.",
+    "intro": "Esta página explica, de forma resumida, como são tratados os dados que deixa num convite Lacrado.",
+    "who": "Quem trata os dados: os anfitriões do evento (responsáveis) e a Lacrado (subcontratante), que aloja o convite e as respostas.",
+    "what": "Que dados: os que preencher no formulário do convite (por exemplo nome, contacto, presença e restrições alimentares).",
+    "why": "Para quê: só para organizar o evento a que respondeu. Não são usados para publicidade nem cedidos a terceiros.",
+    "how": "Por quanto tempo: até ao fim do período em que o convite fica online; depois são anonimizados ou apagados.",
+    "rights": "Os seus direitos: pode pedir acesso, correção ou eliminação dos seus dados aos anfitriões ou através do contacto da Lacrado.",
+    "back": "Voltar"
   }
 }

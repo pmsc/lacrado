@@ -6,6 +6,8 @@ cada cliente recebe o link do convite e acesso a uma área onde gere as resposta
 
 - Especificação completa: [`PROMPT-plataforma-convites.md`](./PROMPT-plataforma-convites.md)
 - Decisões técnicas: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md)
+- **O que falta fazer** (domínio, emails, textos legais, opcionais, próximas fases):
+  [`docs/TODO.md`](./docs/TODO.md) — atualizado em cada fase
 
 **Stack:** Next.js 16 (App Router, Cache Components) · TypeScript estrito · Tailwind CSS v4 ·
 shadcn/ui · Supabase (Postgres, Auth, Storage, RLS) · next-intl · Zod · Vitest · Playwright ·
@@ -17,8 +19,8 @@ Vercel.
 | ---------------------------- | ------------- |
 | 0 — Fundação                 | ✅ concluída  |
 | 1 — Dados, auth e permissões | ✅ concluída  |
-| 2 — Motor de convites        | 🔍 em revisão |
-| 3 — Formulários e admin      | por fazer     |
+| 2 — Motor de convites        | ✅ concluída  |
+| 3 — Formulários e admin      | 🔍 em revisão |
 | 4 — Studio                   | por fazer     |
 | 5 — Site de marketing        | por fazer     |
 | 6 — Domínios personalizados  | por fazer     |
@@ -100,10 +102,12 @@ mensagem clara. **Nunca** fazer commit de valores reais (`.env*` está no `.giti
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY`                           | sim         | Supabase → API Keys → _Publishable key_ (ou a _anon key_ em projetos antigos)                                          |
 | `SUPABASE_SERVICE_ROLE_KEY`                               | sim         | Supabase → API Keys → _Secret key_ (ou _service_role_). **Só servidor**                                                |
 | `SITE_COOKIE_SECRET`                                      | não         | Chave dos cookies de acesso a convites com password (≥ 32 caracteres). Sem ela, deriva-se da chave secreta do Supabase |
-| `RESEND_API_KEY`, `EMAIL_FROM`                            | Fase 3      | Resend                                                                                                                 |
-| `OWNER_EMAIL`                                             | Fase 3      | O teu email (leads e alertas)                                                                                          |
+| `RESEND_API_KEY`, `EMAIL_FROM`                            | não (\*)    | Resend → API Keys; `EMAIL_FROM` = remetente de um domínio verificado. (\*) Sem elas a app não envia emails             |
+| `SMTP_URL`                                                | só dev/CI   | `smtp://127.0.0.1:54325` — emails da app para o Mailpit local (`http://127.0.0.1:54324`). Vazio em produção            |
+| `CRON_SECRET`                                             | não         | Protege o resumo diário (`/api/cron/digest`). Sem ela o resumo não corre                                               |
+| `OWNER_EMAIL`                                             | Fase 5      | O teu email (leads e alertas)                                                                                          |
 | `VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID` | Fase 6      | Vercel → Account Settings → Tokens; Project Settings                                                                   |
-| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`              | Fase 3      | Cloudflare Turnstile                                                                                                   |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`              | não         | Cloudflare Turnstile (anti-spam). Com as duas, o widget aparece no RSVP e é verificado no servidor                     |
 
 ## Scripts
 
@@ -147,6 +151,33 @@ Com a app a correr (`pnpm dev` ou `pnpm build && pnpm start`) e o Supabase local
 
 Os 7 convites `demo-*` vêm de uma migration de dados, por isso existem também em produção
 (`https://lacrado-dusky.vercel.app/c/demo-casamento`). Todo o conteúdo é fictício.
+
+## Respostas e área do anfitrião (Fase 3)
+
+- **RSVP:** o bloco `form` mostra os campos do formulário do convite. As respostas entram pela
+  Server Action `submitResponse` → RPC `submit_form` (prazo, vagas e consentimento na BD).
+  Depois de responder, o convidado recebe o link para alterar a resposta (`…/resposta/<token>`).
+- **Anti-spam:** campo-armadilha, tempo mínimo de 3 s, limite por IP e, com chaves, Turnstile.
+- **Emails:** confirmação ao convidado (se deixar email) e aviso aos anfitriões a cada resposta;
+  resumo diário opcional. Localmente vão para o Mailpit: <http://127.0.0.1:54324>.
+- **Admin** (`/c/<slug>/admin`): resumo, tabela com pesquisa/filtros/ordenação, adicionar,
+  editar e apagar (soft delete), exportar Excel e PDF com os filtros ativos, link + QR code e
+  preferências de notificação. O que aparece depende do pacote (feature flags).
+
+Para experimentar localmente (seed): responder em `/c/rsvp-teste` e entrar em
+`/c/rsvp-teste/admin` com `anfitriao-e2e@lacrado.test` (o código chega ao Mailpit).
+
+### Ativar em produção (quando houver domínio)
+
+1. **Emails (Resend, plano gratuito):** criar conta em resend.com, adicionar o domínio
+   (`lacrado.pt`) e os registos DNS que o Resend indica; criar uma API key.
+   Na Vercel: `RESEND_API_KEY` e `EMAIL_FROM` (ex.: `Lacrado <convites@lacrado.pt>`).
+   Até lá, o RSVP funciona e as respostas ficam guardadas; só não sai email.
+2. **Turnstile (opcional, gratuito):** Cloudflare → Turnstile → Add widget, com os hostnames
+   `lacrado-dusky.vercel.app` (e mais tarde `lacrado.pt` e `*.lacrado.pt`); modo _Managed_.
+   Na Vercel: `TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY`.
+3. **Resumo diário:** na Vercel, `CRON_SECRET` (gerar com `openssl rand -base64 32`).
+   A tarefa agendada está em `vercel.json` (todos os dias às 08:00 UTC).
 
 ## Base de dados
 
@@ -273,6 +304,7 @@ src/
     (auth)/auth/            login do Studio, /auth/confirm (link do email), /auth/signout
     api/health/             estado da app
     api/ics/ · api/og/      calendário (.ics) e imagem de partilha de cada convite
+    api/export/             Excel/PDF das respostas · api/cron/digest: resumo diário
     global-not-found.tsx    404 global
   components/ui/            shadcn/ui
   components/brand/         selo e logótipo (direção de marca A, ver docs/brand/)
@@ -281,10 +313,14 @@ src/
     themes/                 tokens → CSS variables, fontes (next/font), contraste
     events/                 leitura pública (cache), password do convite
     invite/                 página do convite (língua, abertura, password, estados)
-    forms/                  campos dinâmicos → Zod
+    forms/                  campos dinâmicos → Zod, formulário (campos), respostas, Server Actions
+    admin/                  área do anfitrião: dados, tabela, filtros/estatísticas, exportações
+    notifications/          emails das respostas (convidado e anfitriões)
   i18n/                     configuração do next-intl
   lib/
     auth/                   sessão, guards, Server Actions de login
+    email/                  envio (Resend / SMTP de teste) e layout dos emails
+    anti-spam.ts            armadilha, tempo mínimo, limite por IP, Turnstile
     features.ts             feature flags por convite (pacote + extras)
     env/                    variáveis de ambiente validadas (client/server)
     supabase/               clientes Supabase (server, browser, proxy, admin)

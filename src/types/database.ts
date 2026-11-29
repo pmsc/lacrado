@@ -173,14 +173,14 @@ isOneToOne: false
                   ]
                 },"leads": {
                   Row: {
-                    "consent_at": string | null,"created_at": string,"email": string,"event_date": string | null,"event_type_slug": string | null,"id": string,"locale": string,"message": string | null,"name": string,"phone": string | null,"source": string | null,"status": string,"updated_at": string
+                    "consent_at": string | null,"created_at": string,"email": string,"event_date": string | null,"event_type_slug": string | null,"id": string,"locale": string,"message": string | null,"name": string,"package_slug": string | null,"phone": string | null,"source": string | null,"status": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "consent_at"?: string | null,"created_at"?: string,"email": string,"event_date"?: string | null,"event_type_slug"?: string | null,"id"?: string,"locale"?: string,"message"?: string | null,"name": string,"phone"?: string | null,"source"?: string | null,"status"?: string,"updated_at"?: string
+                    "consent_at"?: string | null,"created_at"?: string,"email": string,"event_date"?: string | null,"event_type_slug"?: string | null,"id"?: string,"locale"?: string,"message"?: string | null,"name": string,"package_slug"?: string | null,"phone"?: string | null,"source"?: string | null,"status"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "consent_at"?: string | null,"created_at"?: string,"email"?: string,"event_date"?: string | null,"event_type_slug"?: string | null,"id"?: string,"locale"?: string,"message"?: string | null,"name"?: string,"phone"?: string | null,"source"?: string | null,"status"?: string,"updated_at"?: string
+                    "consent_at"?: string | null,"created_at"?: string,"email"?: string,"event_date"?: string | null,"event_type_slug"?: string | null,"id"?: string,"locale"?: string,"message"?: string | null,"name"?: string,"package_slug"?: string | null,"phone"?: string | null,"source"?: string | null,"status"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     

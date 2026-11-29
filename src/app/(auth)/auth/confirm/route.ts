@@ -28,7 +28,11 @@ export async function GET(request: NextRequest) {
   const tokenHash = searchParams.get('token_hash')
   const code = searchParams.get('code')
   const type = searchParams.get('type') as EmailOtpType | null
-  const next = safeNext(request.cookies.get(AUTH_NEXT_COOKIE)?.value, '/studio')
+  // `next` no URL (links de acesso criados no Studio) ou no cookie (login normal).
+  const next = safeNext(
+    searchParams.get('next') ?? request.cookies.get(AUTH_NEXT_COOKIE)?.value,
+    '/studio',
+  )
   const origin = originFromHeaders(request.headers)
 
   let ok = false

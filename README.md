@@ -22,8 +22,8 @@ Vercel.
 | 2 — Motor de convites        | ✅ concluída  |
 | 3 — Formulários e admin      | ✅ concluída  |
 | 4 — Studio                   | ✅ concluída  |
-| 5 — Site de marketing        | 🔍 em revisão |
-| 6 — Domínios personalizados  | por fazer     |
+| 5 — Site de marketing        | ✅ concluída  |
+| 6 — Domínios personalizados  | 🔍 em revisão |
 | 7 — Extras                   | por fazer     |
 
 ## Requisitos
@@ -104,9 +104,9 @@ mensagem clara. **Nunca** fazer commit de valores reais (`.env*` está no `.giti
 | `SITE_COOKIE_SECRET`                                      | não         | Chave dos cookies de acesso a convites com password (≥ 32 caracteres). Sem ela, deriva-se da chave secreta do Supabase |
 | `RESEND_API_KEY`, `EMAIL_FROM`                            | não (\*)    | Resend → API Keys; `EMAIL_FROM` = remetente de um domínio verificado. (\*) Sem elas a app não envia emails             |
 | `SMTP_URL`                                                | só dev/CI   | `smtp://127.0.0.1:54325` — emails da app para o Mailpit local (`http://127.0.0.1:54324`). Vazio em produção            |
-| `CRON_SECRET`                                             | não         | Protege o resumo diário (`/api/cron/digest`). Sem ela o resumo não corre                                               |
-| `OWNER_EMAIL`                                             | Fase 5      | O teu email (leads e alertas)                                                                                          |
-| `VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID` | Fase 6      | Vercel → Account Settings → Tokens; Project Settings                                                                   |
+| `CRON_SECRET`                                             | não         | Protege as tarefas diárias (`/api/cron/digest` e `/api/cron/domains`). Sem ela não correm                              |
+| `OWNER_EMAIL`                                             | não         | O teu email: pedidos de proposta e alertas de renovação de domínios                                                    |
+| `VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID` | não         | Domínios próprios pela API (ver "Domínios personalizados"). Sem elas, adiciona-se o domínio à mão na Vercel            |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`              | não         | Cloudflare Turnstile (anti-spam). Com as duas, o widget aparece no RSVP e é verificado no servidor                     |
 
 ## Scripts
@@ -134,6 +134,35 @@ Na primeira vez, instalar o browser do Playwright:
 ```bash
 pnpm exec playwright install chromium
 ```
+
+## Domínios personalizados (Fase 6)
+
+Um convite pode abrir num domínio próprio (pacote Exclusivo, ou como extra avulso). No Studio,
+no editor do convite → separador **Domínio**:
+
+1. Escrever o domínio (ex.: `teresaepaulo.pt`, ou `convite.teresaepaulo.pt`). Num domínio
+   principal, o `www.` é adicionado também e redireciona para ele.
+2. O Studio mostra os **registos DNS** a criar no registrar (A `@` → IP da Vercel; CNAME `www`
+   ou do subdomínio → `cname.vercel-dns.com`; TXT `_vercel` se a Vercel pedir verificação).
+3. Quando o DNS propagar, **Verificar agora**: o estado passa a **Ativo** e o SSL é emitido pela
+   Vercel. A partir daí o domínio serve o convite (o proxy guarda o mapeamento em cache 60 s).
+4. Em **Compra e renovação**: registrar, datas, custo e preço cobrado. O painel do Studio e a
+   página **Domínios** (`/studio/dominios`) avisam 30 dias antes da renovação e do fim do
+   período incluído no pacote. Com `CRON_SECRET` + `OWNER_EMAIL`, também chega um email.
+
+A área do anfitrião (`/admin`) no domínio próprio redireciona para o endereço da plataforma.
+
+**Com a API da Vercel** (recomendado): criar um token em Vercel → Account Settings → Tokens
+(âmbito: a equipa do projeto), e definir na Vercel `VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID`
+(Project → Settings → General) e, se o projeto for de uma equipa, `VERCEL_TEAM_ID`. O Studio
+adiciona e remove o domínio no projeto e lê o estado. Uma tarefa diária volta a verificar os
+pendentes.
+
+**Sem a API:** adicionar o domínio à mão em Vercel → Project → Settings → Domains e, quando o
+convite já abrir no domínio, carregar em **Marcar como ativo** no Studio.
+
+Nos testes, a app fala com um mock da API (`tests/mock-vercel/server.mjs`, arrancado pelo
+Playwright).
 
 ## Site de marketing (Fase 5)
 
@@ -213,7 +242,7 @@ Para experimentar localmente (seed): responder em `/c/rsvp-teste` e entrar em
 2. **Turnstile (opcional, gratuito):** Cloudflare → Turnstile → Add widget, com os hostnames
    `lacrado-dusky.vercel.app` (e mais tarde `lacrado.pt` e `*.lacrado.pt`); modo _Managed_.
    Na Vercel: `TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY`.
-3. **Resumo diário:** na Vercel, `CRON_SECRET` (gerar com `openssl rand -base64 32`).
+3. **Tarefas diárias** (resumo aos anfitriões e domínios): na Vercel, `CRON_SECRET` (gerar com `openssl rand -base64 32`).
    A tarefa agendada está em `vercel.json` (todos os dias às 08:00 UTC).
 
 ## Base de dados

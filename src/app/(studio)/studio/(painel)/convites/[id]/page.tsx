@@ -4,13 +4,15 @@ import { getTranslations } from 'next-intl/server'
 import { connection } from 'next/server'
 import { Suspense } from 'react'
 
+import { listDomains } from '@/features/domains/data'
 import { getEditorEvent, listCatalog } from '@/features/studio/data'
 import { EventEditor } from '@/features/studio/editor/event-editor'
 import { StudioNav } from '@/features/studio/nav'
 import { requireOwner } from '@/lib/auth/guards'
 import { pickLocalized } from '@/lib/i18n/localized'
-import { inviteBaseUrl } from '@/lib/invite-url'
+import { publicInviteUrl } from '@/lib/invite-url'
 import { createClient } from '@/lib/supabase/server'
+import { vercelDomains } from '@/lib/vercel'
 
 export const metadata: Metadata = { title: 'Editar convite' }
 
@@ -38,13 +40,15 @@ async function Editor({ id: idPromise }: { id: Promise<string> }) {
   const [event, catalog] = await Promise.all([getEditorEvent(id), listCatalog()])
   if (!event) notFound()
   const supabase = await createClient()
-  const [{ data: members }, { data: clients }] = await Promise.all([
+  const [{ data: members }, { data: clients }, domains] = await Promise.all([
     supabase.from('event_members').select('user_id, role').eq('event_id', id),
     supabase
       .from('profiles')
       .select('id, email, full_name, role')
       .order('created_at', { ascending: false }),
+    listDomains(supabase, id),
   ])
+  const activeDomain = domains.find((d) => d.isPrimary && d.status === 'active')?.domain
   const profiles = new Map((clients ?? []).map((p) => [p.id, p]))
   const type = catalog.types.find((ty) => ty.id === event.eventTypeId)
 
@@ -71,7 +75,8 @@ async function Editor({ id: idPromise }: { id: Promise<string> }) {
       clients={(clients ?? [])
         .filter((p) => p.role === 'client')
         .map((p) => ({ id: p.id, email: p.email, name: p.full_name }))}
-      publicUrl={inviteBaseUrl(event.slug)}
+      publicUrl={publicInviteUrl(event.slug, activeDomain)}
+      domains={{ list: domains, vercelConfigured: vercelDomains() !== null }}
     />
   )
 }

@@ -441,3 +441,44 @@ Exclusivo (casamento) e o Premium (aniversário).
 ### Textos
 
 - Tudo em `messages/*.json`, em `site.*`. Os preços (`packages.price_label`) e os textos legais estão marcados **PLACEHOLDER**, como manda a especificação. Os valores reais entram numa migration nova ou no Studio.
+
+## Fase 6 — Domínios personalizados
+
+### Host → convite
+
+- `resolveRequest()` classifica qualquer host que não seja da plataforma como `custom-domain`.
+- O proxy chama `resolve_custom_domain(host)`. É uma RPC `security definer` executável com a chave pública e devolve só `{slug, redirect_to}`, apenas para domínios `active` de convites publicados ou fechados.
+- O resultado fica numa cache em memória por instância (`lib/custom-domains.ts`): 60 s quando encontra, 30 s quando não encontra. Pedidos simultâneos são juntados e um erro não fica em cache.
+- Encontrado:
+  - rewrite para `/sites/<slug>/…` (o mesmo `sitePath` dos subdomínios), com `basePath ''` e `X-Robots-Tag: noindex`;
+  - um domínio secundário (`www`) → 308 para o principal (a Vercel também o faz com `redirect`);
+  - `/admin*` → 308 para o endereço da plataforma, porque os Redirect URLs do Supabase Auth não incluem domínios de clientes.
+  - As rotas `/api/*` (OG, .ics) são partilhadas em qualquer host.
+- Nota: em `next start` local, o Next torna relativo um `Location` com o mesmo host do `request.url` (sempre `localhost`). Na Vercel o `request.url` tem o host real.
+
+### Vercel Domains API (`lib/vercel/`)
+
+- `createVercelDomains(config, fetch)` usa só os endpoints necessários, com os campos do OpenAPI oficial:
+  - `POST /v10/projects/{id}/domains`;
+  - `GET`/`DELETE /v9/projects/{id}/domains/{d}`;
+  - `POST …/verify`;
+  - `GET /v6/domains/{d}/config`.
+- `vercelDomains()` lê as variáveis `VERCEL_*` e devolve `null` sem token. `VERCEL_API_URL` aponta para o mock nos testes.
+- **Estado:** `active` = `verified` e `!misconfigured`; caso contrário `verifying`. Uma falha da API dá `error`, com `{code, message}` em `event_domains.vercel`.
+- `dnsInstructions()` gera os registos a mostrar a partir das respostas (IP/CNAME recomendados e TXT de verificação), com valores por defeito sem API.
+
+### Studio
+
+- `features/domains/actions.ts` (só owner):
+  - `addDomain`: num apex junta também `www.` com `redirect_to_primary`;
+  - `checkDomainNow`;
+  - `setDomainActive`: modo manual, sem API;
+  - `removeDomain`: `status = 'removed'`, fica no histórico;
+  - `saveRegistration`: upsert em `domain_registrations`.
+- **Alertas:** `domainAlerts()` avisa da renovação a ≤ 30 dias (ou em atraso) e do fim do período incluído (±30 dias). Aparecem no painel e em `/studio/dominios`.
+- **Tarefa diária:** `/api/cron/domains` volta a verificar os pendentes e envia um email ao owner nos marcos 30/14/7/3/1/0 dias e, em atraso, uma vez por semana.
+- O link de partilha (Studio e admin do anfitrião) usa o domínio ativo quando existe (`publicInviteUrl`).
+
+### Testes
+
+- O mock `tests/mock-vercel/server.mjs` é o segundo `webServer` do Playwright. O e2e `domains.spec.ts` usa `--host-resolver-rules=MAP *.example 127.0.0.1` para simular o DNS já a apontar.

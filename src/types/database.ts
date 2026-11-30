@@ -27,14 +27,14 @@ isOneToOne: false
                   ]
                 },"event_domains": {
                   Row: {
-                    "created_at": string,"domain": string,"event_id": string,"id": string,"is_primary": boolean,"last_checked_at": string | null,"redirect_to_primary": boolean,"status": Database["public"]['Enums']["domain_status"],"updated_at": string,"vercel": NonNullable<Json>,"verification": NonNullable<Json>
+                    "created_at": string,"domain": string,"event_id": string,"id": string,"is_primary": boolean,"last_checked_at": string | null,"redirect_to_primary": boolean,"status": Database["public"]['Enums']["domain_status"],"updated_at": string,"vercel": NonNullable<Json>,"verification": NonNullable<Json>,"verified_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"domain": string,"event_id": string,"id"?: string,"is_primary"?: boolean,"last_checked_at"?: string | null,"redirect_to_primary"?: boolean,"status"?: Database["public"]['Enums']["domain_status"],"updated_at"?: string,"vercel"?: NonNullable<Json>,"verification"?: NonNullable<Json>
+                    "created_at"?: string,"domain": string,"event_id": string,"id"?: string,"is_primary"?: boolean,"last_checked_at"?: string | null,"redirect_to_primary"?: boolean,"status"?: Database["public"]['Enums']["domain_status"],"updated_at"?: string,"vercel"?: NonNullable<Json>,"verification"?: NonNullable<Json>,"verified_at"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"domain"?: string,"event_id"?: string,"id"?: string,"is_primary"?: boolean,"last_checked_at"?: string | null,"redirect_to_primary"?: boolean,"status"?: Database["public"]['Enums']["domain_status"],"updated_at"?: string,"vercel"?: NonNullable<Json>,"verification"?: NonNullable<Json>
+                    "created_at"?: string,"domain"?: string,"event_id"?: string,"id"?: string,"is_primary"?: boolean,"last_checked_at"?: string | null,"redirect_to_primary"?: boolean,"status"?: Database["public"]['Enums']["domain_status"],"updated_at"?: string,"vercel"?: NonNullable<Json>,"verification"?: NonNullable<Json>,"verified_at"?: string | null
                   }
                   Relationships: [
                     {
@@ -337,6 +337,9 @@ isOneToOne: false
                            },
 "reserved_slugs":
 { Args: Record<PropertyKey, never>; Returns: (string)[]
+                           },
+"resolve_custom_domain":
+{ Args: { "p_host": string }; Returns: Json
                            },
 "set_event_password":
 { Args: { "p_event_id": string,"p_password": string }; Returns: undefined

@@ -3,6 +3,7 @@ import { connection } from 'next/server'
 import { Suspense } from 'react'
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { DomainAlertsCard } from '@/features/domains/alerts-card'
 import { listStudioEvents } from '@/features/studio/data'
 import { EventsList } from '@/features/studio/events-list'
 import { StudioNav } from '@/features/studio/nav'
@@ -41,6 +42,7 @@ async function Dashboard() {
       <h1 className="font-serif text-4xl font-semibold" data-testid="studio-greeting">
         {t('greeting', { name: access.user.full_name ?? access.user.email })}
       </h1>
+      <DomainAlertsCard />
       <Card>
         <CardHeader>
           <CardTitle>{t('eventsByStatus')}</CardTitle>

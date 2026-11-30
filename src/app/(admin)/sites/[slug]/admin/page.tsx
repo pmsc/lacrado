@@ -13,11 +13,13 @@ import { computeStats, type ResponseStats } from '@/features/admin/responses'
 import { ResponsesTable } from '@/features/admin/responses-table'
 import { SettingsPanel } from '@/features/admin/settings-panel'
 import { SharePanel } from '@/features/admin/share-panel'
+import { activeDomainFor } from '@/features/domains/data'
 import { answerableFields } from '@/features/forms/submission'
 import { emailConfigured } from '@/lib/email/transport'
 import { BASE_PATH_HEADER } from '@/lib/hosts'
 import { pickLocalized } from '@/lib/i18n/localized'
 import { originFromHeaders } from '@/lib/request-origin'
+import { createClient } from '@/lib/supabase/server'
 
 /** Área do anfitrião: resumo, respostas (tabela, CRUD, exportação), partilha e notificações. */
 export default function AdminPage({ params }: PageProps<'/sites/[slug]/admin'>) {
@@ -38,7 +40,11 @@ async function AdminHome({ slug: slugPromise }: { slug: Promise<string> }) {
   const data = await loadAdminData(slug, `${base}/admin`)
   if (!data) return <p role="alert">{t('noAccess')}</p>
 
-  const inviteUrl = `${originFromHeaders(h)}${base}` || '/'
+  // Com domínio próprio ativo (Fase 6), partilha-se esse endereço.
+  const customDomain = await activeDomainFor(await createClient(), data.event.id)
+  const inviteUrl = customDomain
+    ? `https://${customDomain}`
+    : `${originFromHeaders(h)}${base}` || '/'
   const qrSvg = await QRCode.toString(inviteUrl, {
     type: 'svg',
     margin: 1,

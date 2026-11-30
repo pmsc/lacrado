@@ -1,10 +1,13 @@
 'use client'
 
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useCallback, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
+import type { StudioDomain } from '@/features/domains/data'
+import { DomainPanel } from '@/features/domains/domain-panel'
 import type { FieldDefinition } from '@/features/forms/schema'
 
 import type { EditorEvent, StudioTheme } from '../data'
@@ -24,7 +27,16 @@ export type EditorCatalog = {
   packages: { id: string; slug: string; name: Record<string, string>; maxLocales: number | null }[]
 }
 
-const TABS = ['basics', 'details', 'blocks', 'theme', 'forms', 'people', 'publish'] as const
+const TABS = [
+  'basics',
+  'details',
+  'blocks',
+  'theme',
+  'forms',
+  'people',
+  'domain',
+  'publish',
+] as const
 type Tab = (typeof TABS)[number]
 
 export function SaveIndicator({ status }: { status: SaveStatus }) {
@@ -52,15 +64,21 @@ export function EventEditor({
   members,
   clients,
   publicUrl,
+  domains,
 }: {
   event: EditorEvent
   catalog: EditorCatalog
   members: MemberRow[]
   clients: ClientOption[]
   publicUrl: string
+  domains: { list: StudioDomain[]; vercelConfigured: boolean }
 }) {
   const t = useTranslations('studio.editor')
-  const [tab, setTab] = useState<Tab>('details')
+  // `?separador=domain` abre um separador diretamente (ex.: a partir da página Domínios).
+  const requested = useSearchParams().get('separador')
+  const [tab, setTab] = useState<Tab>(
+    TABS.includes(requested as Tab) ? (requested as Tab) : 'details',
+  )
   const [version, setVersion] = useState(0)
   const [device, setDevice] = useState<'mobile' | 'desktop'>('mobile')
   const [lang, setLang] = useState(event.defaultLocale)
@@ -129,6 +147,14 @@ export function EventEditor({
           {tab === 'forms' ? <FormsTab event={event} onSaved={reload} /> : null}
           {tab === 'people' ? (
             <PeopleTab event={event} members={members} clients={clients} />
+          ) : null}
+          {tab === 'domain' ? (
+            <DomainPanel
+              eventId={event.id}
+              domains={domains.list}
+              vercelConfigured={domains.vercelConfigured}
+              included={event.features.custom_domain}
+            />
           ) : null}
           {tab === 'publish' ? (
             <PublishTab event={event} publicUrl={publicUrl} onSaved={reload} />

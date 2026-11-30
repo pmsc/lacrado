@@ -21,8 +21,8 @@ Vercel.
 | 1 — Dados, auth e permissões | ✅ concluída  |
 | 2 — Motor de convites        | ✅ concluída  |
 | 3 — Formulários e admin      | ✅ concluída  |
-| 4 — Studio                   | 🔍 em revisão |
-| 5 — Site de marketing        | por fazer     |
+| 4 — Studio                   | ✅ concluída  |
+| 5 — Site de marketing        | 🔍 em revisão |
 | 6 — Domínios personalizados  | por fazer     |
 | 7 — Extras                   | por fazer     |
 
@@ -134,6 +134,26 @@ Na primeira vez, instalar o browser do Playwright:
 ```bash
 pnpm exec playwright install chromium
 ```
+
+## Site de marketing (Fase 5)
+
+Site público em PT-PT (`/`) e inglês (`/en/…`), com a marca A:
+
+| Página                                  | O que tem                                                            |
+| --------------------------------------- | -------------------------------------------------------------------- |
+| `/`                                     | Apresentação, como funciona, exemplos, pacotes, perguntas frequentes |
+| `/como-funciona`                        | Os passos do pedido à publicação e o que o anfitrião recebe          |
+| `/temas`                                | Os temas do catálogo por tipo de evento e os **convites de exemplo** |
+| `/pacotes`                              | Cartões, comparação detalhada e extras (preços **PLACEHOLDER**)      |
+| `/contacto`                             | Pedido de proposta (`?pacote=premium` pré-seleciona o pacote)        |
+| `/privacidade` · `/termos` · `/cookies` | Textos legais **PLACEHOLDER**, a rever por um jurista                |
+| `/robots.txt` · `/sitemap.xml`          | SEO (os convites nunca são indexados)                                |
+
+Os pacotes, temas e tipos vêm da base de dados (cache de horas). Um **pedido de proposta**
+fica na tabela `leads`, com anti-spam (campo-armadilha, tempo mínimo, limite por IP e
+Turnstile se houver chaves). Avisa o owner por email (`OWNER_EMAIL`) e envia uma confirmação ao
+visitante, quando houver emails ligados. Os pedidos aparecem no Studio em **Pedidos**
+(`/studio/pedidos`), onde se muda o estado: novo, contactado, ganho, perdido ou spam.
 
 ## Convites (Fase 2)
 

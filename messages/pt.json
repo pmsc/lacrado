@@ -1,20 +1,8 @@
 {
   "meta": {
-    "title": "Lacrado — convites digitais",
-    "description": "Convites digitais elegantes, feitos à medida, para casamentos, aniversários e outros eventos."
-  },
-  "home": {
-    "eyebrow": "Em construção",
-    "title": "Olá do Lacrado",
-    "subtitle": "Convites digitais feitos à medida. Está quase lacrado.",
-    "switchLocale": "English",
-    "status": {
-      "label": "Estado dos serviços",
-      "supabase": "Supabase",
-      "checking": "a verificar…",
-      "ok": "ligado",
-      "error": "sem ligação"
-    }
+    "title": "Lacrado — convites digitais feitos à medida",
+    "description": "Convites digitais elegantes para casamentos, aniversários, batizados e eventos. Desenhados à medida, com confirmações de presença organizadas.",
+    "siteName": "Lacrado"
   },
   "notFound": {
     "title": "Página não encontrada",
@@ -59,7 +47,8 @@
       "clients": "Clientes",
       "types": "Tipos de evento",
       "themes": "Temas",
-      "new": "Novo convite"
+      "new": "Novo convite",
+      "leads": "Pedidos"
     },
     "list": {
       "title": "Convites",
@@ -329,6 +318,25 @@
       "coordsHelp": "Opcional: no Google Maps, clique com o botão direito no local e copie as coordenadas. Com elas, o mapa aparece no convite.",
       "altText": "Descrição da imagem (para leitores de ecrã)",
       "addImage": "Adicionar imagem"
+    },
+    "leads": {
+      "title": "Pedidos de proposta",
+      "empty": "Ainda não há pedidos.",
+      "date": "Recebido",
+      "name": "Nome",
+      "contact": "Contacto",
+      "event": "Evento",
+      "package": "Pacote",
+      "message": "Mensagem",
+      "status": "Estado",
+      "statuses": {
+        "new": "Novo",
+        "contacted": "Contactado",
+        "won": "Ganho",
+        "lost": "Perdido",
+        "spam": "Spam"
+      },
+      "reply": "Responder por email"
     }
   },
   "admin": {
@@ -593,7 +601,268 @@
     "what": "Que dados: os que preencher no formulário do convite (por exemplo nome, contacto, presença e restrições alimentares).",
     "why": "Para quê: só para organizar o evento a que respondeu. Não são usados para publicidade nem cedidos a terceiros.",
     "how": "Por quanto tempo: até ao fim do período em que o convite fica online; depois são anonimizados ou apagados.",
-    "rights": "Os seus direitos: pode pedir acesso, correção ou eliminação dos seus dados aos anfitriões ou através do contacto da Lacrado.",
-    "back": "Voltar"
+    "rights": "Os seus direitos: pode pedir acesso, correção ou eliminação dos seus dados aos anfitriões ou através do contacto da Lacrado."
+  },
+  "site": {
+    "nav": {
+      "how": "Como funciona",
+      "themes": "Temas e exemplos",
+      "packages": "Pacotes",
+      "contact": "Contacto",
+      "cta": "Pedir proposta",
+      "menu": "Menu",
+      "language": "Língua",
+      "switchTo": "English",
+      "home": "Início"
+    },
+    "footer": {
+      "tagline": "Convites digitais feitos à medida. Abrem-se como uma carta e organizam as respostas por si.",
+      "legal": "Informação legal",
+      "privacy": "Política de privacidade",
+      "terms": "Termos e condições",
+      "cookies": "Cookies",
+      "rights": "© {year} Lacrado. Todos os direitos reservados.",
+      "clients": "Área do anfitrião",
+      "clientsHelp": "Os anfitriões entram pelo link do seu convite."
+    },
+    "home": {
+      "eyebrow": "Convites digitais · feitos à medida",
+      "title": "O convite chega <em>lacrado</em>. A emoção abre-o.",
+      "subtitle": "Desenhamos o vosso convite digital, enviamos o link para partilharem e tratamos das confirmações de presença. Vocês só têm de escolher a música da primeira dança.",
+      "ctaPrimary": "Pedir proposta",
+      "ctaSecondary": "Ver convites de exemplo",
+      "trust": "Casamentos · aniversários · batizados · noivados · workshops · eventos de empresa",
+      "howTitle": "Do primeiro email ao último brinde",
+      "steps": {
+        "1": {
+          "title": "Contam-nos o evento",
+          "body": "Data, locais, a vossa história, o que querem perguntar aos convidados. Sem formulários intermináveis."
+        },
+        "2": {
+          "title": "Nós desenhamos e escrevemos",
+          "body": "Escolhemos o tema convosco, montamos as secções e mostramos-vos o convite antes de publicar."
+        },
+        "3": {
+          "title": "Partilham o link",
+          "body": "Por WhatsApp, email ou QR code. As respostas chegam arrumadas à vossa área de anfitrião."
+        }
+      },
+      "featuresTitle": "Pensado para quem convida — e para quem é convidado",
+      "features": {
+        "mobile": {
+          "title": "Feito para o telemóvel",
+          "body": "Abre depressa, lê-se bem e funciona em qualquer telemóvel. É por lá que quase todos o vão ver."
+        },
+        "rsvp": {
+          "title": "Confirmações organizadas",
+          "body": "Quem vem, quantos são, menus e alergias. Tudo numa tabela que podem filtrar e exportar para Excel ou PDF."
+        },
+        "seal": {
+          "title": "Abre-se como uma carta",
+          "body": "Uma abertura com selo de lacre ou envelope, discreta e elegante, que respeita quem prefere menos animação."
+        },
+        "languages": {
+          "title": "Em português e inglês",
+          "body": "Para os convidados que vêm de fora: o convite muda de língua com um toque."
+        },
+        "practical": {
+          "title": "Tudo à mão",
+          "body": "Adicionar ao calendário, abrir no Google Maps ou Waze, IBAN e MB Way para presentes."
+        },
+        "private": {
+          "title": "Só para convidados",
+          "body": "Os convites não aparecem no Google e podem ter password. Só os anfitriões veem as respostas."
+        }
+      },
+      "demosTitle": "Convites de exemplo",
+      "demosSubtitle": "Convites fictícios, a funcionar a sério. Abram no telemóvel.",
+      "demoOpen": "Abrir convite",
+      "packagesTitle": "Três pacotes, sem letras pequenas",
+      "packagesSubtitle": "Do essencial ao totalmente à medida.",
+      "packagesLink": "Comparar pacotes",
+      "faqTitle": "Perguntas frequentes",
+      "faq": {
+        "1": {
+          "q": "Quanto tempo demora?",
+          "a": "Depende do pacote e das revisões. Na proposta indicamos o prazo para o vosso evento — e se houver pressa, digam-nos."
+        },
+        "2": {
+          "q": "Os convidados precisam de instalar alguma coisa?",
+          "a": "Não. O convite é uma página que abre no browser do telemóvel ou do computador."
+        },
+        "3": {
+          "q": "Podemos mudar alguma coisa depois de publicado?",
+          "a": "Sim. Pequenas correções fazemos sempre; alterações maiores entram nas rondas de revisão do pacote."
+        },
+        "4": {
+          "q": "Como vemos as respostas?",
+          "a": "Têm uma área de anfitrião própria, com o resumo, a lista de respostas e a exportação para Excel (e PDF a partir do Premium)."
+        },
+        "5": {
+          "q": "Podemos ter o convite no nosso próprio domínio?",
+          "a": "Sim, no pacote Exclusivo tratamos de tudo, incluindo o domínio do primeiro ano."
+        }
+      },
+      "ctaTitle": "Vamos lacrar o vosso convite?",
+      "ctaBody": "Contem-nos o que estão a preparar. Respondemos com uma proposta à medida, sem compromisso."
+    },
+    "how": {
+      "title": "Como funciona",
+      "intro": "Um convite Lacrado é feito por nós, para vocês. Não há editores complicados nem modelos genéricos: falamos convosco, desenhamos e entregamos o convite pronto a partilhar.",
+      "stepsTitle": "Passo a passo",
+      "steps": {
+        "1": {
+          "title": "Pedido de proposta",
+          "body": "Preenchem o formulário de contacto. Respondemos com perguntas, sugestões de tema e a proposta."
+        },
+        "2": {
+          "title": "Informação do evento",
+          "body": "Enviam-nos datas, locais, horários, textos e fotografias (se quiserem). Ajudamos a escrever o que faltar."
+        },
+        "3": {
+          "title": "Primeira versão",
+          "body": "Montamos o convite e enviamos-vos o link de pré-visualização."
+        },
+        "4": {
+          "title": "Revisões",
+          "body": "Afinamos textos, cores e secções até estar como imaginaram, dentro das rondas do pacote."
+        },
+        "5": {
+          "title": "Publicação",
+          "body": "O convite fica online num endereço próprio. Partilham o link ou o QR code."
+        },
+        "6": {
+          "title": "Respostas",
+          "body": "Acompanham as confirmações na vossa área de anfitrião e recebem avisos por email."
+        }
+      },
+      "needTitle": "O que precisamos de vocês",
+      "need": [
+        "Nomes, data e hora do evento",
+        "Locais (moradas ou links do Google Maps)",
+        "O que querem perguntar aos convidados",
+        "Textos e fotografias, se os tiverem (opcional)"
+      ],
+      "afterTitle": "Depois do evento",
+      "afterBody": "O convite fica online durante o período do pacote. Depois, os dados dos convidados são anonimizados ou apagados, como manda o RGPD."
+    },
+    "themes": {
+      "title": "Temas e convites de exemplo",
+      "intro": "Cada tipo de evento tem temas com personalidade própria. Todos podem ser ajustados às vossas cores e letras.",
+      "demosTitle": "Experimentem ao vivo",
+      "typesTitle": "Temas por tipo de evento",
+      "fonts": "{heading} · {body}",
+      "custom": "Querem algo diferente? No pacote Exclusivo criamos um tema 100% à medida."
+    },
+    "packages": {
+      "title": "Pacotes",
+      "intro": "Todos os convites são feitos por nós e incluem a área do anfitrião. Escolham o nível de detalhe.",
+      "popular": "O mais escolhido",
+      "choose": "Pedir proposta",
+      "online": "Online {months} meses depois do evento",
+      "revisions": "{count, plural, one {# ronda de revisão} other {# rondas de revisão}}",
+      "revisionsUnlimited": "Revisões ilimitadas até publicar",
+      "compareTitle": "Comparação detalhada",
+      "feature": "Funcionalidade",
+      "yes": "Incluído",
+      "no": "—",
+      "rows": {
+        "theme_level": "Temas",
+        "section_level": "Secções",
+        "max_locales": "Línguas",
+        "custom_rsvp": "Perguntas personalizadas no RSVP",
+        "multiple_forms": "Vários formulários",
+        "excel_export": "Exportar para Excel",
+        "admin_edit": "Editar e apagar respostas",
+        "stats": "Estatísticas",
+        "pdf_export": "Exportar para PDF",
+        "email_notifications": "Aviso por email a cada resposta",
+        "daily_digest": "Resumo diário",
+        "multiple_hosts": "Vários anfitriões",
+        "countdown": "Contagem decrescente",
+        "calendar": "Adicionar ao calendário",
+        "seal_animation": "Abertura com selo de lacre",
+        "custom_domain": "Domínio próprio"
+      },
+      "values": {
+        "single": "1 tema",
+        "all": "Todos os temas + ajustes",
+        "custom": "Tema 100% à medida",
+        "essential": "Essenciais",
+        "allSections": "Todas",
+        "customSections": "Todas + à medida",
+        "unlimited": "Ilimitadas"
+      },
+      "extrasTitle": "Extras avulsos",
+      "extras": [
+        "Língua adicional",
+        "Ronda de revisão extra",
+        "Save-the-date",
+        "Domínio próprio",
+        "Mais tempo online"
+      ],
+      "extrasNote": "Os extras juntam-se a qualquer pacote.",
+      "priceNote": "PLACEHOLDER — os preços ainda estão a ser definidos. Peçam uma proposta e respondemos com o valor para o vosso evento."
+    },
+    "contact": {
+      "title": "Pedir proposta",
+      "intro": "Contem-nos o que estão a preparar. Respondemos com perguntas, sugestões e uma proposta à medida.",
+      "name": "Nome",
+      "email": "Email",
+      "phone": "Telemóvel",
+      "eventType": "Tipo de evento",
+      "eventDate": "Data do evento",
+      "package": "Pacote",
+      "packageUnsure": "Ainda não sei",
+      "message": "Mensagem",
+      "messagePlaceholder": "Ex.: casamento para 120 pessoas, cerimónia em Sintra e copo-d'água na mesma quinta…",
+      "consent": "Aceito que a Lacrado use estes dados para responder ao meu pedido.",
+      "privacy": "Política de privacidade",
+      "submit": "Enviar pedido",
+      "submitting": "A enviar…",
+      "successTitle": "Está lacrado.",
+      "successBody": "Recebemos o vosso pedido e respondemos em breve para o email indicado.",
+      "errors": {
+        "invalid": "Verifique os campos assinalados.",
+        "required": "Este campo é obrigatório.",
+        "consent": "Para enviar, aceite o uso dos dados.",
+        "spam": "Não foi possível enviar. Aguarde uns segundos e tente de novo.",
+        "rateLimited": "Demasiados envios. Tente de novo mais tarde.",
+        "captcha": "Confirme que não é um robô e tente de novo.",
+        "unknown": "Ocorreu um erro. Tente de novo."
+      },
+      "optional": "opcional"
+    },
+    "legal": {
+      "placeholder": "PLACEHOLDER — texto legal provisório, a rever por um jurista antes do lançamento.",
+      "termsTitle": "Termos e condições",
+      "terms": [
+        "Estes termos regem a contratação dos serviços Lacrado (desenho e publicação de convites digitais e área do anfitrião).",
+        "O preço, o pacote e as rondas de revisão são os da proposta aceite pelo cliente.",
+        "O cliente garante que tem direito a usar os textos e imagens que nos envia e que informa os convidados sobre o tratamento dos seus dados.",
+        "O convite fica online durante o período do pacote; depois, os dados dos convidados são anonimizados ou apagados.",
+        "Para qualquer questão, contacte-nos pelo formulário de contacto."
+      ],
+      "cookiesTitle": "Cookies",
+      "cookies": [
+        "O site e os convites usam apenas cookies estritamente necessários: a sessão de quem entra na área do anfitrião ou no Studio e, nos convites com password, o acesso já validado.",
+        "Não usamos cookies de publicidade nem de análise de terceiros, por isso não pedimos consentimento para cookies.",
+        "Pode apagar os cookies nas definições do seu browser; nesse caso terá de voltar a entrar."
+      ]
+    },
+    "email": {
+      "ownerSubject": "Novo pedido de proposta: {name}",
+      "ownerTitle": "Novo pedido de proposta",
+      "ownerIntro": "{name} pediu uma proposta pelo site.",
+      "ownerButton": "Ver pedidos no Studio",
+      "leadSubject": "Recebemos o seu pedido · Lacrado",
+      "leadTitle": "Está lacrado.",
+      "leadIntro": "Olá {name}, obrigado pelo contacto! Recebemos o seu pedido e respondemos em breve.",
+      "footer": "Enviado por Lacrado — convites digitais."
+    },
+    "og": {
+      "title": "Convites digitais feitos à medida",
+      "subtitle": "Casamentos, aniversários, batizados e eventos — com respostas organizadas."
+    }
   }
 }

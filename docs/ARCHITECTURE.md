@@ -412,3 +412,32 @@ Exclusivo (casamento) e o Premium (aniversário).
 - Blocos `people` (formadores, oradores e padrinhos, a partir dos campos do tipo) e `info` (preço, vagas, materiais, o que levar).
 - No local, igreja e almoço (Batizado).
 - Presets dos tipos atualizados numa migration de dados nova.
+
+## Fase 5 — Site de marketing
+
+### Rotas e dados
+
+- `(marketing)/[locale]/…`: o root layout tem cabeçalho, rodapé e skip link. Páginas: início, `como-funciona`, `temas`, `pacotes`, `contacto`, `privacidade`, `termos` e `cookies`. Todas são pré-renderizadas para `pt` e `en`.
+- `features/marketing/catalog.ts → getPublicCatalog()` lê pacotes, tipos e temas com um cliente anon **sem sessão**, dentro de `'use cache'` (`cacheTag('catalogo')`, `cacheLife('hours')`). As páginas ficam estáticas, e o RLS só deixa o anon ler o catálogo ativo.
+- As demos (`DEMOS`) apontam para os convites `demo-*` através de `inviteBaseUrl`: subdomínio quando há domínio, `/c/<slug>` antes disso.
+
+### SEO
+
+- `pageMetadata()` gera o título, a descrição, o canonical, o hreflang (`pt-PT`, `en`, `x-default`) e a imagem OG (`/api/og/site?lang=`) de cada página. A página inicial inclui JSON-LD `Organization`.
+- `robots.txt` é um route handler que depende do host. O proxy não trata `.txt`, por isso o pedido chega lá em qualquer host:
+  - no host principal, indexa o site, mas não `/studio`, `/auth`, `/api`, `/c/` nem `/sites`;
+  - nos convites, `Disallow: /`, exceto `/api/og/` (imagens de partilha).
+- `sitemap.ts` lista as páginas de marketing × línguas, com alternativas. Os convites nunca entram.
+- Lógica pura em `features/marketing/seo.ts`, com testes unitários.
+
+### Pedidos de proposta (leads)
+
+- Formulário em `/contacto` (`LeadForm`, `useActionState`) → Server Action `submitLead`:
+  - anti-spam (`checkSpam`, chave `lead`, 5 por hora por IP) e validação Zod (`lead-schema.ts`);
+  - insert em `leads` com a service role (`source = 'site'`, `consent_at`, `package_slug`, que é uma coluna nova numa migration nova);
+  - em `after()`: email ao owner (`OWNER_EMAIL`, com `replyTo` = visitante) e confirmação ao visitante.
+- Studio `/studio/pedidos`: lista com mudança de estado (`setLeadStatus`). Só o owner lê `leads` (RLS).
+
+### Textos
+
+- Tudo em `messages/*.json`, em `site.*`. Os preços (`packages.price_label`) e os textos legais estão marcados **PLACEHOLDER**, como manda a especificação. Os valores reais entram numa migration nova ou no Studio.

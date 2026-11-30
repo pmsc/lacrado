@@ -55,7 +55,13 @@ prevista · 🔧 melhoria técnica · 💶 custo.
       (mensagens `privacy` em `messages/pt.json` e `messages/en.json`). Rever com um jurista:
       responsáveis (anfitriões) vs. subcontratante (Lacrado), bases legais, prazos, direitos,
       contacto do responsável e da CNPD.
-- [ ] **Termos e condições** do serviço (para os clientes) — ainda não existem (Fase 5).
+- [ ] **Termos e condições** do serviço (para os clientes) — hoje é um texto PLACEHOLDER em
+      `/termos` (mensagens `site.legal.terms`).
+- [ ] **Política de cookies** — PLACEHOLDER em `/cookies` (`site.legal.cookies`). Hoje só há
+      cookies técnicos (sessão, língua, acesso a convites com password); confirmar antes de
+      ativar analytics.
+- [ ] Confirmar o texto do consentimento do pedido de proposta ("Aceito que a Lacrado use
+      estes dados…").
 - [ ] **Preços reais dos pacotes** — hoje `PLACEHOLDER` na tabela `packages` (`price_cents`,
       `price_label`). Mudam-se numa migration nova ou no Studio (Fase 4). Definir também o preço
       dos extras avulsos (língua extra, ronda de revisão, save-the-date, domínio próprio, extensão).
@@ -82,7 +88,9 @@ prevista · 🔧 melhoria técnica · 💶 custo.
 - [ ] **`SITE_COOKIE_SECRET`** na Vercel (≥ 32 caracteres): chave própria dos cookies dos
       convites com password. Sem ela é derivada da chave secreta do Supabase (funciona, mas
       rodar a chave do Supabase invalidaria esses acessos).
-- [ ] **`OWNER_EMAIL`** na Vercel — destino dos pedidos de proposta (leads) do site (Fase 5).
+- [ ] **`OWNER_EMAIL`** na Vercel — destino dos pedidos de proposta (leads) do site. Sem ela,
+      os pedidos ficam só no Studio (`/studio/pedidos`).
+- [ ] **Turnstile também no site:** o mesmo widget protege o formulário `/contacto`.
 - [ ] **Projeto Supabase de staging** (grátis) para os previews da Vercel não usarem a BD de
       produção. Só exige variáveis diferentes no ambiente _Preview_ da Vercel e um segundo
       `SUPABASE_PROJECT_REF` no deploy.
@@ -93,7 +101,7 @@ prevista · 🔧 melhoria técnica · 💶 custo.
 
 ## 🧩 Funcionalidades previstas na especificação
 
-### Fase 4 — Studio (em revisão)
+### Fase 4 — Studio (concluída)
 
 - [x] Assistente de criação com pré-visualização ao vivo
 - [x] Upload de imagens
@@ -107,13 +115,19 @@ prevista · 🔧 melhoria técnica · 💶 custo.
       apagar/arquivar convites em lote, notas internas (`event_internal.notes`), preços dos
       pacotes editáveis, galeria com reordenação por arrastar
 
-### Fase 5 — Site de marketing
+### Fase 5 — Site de marketing (em revisão)
 
-- [ ] Todas as páginas (início, como funciona, temas, pacotes, contacto), com a direção A
-- [ ] Demos ao vivo (os convites `demo-*` já existem)
-- [ ] Pacotes (com os preços definidos acima)
-- [ ] Formulário de pedido de proposta (leads) com anti-spam e email ao owner
-- [ ] Páginas legais (privacidade, termos, cookies) e SEO (sitemap, robots, metadados)
+- [x] Todas as páginas (início, como funciona, temas, pacotes, contacto), com a direção A, em PT e EN
+- [x] Demos ao vivo (os 7 convites `demo-*`)
+- [x] Pacotes: cartões, comparação e extras. **Preços ainda PLACEHOLDER** (ver acima)
+- [x] Pedido de proposta (leads) com anti-spam, email ao owner e lista em `/studio/pedidos`
+- [x] Páginas legais (privacidade, termos, cookies), **com textos PLACEHOLDER** (ver acima)
+- [x] SEO: metadados, canonical/hreflang, imagem OG, `robots.txt` por host, `sitemap.xml`
+- [ ] **Validar em produção:** enviar um pedido em `/contacto` e vê-lo em `/studio/pedidos`
+      (o email ao owner só sai com `OWNER_EMAIL` e o Resend ligados)
+- [ ] Rever os textos do site (tom, promessas) e as traduções EN
+- [ ] Fotografias/ilustrações próprias para o site (hoje só há ilustrações em CSS/SVG)
+- [ ] Quando houver domínio: confirmar no Google Search Console o `sitemap.xml`
 
 ### Fase 6 — Domínios personalizados (pacote Exclusivo)
 
@@ -170,4 +184,6 @@ prevista · 🔧 melhoria técnica · 💶 custo.
 
 <!-- Acrescenta aqui o que for surgindo. -->
 
+- [ ] Nos emails de pedido de proposta, mostrar o nome do tipo de evento e do pacote (hoje
+      vai o identificador, ex.: `casamento`, `premium`).
 - [ ] …

@@ -15,7 +15,15 @@ import { chromium } from '@playwright/test'
 
 const BASE = process.env.LIGHTHOUSE_URL ?? 'http://localhost:3000'
 const MIN = Number(process.env.LIGHTHOUSE_MIN ?? 90)
-const PAGES = ['/c/demo-casamento', '/c/demo-aniversario', '/c/demo-aniversario-noturno']
+const PAGES = [
+  '/c/demo-casamento',
+  '/c/demo-aniversario',
+  '/c/demo-aniversario-noturno',
+  // Site de marketing (Fase 5).
+  '/',
+  '/pacotes',
+  '/en/contacto',
+]
 const CATEGORIES = ['performance', 'accessibility', 'best-practices', 'seo']
 
 const chrome = await chromeLauncher.launch({

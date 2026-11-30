@@ -26,7 +26,10 @@ const serverSchema = z.object({
   /** Protege /api/cron/* (a Vercel envia-o como Bearer nas tarefas agendadas). */
   CRON_SECRET: optional.pipe(z.string().min(16).optional()),
   OWNER_EMAIL: optional.pipe(z.email().optional()),
+  /** Vercel Domains API (Fase 6): token com acesso ao projeto. Sem ele o Studio só mostra instruções. */
   VERCEL_API_TOKEN: optional,
+  /** Base da API (por defeito https://api.vercel.com); nos testes aponta para o mock local. */
+  VERCEL_API_URL: optional.pipe(z.url().optional()),
   VERCEL_PROJECT_ID: optional,
   VERCEL_TEAM_ID: optional,
   TURNSTILE_SITE_KEY: optional,

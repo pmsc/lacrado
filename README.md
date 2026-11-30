@@ -23,8 +23,8 @@ Vercel.
 | 3 — Formulários e admin      | ✅ concluída  |
 | 4 — Studio                   | ✅ concluída  |
 | 5 — Site de marketing        | ✅ concluída  |
-| 6 — Domínios personalizados  | 🔍 em revisão |
-| 7 — Extras                   | por fazer     |
+| 6 — Domínios personalizados  | ✅ concluída  |
+| 7 — Extras                   | 🔍 em revisão |
 
 ## Requisitos
 
@@ -104,7 +104,7 @@ mensagem clara. **Nunca** fazer commit de valores reais (`.env*` está no `.giti
 | `SITE_COOKIE_SECRET`                                      | não         | Chave dos cookies de acesso a convites com password (≥ 32 caracteres). Sem ela, deriva-se da chave secreta do Supabase |
 | `RESEND_API_KEY`, `EMAIL_FROM`                            | não (\*)    | Resend → API Keys; `EMAIL_FROM` = remetente de um domínio verificado. (\*) Sem elas a app não envia emails             |
 | `SMTP_URL`                                                | só dev/CI   | `smtp://127.0.0.1:54325` — emails da app para o Mailpit local (`http://127.0.0.1:54324`). Vazio em produção            |
-| `CRON_SECRET`                                             | não         | Protege as tarefas diárias (`/api/cron/digest` e `/api/cron/domains`). Sem ela não correm                              |
+| `CRON_SECRET`                                             | não         | Protege a tarefa diária (`/api/cron/daily`: resumo, domínios, lembretes, RGPD). Sem ela não corre                      |
 | `OWNER_EMAIL`                                             | não         | O teu email: pedidos de proposta e alertas de renovação de domínios                                                    |
 | `VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID` | não         | Domínios próprios pela API (ver "Domínios personalizados"). Sem elas, adiciona-se o domínio à mão na Vercel            |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`              | não         | Cloudflare Turnstile (anti-spam). Com as duas, o widget aparece no RSVP e é verificado no servidor                     |
@@ -134,6 +134,27 @@ Na primeira vez, instalar o browser do Playwright:
 ```bash
 pnpm exec playwright install chromium
 ```
+
+## Convidados, lembretes e galeria (Fase 7)
+
+Na área do anfitrião (`/c/<slug>/admin`), conforme o pacote:
+
+| Funcionalidade                                                           | Pacote             |
+| ------------------------------------------------------------------------ | ------------------ |
+| **Convidados** com link pessoal (`…/?g=<token>`), copiar ou WhatsApp     | Premium, Exclusivo |
+| Saber **quem abriu** o convite (data e nº de vezes) e **sem resposta**   | Premium, Exclusivo |
+| **Lembretes** por email antes do prazo (automáticos ou "Enviar agora")   | Premium, Exclusivo |
+| **Importar lista** (CSV: nome, email, telefone, grupo, pessoas) e grupos | Exclusivo          |
+| **Galeria pós-evento** (secção "Memórias" no fim do convite)             | Exclusivo          |
+| **Visitas** por dia (30 dias) e taxa de resposta                         | Premium, Exclusivo |
+
+Pelo link pessoal, o convite cumprimenta o convidado pelo nome, pré-preenche o RSVP, liga a
+resposta ao convidado (uma resposta por convidado e no máximo as pessoas previstas) e regista
+a abertura. A contagem de visitas é agregada por dia, sem cookies. A galeria também se gere
+no Studio (separador **Galeria** do editor).
+
+**RGPD:** a tarefa diária apaga os dados pessoais (convidados, respostas, fotos) dos convites
+cujo `data_retention_until` já passou, mantendo só números agregados.
 
 ## Domínios personalizados (Fase 6)
 
@@ -242,7 +263,7 @@ Para experimentar localmente (seed): responder em `/c/rsvp-teste` e entrar em
 2. **Turnstile (opcional, gratuito):** Cloudflare → Turnstile → Add widget, com os hostnames
    `lacrado-dusky.vercel.app` (e mais tarde `lacrado.pt` e `*.lacrado.pt`); modo _Managed_.
    Na Vercel: `TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY`.
-3. **Tarefas diárias** (resumo aos anfitriões e domínios): na Vercel, `CRON_SECRET` (gerar com `openssl rand -base64 32`).
+3. **Tarefa diária** (`/api/cron/daily`: resumo aos anfitriões, domínios, lembretes e retenção RGPD): na Vercel, `CRON_SECRET` (gerar com `openssl rand -base64 32`).
    A tarefa agendada está em `vercel.json` (todos os dias às 08:00 UTC).
 
 ## Base de dados

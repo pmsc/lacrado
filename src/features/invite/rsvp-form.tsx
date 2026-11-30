@@ -1,13 +1,15 @@
 'use client'
 
 import Script from 'next/script'
-import { useActionState, useEffect, useState } from 'react'
+import { startTransition, useActionState, useEffect, useState } from 'react'
 
 import { useNow } from '@/features/blocks/components/countdown.client'
 import { submitResponse, updateResponse, type ResponseState } from '@/features/forms/actions'
 import { DynamicFields, type FieldClasses } from '@/features/forms/fields'
 import type { FieldDefinition } from '@/features/forms/schema'
 import { HONEYPOT_FIELD_NAME, STARTED_FIELD_NAME } from '@/features/forms/spam-fields'
+
+import { useGuest } from './guest.client'
 
 export type RsvpLabels = {
   submit: string
@@ -34,6 +36,8 @@ export type RsvpLabels = {
   rateLimited: string
   captcha: string
   unknown: string
+  alreadyAnswered: string
+  tooMany: string
 }
 
 const CLASSES: FieldClasses = {
@@ -71,6 +75,8 @@ const ERROR_LABEL: Record<Extract<ResponseState, { status: 'error' }>['error'], 
     rate_limited: 'rateLimited',
     captcha: 'captcha',
     unknown: 'unknown',
+    already_answered: 'alreadyAnswered',
+    too_many: 'tooMany',
   }
 
 export function RsvpForm(props: Props) {
@@ -81,6 +87,9 @@ export function RsvpForm(props: Props) {
   )
   const [started, setStarted] = useState('')
   const now = useNow()
+  // Link pessoal: nome pré-preenchido e resposta ligada ao convidado (só em respostas novas).
+  const guestContext = useGuest()
+  const guest = mode === 'new' ? guestContext : null
   // eslint-disable-next-line react-hooks/set-state-in-effect -- hora de abertura do formulário (anti-spam)
   useEffect(() => setStarted(String(Date.now())), [])
 
@@ -100,9 +109,33 @@ export function RsvpForm(props: Props) {
     return <p className="text-muted">{notOpen ? labels.notOpen : labels.closed}</p>
   }
 
+  if (guest?.responded) {
+    return (
+      <p role="status" className="text-muted" data-testid="guest-responded">
+        {labels.alreadyAnswered}
+      </p>
+    )
+  }
+
   const error = state.status === 'error' ? state : null
+  const nameField = props.fields.find((f) => f.key === 'name')
+  const initial =
+    props.initial ?? (guest && nameField ? { [nameField.key]: guest.name } : undefined)
   return (
-    <form action={action} className="rsvp-form text-left" noValidate={false}>
+    <form
+      // Envio manual (sem `action=`): o React 19 limpa o formulário depois de uma ação, e
+      // depois de um erro o convidado perderia o que escreveu.
+      onSubmit={(e) => {
+        e.preventDefault()
+        const data = new FormData(e.currentTarget)
+        startTransition(() => action(data))
+      }}
+      className="rsvp-form text-left"
+      noValidate={false}
+      // Volta a montar quando o convidado é conhecido, para aplicar os valores iniciais.
+      key={guest?.token ?? 'generico'}
+    >
+      {guest ? <input type="hidden" name="guest" value={guest.token} /> : null}
       <input type="hidden" name="slug" value={props.slug} />
       <input type="hidden" name="form_key" value={props.formKey} />
       <input type="hidden" name="locale" value={props.locale} />
@@ -119,7 +152,7 @@ export function RsvpForm(props: Props) {
       <DynamicFields
         fields={props.fields}
         locale={props.locale}
-        initial={props.initial}
+        initial={initial}
         errors={error?.fields}
         labels={{ required: labels.required, invalid: labels.invalid, optional: labels.optional }}
         classes={CLASSES}

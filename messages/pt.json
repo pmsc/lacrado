@@ -105,7 +105,8 @@
         "forms": "Formulários",
         "people": "Anfitriões",
         "publish": "Publicar",
-        "domain": "Domínio"
+        "domain": "Domínio",
+        "gallery": "Galeria"
       },
       "previewBanner": "Pré-visualização do Studio",
       "endsAt": "Fim do evento",
@@ -434,11 +435,12 @@
       "no": "Não vão",
       "people": "Pessoas confirmadas",
       "noReply": "Sem resposta",
-      "noReplyNote": "Disponível quando houver lista de convidados (links pessoais).",
+      "noReplyNote": "Convidados da lista que ainda não responderam.",
       "options": "Escolhas de quem vai",
       "dietary": "Alergias e restrições",
       "none": "Nenhuma indicada.",
-      "upgrade": "As estatísticas detalhadas estão incluídas a partir do pacote Premium."
+      "upgrade": "As estatísticas detalhadas estão incluídas a partir do pacote Premium.",
+      "upgradeNoReply": "Disponível com a lista de convidados (links pessoais, a partir do Premium)."
     },
     "table": {
       "title": "Respostas",
@@ -501,7 +503,92 @@
       "save": "Guardar preferências",
       "emailOff": "Os emails ainda não estão ativos nesta plataforma; as preferências ficam guardadas."
     },
-    "editUpgrade": "Editar e apagar respostas está incluído a partir do pacote Premium."
+    "editUpgrade": "Editar e apagar respostas está incluído a partir do pacote Premium.",
+    "gallery": {
+      "title": "Galeria do evento",
+      "help": "Depois do evento, junte aqui as fotografias: aparecem no fim do convite, na secção «Memórias». JPEG, PNG, WebP ou AVIF, até 10 MB cada.",
+      "add": "Adicionar fotografias",
+      "uploading": "A carregar {done} de {total}…",
+      "uploadFailed": "{count, plural, one {Uma fotografia não foi carregada (formato ou tamanho).} other {# fotografias não foram carregadas (formato ou tamanho).}}",
+      "empty": "Ainda não há fotografias.",
+      "caption": "Legenda (opcional)",
+      "moveUp": "Mover para trás",
+      "moveDown": "Mover para a frente",
+      "remove": "Remover",
+      "removeConfirm": "Remover esta fotografia?",
+      "upgrade": "A galeria pós-evento está incluída no pacote Exclusivo."
+    },
+    "guests": {
+      "title": "Convidados",
+      "help": "Cada convidado tem um link pessoal: o convite cumprimenta-o pelo nome, a resposta fica associada e fica a saber quem já abriu.",
+      "upgrade": "Os links pessoais estão incluídos a partir do pacote Premium.",
+      "empty": "Ainda não há convidados.",
+      "add": "Adicionar convidado",
+      "edit": "Editar",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "delete": "Apagar",
+      "deleteConfirm": "Apagar {name} da lista? A resposta (se houver) mantém-se.",
+      "name": "Nome",
+      "email": "Email",
+      "phone": "Telemóvel",
+      "maxParty": "Pessoas",
+      "group": "Grupo",
+      "status": "Resposta",
+      "opened": "Abriu",
+      "link": "Link pessoal",
+      "copy": "Copiar link",
+      "copied": "Link copiado",
+      "whatsapp": "WhatsApp",
+      "whatsappText": "Olá {name}! Aqui está o convite: {url}",
+      "statuses": {
+        "yes": "Vai",
+        "no": "Não vai",
+        "pending": "Sem resposta"
+      },
+      "neverOpened": "—",
+      "openedAt": "{date} ({count, plural, one {1 vez} other {# vezes}})",
+      "remindedAt": "Lembrete: {date}",
+      "summary": "{total} convidados · {yes} vão · {no} não vão · {pending} sem resposta",
+      "filter": "Mostrar",
+      "filterAll": "Todos",
+      "import": "Importar lista (CSV)",
+      "importHelp": "Exporte a folha de cálculo como CSV. Colunas reconhecidas: nome, email, telefone, grupo, pessoas (a primeira linha é o cabeçalho). Também pode colar aqui o conteúdo.",
+      "importFile": "Escolher ficheiro CSV",
+      "importPaste": "Ou cole o conteúdo",
+      "importRun": "Importar",
+      "imported": "{count, plural, =0 {Nenhum convidado importado.} one {1 convidado importado.} other {# convidados importados.}}",
+      "skipped": "Linhas ignoradas: {lines}",
+      "importUpgrade": "A importação de listas e os grupos estão incluídos no pacote Exclusivo.",
+      "errors": {
+        "forbidden": "Sem permissão.",
+        "invalid": "Verifique os dados.",
+        "unknown": "Não foi possível guardar. Tente de novo.",
+        "not_configured": "Os emails ainda não estão ligados nesta plataforma."
+      }
+    },
+    "analytics": {
+      "title": "Visitas",
+      "total": "Visitas ao convite",
+      "last30": "Últimos 30 dias",
+      "opened": "Convidados que abriram",
+      "responseRate": "Taxa de resposta",
+      "chartLabel": "Visitas por dia nos últimos 30 dias",
+      "note": "Contagem agregada por dia, sem cookies nem dados pessoais."
+    },
+    "reminders": {
+      "title": "Lembretes",
+      "help": "Um email ao convidado (com o link pessoal) quando falta pouco para o prazo e ainda não respondeu. Só para convidados com email.",
+      "enabled": "Enviar lembretes automáticos",
+      "days": "Dias antes do prazo",
+      "save": "Guardar",
+      "saved": "Guardado.",
+      "sendNow": "Enviar lembretes agora",
+      "sent": "{count, plural, =0 {Não há convidados por lembrar.} one {1 lembrete enviado.} other {# lembretes enviados.}}",
+      "noDeadline": "Este convite não tem prazo de resposta: os lembretes automáticos não são enviados.",
+      "emailOff": "Os emails ainda não estão ligados nesta plataforma: os lembretes saem quando estiverem.",
+      "upgrade": "Os lembretes estão incluídos a partir do pacote Premium."
+    }
   },
   "invite": {
     "opening": {
@@ -627,7 +714,9 @@
       "captcha": "Confirme que não é um robô e tente de novo.",
       "unknown": "Ocorreu um erro. Tente de novo.",
       "yes": "Sim",
-      "no": "Não"
+      "no": "Não",
+      "alreadyAnswered": "Já recebemos a sua resposta. Obrigado! Para a alterar, use o link do email de confirmação ou fale com os anfitriões.",
+      "tooMany": "O número de pessoas é superior ao previsto no seu convite."
     },
     "people": {
       "default": "Quem vai estar",
@@ -641,6 +730,14 @@
       "seats": "Vagas",
       "materials": "Materiais",
       "whatToBring": "O que levar"
+    },
+    "guest": {
+      "greeting": "Olá, {name}!"
+    },
+    "memories": {
+      "title": "Memórias",
+      "intro": "Obrigado por fazerem parte deste dia. Algumas das fotografias:",
+      "alt": "Fotografia {n} do evento"
     }
   },
   "email": {
@@ -662,7 +759,13 @@
     "digestTotals": "Até agora: {yes} confirmados ({people} pessoas) e {no} que não vão.",
     "footer": "Enviado por Lacrado — convites digitais.",
     "yes": "Sim",
-    "no": "Não"
+    "no": "Não",
+    "reminderSubject": "Lembrete: confirme a sua presença · {event}",
+    "reminderTitle": "Ainda vai a tempo",
+    "reminderIntro": "Olá {name}, ainda não recebemos a sua resposta ao convite «{event}».",
+    "reminderDeadline": "As respostas fecham a {date}.",
+    "reminderButton": "Abrir o convite e responder",
+    "reminderFooter": "Recebeu este lembrete porque os anfitriões o adicionaram à lista de convidados."
   },
   "privacy": {
     "title": "Política de privacidade",

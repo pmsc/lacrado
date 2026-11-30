@@ -5,6 +5,7 @@ import { connection } from 'next/server'
 import { Suspense } from 'react'
 
 import { listDomains } from '@/features/domains/data'
+import { photoUrl } from '@/features/gallery/public'
 import { getEditorEvent, listCatalog } from '@/features/studio/data'
 import { EventEditor } from '@/features/studio/editor/event-editor'
 import { StudioNav } from '@/features/studio/nav'
@@ -40,13 +41,19 @@ async function Editor({ id: idPromise }: { id: Promise<string> }) {
   const [event, catalog] = await Promise.all([getEditorEvent(id), listCatalog()])
   if (!event) notFound()
   const supabase = await createClient()
-  const [{ data: members }, { data: clients }, domains] = await Promise.all([
+  const [{ data: members }, { data: clients }, domains, { data: photos }] = await Promise.all([
     supabase.from('event_members').select('user_id, role').eq('event_id', id),
     supabase
       .from('profiles')
       .select('id, email, full_name, role')
       .order('created_at', { ascending: false }),
     listDomains(supabase, id),
+    supabase
+      .from('event_photos')
+      .select('id, path, caption')
+      .eq('event_id', id)
+      .order('sort')
+      .order('created_at'),
   ])
   const activeDomain = domains.find((d) => d.isPrimary && d.status === 'active')?.domain
   const profiles = new Map((clients ?? []).map((p) => [p.id, p]))
@@ -77,6 +84,7 @@ async function Editor({ id: idPromise }: { id: Promise<string> }) {
         .map((p) => ({ id: p.id, email: p.email, name: p.full_name }))}
       publicUrl={publicInviteUrl(event.slug, activeDomain)}
       domains={{ list: domains, vercelConfigured: vercelDomains() !== null }}
+      photos={(photos ?? []).map((p) => ({ id: p.id, url: photoUrl(p.path), caption: p.caption }))}
     />
   )
 }

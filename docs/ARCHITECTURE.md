@@ -482,3 +482,47 @@ Exclusivo (casamento) e o Premium (aniversário).
 ### Testes
 
 - O mock `tests/mock-vercel/server.mjs` é o segundo `webServer` do Playwright. O e2e `domains.spec.ts` usa `--host-resolver-rules=MAP *.example 127.0.0.1` para simular o DNS já a apontar.
+
+## Fase 7 — Convidados, analytics, lembretes, galeria e RGPD
+
+### Dados
+
+- Tabelas novas: `guests` (link pessoal `token` de 128 bits, `opened_at`, `open_count`, `reminded_at`, `max_party`), `guest_groups` e `event_photos`.
+- `submissions.guest_id` passa a ter FK e um índice único parcial: uma resposta (não apagada) por convidado e formulário.
+- **RLS:** o owner faz tudo, os membros leem e os anfitriões (`host`) escrevem. O pacote é verificado na app (`getEventFeatures`).
+- **RPCs** (só service role):
+  - `guest_open(slug, token, track)`;
+  - `submit_form(…, p_guest_token)`, recriada; devolve `already_answered` e `too_many`;
+  - `purge_event_data(event_id)`.
+- `update_event_settings` aceita agora `reminders_enabled` e `reminder_days`.
+
+### Link pessoal e visitas
+
+- A página do convite fica em cache. O `GuestProvider` (cliente) lê `?g=` e faz `POST /api/track`. A rota:
+  - conta a visita (`track_view`; ignora bots);
+  - com token e `guest_links`, chama `guest_open` (com `track` só se houver `open_tracking`);
+  - devolve `{name, maxParty, responded}`.
+- O RSVP pré-preenche o nome, envia o token num campo hidden e mostra "já respondeu" quando é o caso. Não há cookies nem armazenamento no browser.
+- O RSVP e o pedido de proposta enviam com `onSubmit` + `startTransition(action)`, em vez de `<form action>`, porque o React 19 limpa os campos depois de uma ação, incluindo depois de um erro.
+
+### Lembretes e tarefa diária
+
+- `features/guests/reminders.ts`:
+  - os lembretes vão para convidados sem resposta e com email, nos `reminder_days` antes do prazo (o do formulário principal ou `rsvp_deadline`);
+  - o envio automático é uma vez por convidado; o manual repete-se só depois de 24 h;
+  - a regra é pura (`reminder-logic.ts`).
+- **Cron único** `/api/cron/daily`, para caber nos limites do plano gratuito da Vercel: resumo, domínios, lembretes e retenção. Uma falha numa parte não impede as outras. As rotas `/api/cron/digest` e `/api/cron/domains` ficam para uso manual.
+
+### Galeria
+
+- O upload é feito com um signed upload URL (`createPhotoUpload`):
+  - o servidor verifica o anfitrião ou owner e a feature, e gera o URL com a service role para `events/<id>/galeria/<uuid>.<ext>`;
+  - o browser envia o ficheiro diretamente para o Storage;
+  - depois, `addPhoto` regista a foto com a sessão do utilizador (RLS).
+- O convite lê as fotos com `getEventPhotos` (`'use cache'` + `cacheTag('fotos:<slug>')`, invalidada pelas ações) e mostra a secção "Memórias".
+
+### RGPD
+
+- `runRetention()` procura os convites com `data_retention_until < now()` e `data_purged_at` nulo.
+- Para cada um: apaga os ficheiros da galeria (API do Storage) e chama `purge_event_data`. Respostas ficam sem dados, e convidados, grupos e fotos são apagados.
+- Mantêm-se a presença, o nº de pessoas e as visitas por dia.

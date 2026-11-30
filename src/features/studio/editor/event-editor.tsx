@@ -8,6 +8,7 @@ import { useCallback, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import type { StudioDomain } from '@/features/domains/data'
 import { DomainPanel } from '@/features/domains/domain-panel'
+import { GalleryManager, type ManagedPhoto } from '@/features/gallery/gallery-manager'
 import type { FieldDefinition } from '@/features/forms/schema'
 
 import type { EditorEvent, StudioTheme } from '../data'
@@ -35,6 +36,7 @@ const TABS = [
   'forms',
   'people',
   'domain',
+  'gallery',
   'publish',
 ] as const
 type Tab = (typeof TABS)[number]
@@ -65,6 +67,7 @@ export function EventEditor({
   clients,
   publicUrl,
   domains,
+  photos,
 }: {
   event: EditorEvent
   catalog: EditorCatalog
@@ -72,8 +75,10 @@ export function EventEditor({
   clients: ClientOption[]
   publicUrl: string
   domains: { list: StudioDomain[]; vercelConfigured: boolean }
+  photos: ManagedPhoto[]
 }) {
   const t = useTranslations('studio.editor')
+  const tGallery = useTranslations('admin.gallery')
   // `?separador=domain` abre um separador diretamente (ex.: a partir da página Domínios).
   const requested = useSearchParams().get('separador')
   const [tab, setTab] = useState<Tab>(
@@ -155,6 +160,13 @@ export function EventEditor({
               vercelConfigured={domains.vercelConfigured}
               included={event.features.custom_domain}
             />
+          ) : null}
+          {tab === 'gallery' ? (
+            event.features.post_event_gallery ? (
+              <GalleryManager slug={event.slug} photos={photos} />
+            ) : (
+              <p className="text-sm text-muted-foreground">{tGallery('upgrade')}</p>
+            )
           ) : null}
           {tab === 'publish' ? (
             <PublishTab event={event} publicUrl={publicUrl} onSaved={reload} />

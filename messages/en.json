@@ -105,7 +105,8 @@
         "forms": "Forms",
         "people": "Hosts",
         "publish": "Publish",
-        "domain": "Domain"
+        "domain": "Domain",
+        "gallery": "Gallery"
       },
       "previewBanner": "Studio preview",
       "endsAt": "Event end",
@@ -434,11 +435,12 @@
       "no": "Not attending",
       "people": "Confirmed guests",
       "noReply": "No reply",
-      "noReplyNote": "Available once there is a guest list (personal links).",
+      "noReplyNote": "Guests on the list who have not replied yet.",
       "options": "Choices of those attending",
       "dietary": "Allergies and dietary needs",
       "none": "None given.",
-      "upgrade": "Detailed statistics are included from the Premium package."
+      "upgrade": "Detailed statistics are included from the Premium package.",
+      "upgradeNoReply": "Available with the guest list (personal links, from Premium)."
     },
     "table": {
       "title": "Replies",
@@ -501,7 +503,92 @@
       "save": "Save preferences",
       "emailOff": "Emails are not active on this platform yet; your preferences are saved."
     },
-    "editUpgrade": "Editing and deleting replies is included from the Premium package."
+    "editUpgrade": "Editing and deleting replies is included from the Premium package.",
+    "gallery": {
+      "title": "Event gallery",
+      "help": "After the event, add the photos here: they appear at the end of the invitation, in the “Memories” section. JPEG, PNG, WebP or AVIF, up to 10 MB each.",
+      "add": "Add photos",
+      "uploading": "Uploading {done} of {total}…",
+      "uploadFailed": "{count, plural, one {One photo was not uploaded (format or size).} other {# photos were not uploaded (format or size).}}",
+      "empty": "No photos yet.",
+      "caption": "Caption (optional)",
+      "moveUp": "Move back",
+      "moveDown": "Move forward",
+      "remove": "Remove",
+      "removeConfirm": "Remove this photo?",
+      "upgrade": "The post-event gallery is included in the Exclusive package."
+    },
+    "guests": {
+      "title": "Guests",
+      "help": "Each guest gets a personal link: the invitation greets them by name, their reply is linked and you can see who has opened it.",
+      "upgrade": "Personal links are included from the Premium package.",
+      "empty": "No guests yet.",
+      "add": "Add guest",
+      "edit": "Edit",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleteConfirm": "Remove {name} from the list? Their reply (if any) is kept.",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "maxParty": "People",
+      "group": "Group",
+      "status": "Reply",
+      "opened": "Opened",
+      "link": "Personal link",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "whatsapp": "WhatsApp",
+      "whatsappText": "Hello {name}! Here is the invitation: {url}",
+      "statuses": {
+        "yes": "Attending",
+        "no": "Not attending",
+        "pending": "No reply"
+      },
+      "neverOpened": "—",
+      "openedAt": "{date} ({count, plural, one {once} other {# times}})",
+      "remindedAt": "Reminder: {date}",
+      "summary": "{total} guests · {yes} attending · {no} not attending · {pending} no reply",
+      "filter": "Show",
+      "filterAll": "All",
+      "import": "Import list (CSV)",
+      "importHelp": "Export the spreadsheet as CSV. Recognised columns: name, email, phone, group, people (the first row is the header). You can also paste the content here.",
+      "importFile": "Choose CSV file",
+      "importPaste": "Or paste the content",
+      "importRun": "Import",
+      "imported": "{count, plural, =0 {No guests imported.} one {1 guest imported.} other {# guests imported.}}",
+      "skipped": "Skipped lines: {lines}",
+      "importUpgrade": "List import and groups are included in the Exclusive package.",
+      "errors": {
+        "forbidden": "Not allowed.",
+        "invalid": "Please check the data.",
+        "unknown": "Could not save. Please try again.",
+        "not_configured": "Emails are not enabled on this platform yet."
+      }
+    },
+    "analytics": {
+      "title": "Visits",
+      "total": "Invitation visits",
+      "last30": "Last 30 days",
+      "opened": "Guests who opened it",
+      "responseRate": "Response rate",
+      "chartLabel": "Visits per day over the last 30 days",
+      "note": "Aggregated per day, with no cookies or personal data."
+    },
+    "reminders": {
+      "title": "Reminders",
+      "help": "An email to the guest (with their personal link) shortly before the deadline if they have not replied. Only for guests with an email.",
+      "enabled": "Send automatic reminders",
+      "days": "Days before the deadline",
+      "save": "Save",
+      "saved": "Saved.",
+      "sendNow": "Send reminders now",
+      "sent": "{count, plural, =0 {No guests to remind.} one {1 reminder sent.} other {# reminders sent.}}",
+      "noDeadline": "This invitation has no reply deadline: automatic reminders are not sent.",
+      "emailOff": "Emails are not enabled on this platform yet: reminders will go out once they are.",
+      "upgrade": "Reminders are included from the Premium package."
+    }
   },
   "invite": {
     "opening": {
@@ -627,7 +714,9 @@
       "captcha": "Please confirm you are not a robot and try again.",
       "unknown": "Something went wrong. Please try again.",
       "yes": "Yes",
-      "no": "No"
+      "no": "No",
+      "alreadyAnswered": "We already have your reply. Thank you! To change it, use the link in the confirmation email or contact the hosts.",
+      "tooMany": "The number of people is higher than your invitation allows."
     },
     "people": {
       "default": "Who will be there",
@@ -641,6 +730,14 @@
       "seats": "Places",
       "materials": "Materials",
       "whatToBring": "What to bring"
+    },
+    "guest": {
+      "greeting": "Hello, {name}!"
+    },
+    "memories": {
+      "title": "Memories",
+      "intro": "Thank you for being part of this day. Some of the photos:",
+      "alt": "Event photo {n}"
     }
   },
   "email": {
@@ -662,7 +759,13 @@
     "digestTotals": "So far: {yes} attending ({people} people) and {no} not attending.",
     "footer": "Sent by Lacrado — digital invitations.",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "reminderSubject": "Reminder: please RSVP · {event}",
+    "reminderTitle": "There is still time",
+    "reminderIntro": "Hello {name}, we have not received your reply to the invitation “{event}” yet.",
+    "reminderDeadline": "Replies close on {date}.",
+    "reminderButton": "Open the invitation and reply",
+    "reminderFooter": "You received this reminder because the hosts added you to the guest list."
   },
   "privacy": {
     "title": "Privacy policy",

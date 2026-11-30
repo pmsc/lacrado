@@ -37,6 +37,8 @@ const LABEL_KEYS = [
   'rateLimited',
   'captcha',
   'unknown',
+  'alreadyAnswered',
+  'tooMany',
 ] as const satisfies readonly (keyof RsvpLabels)[]
 
 export async function rsvpLabels(locale: string): Promise<RsvpLabels> {

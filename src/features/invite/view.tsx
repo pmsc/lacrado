@@ -5,6 +5,7 @@ import type { CSSProperties, ReactNode } from 'react'
 
 import type { BlockContext } from '@/features/blocks/context'
 import { PageRenderer } from '@/features/blocks/renderer'
+import { MemoriesSection } from '@/features/gallery/memories'
 import { openPassword, unlockCookieName } from '@/features/events/password'
 import { getUnlockedEvent } from '@/features/events/public'
 import type { PublicEvent } from '@/features/events/schema'
@@ -15,14 +16,26 @@ import { BrandShell } from './brand-shell'
 import { buildBlockContext, effectiveLocale, uiLocale } from './context'
 import { bcp47 } from './format'
 import { EndedNotice } from './ended-notice'
+import { GuestGreeting, GuestProvider } from './guest.client'
 import { LanguageSwitcher } from './language-switcher'
 import { PasswordForm } from './password-form'
 import { RevealOnScroll } from './reveal'
 
 const ENDED_AFTER_START_MS = 12 * 60 * 60 * 1000
 
-/** Página de um convite desbloqueado: tema (CSS variables + fontes) e blocos. */
-export async function InviteView({ event, lang }: { event: PublicEvent; lang: string }) {
+/**
+ * Página de um convite desbloqueado: tema (CSS variables + fontes) e blocos.
+ * `track` conta a visita e reconhece o link pessoal (desligado na pré-visualização do Studio).
+ */
+export async function InviteView({
+  event,
+  lang,
+  track = true,
+}: {
+  event: PublicEvent
+  lang: string
+  track?: boolean
+}) {
   const locale = effectiveLocale(event, lang)
   if (!locale) notFound()
   const ctx = await buildBlockContext(event, locale)
@@ -42,9 +55,13 @@ export async function InviteView({ event, lang }: { event: PublicEvent; lang: st
         <LanguageSwitcher locales={ctx.locales} current={locale} label={t('language.label')} />
       ) : null}
       {endsAt ? <EndedNotice endsAt={endsAt} text={t('state.ended')} /> : null}
-      <main id="conteudo">
-        <PageRenderer ctx={ctx} />
-      </main>
+      <GuestProvider slug={event.slug} track={track}>
+        <main id="conteudo">
+          <GuestGreeting template={t.raw('guest.greeting') as string} />
+          <PageRenderer ctx={ctx} />
+          {ctx.features.post_event_gallery ? <MemoriesSection ctx={ctx} /> : null}
+        </main>
+      </GuestProvider>
       <RevealOnScroll />
     </ThemedShell>
   )

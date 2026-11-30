@@ -2,7 +2,7 @@
 
 import Script from 'next/script'
 import { useTranslations } from 'next-intl'
-import { useActionState, useEffect, useState } from 'react'
+import { startTransition, useActionState, useEffect, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { HONEYPOT_FIELD_NAME, STARTED_FIELD_NAME } from '@/features/forms/spam-fields'
@@ -49,7 +49,15 @@ export function LeadForm({
   const optional = <span className="font-normal text-muted-foreground"> ({t('optional')})</span>
 
   return (
-    <form action={action} className="grid gap-5 rounded-2xl border bg-card p-6 sm:p-8">
+    <form
+      // Envio manual: com `action=` o React 19 limpava os campos depois de um erro.
+      onSubmit={(e) => {
+        e.preventDefault()
+        const data = new FormData(e.currentTarget)
+        startTransition(() => action(data))
+      }}
+      className="grid gap-5 rounded-2xl border bg-card p-6 sm:p-8"
+    >
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name={STARTED_FIELD_NAME} value={started} />
       <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">

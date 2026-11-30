@@ -47,7 +47,7 @@ async function Preview({ params, searchParams }: Props) {
       <p className="sticky top-0 z-40 bg-black/75 px-3 py-1 text-center text-xs font-medium tracking-wide text-white uppercase">
         {t('previewBanner')}
       </p>
-      <InviteView event={event} lang={lang} />
+      <InviteView event={event} lang={lang} track={false} />
     </>
   )
 }

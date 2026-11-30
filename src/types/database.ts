@@ -105,6 +105,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"event_photos": {
+                  Row: {
+                    "caption": string | null,"created_at": string,"created_by": string | null,"event_id": string,"id": string,"path": string,"sort": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "caption"?: string | null,"created_at"?: string,"created_by"?: string | null,"event_id": string,"id"?: string,"path": string,"sort"?: number
+                  }
+                  Update: {
+                    "caption"?: string | null,"created_at"?: string,"created_by"?: string | null,"event_id"?: string,"id"?: string,"path"?: string,"sort"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "event_photos_event_id_fkey"
+      columns: ["event_id"]
+isOneToOne: false
+      referencedRelation: "events"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"event_revisions": {
                   Row: {
                     "completed_at": string | null,"event_id": string,"id": string,"is_extra": boolean,"notes": string | null,"requested_at": string,"round": number
@@ -141,14 +161,14 @@ isOneToOne: false
                   ]
                 },"events": {
                   Row: {
-                    "blocks": NonNullable<Json>,"created_at": string,"created_by": string | null,"data_retention_until": string | null,"default_locale": string,"details": NonNullable<Json>,"ends_at": string | null,"event_type_id": string,"features": NonNullable<Json>,"id": string,"locales": (string)[],"online_until": string | null,"package_id": string | null,"published_at": string | null,"rsvp_deadline": string | null,"settings": NonNullable<Json>,"slug": string,"starts_at": string | null,"status": Database["public"]['Enums']["event_status"],"theme_id": string | null,"theme_overrides": NonNullable<Json>,"timezone": string,"title": string,"updated_at": string
+                    "blocks": NonNullable<Json>,"created_at": string,"created_by": string | null,"data_purged_at": string | null,"data_retention_until": string | null,"default_locale": string,"details": NonNullable<Json>,"ends_at": string | null,"event_type_id": string,"features": NonNullable<Json>,"id": string,"locales": (string)[],"online_until": string | null,"package_id": string | null,"published_at": string | null,"rsvp_deadline": string | null,"settings": NonNullable<Json>,"slug": string,"starts_at": string | null,"status": Database["public"]['Enums']["event_status"],"theme_id": string | null,"theme_overrides": NonNullable<Json>,"timezone": string,"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "blocks"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"data_retention_until"?: string | null,"default_locale"?: string,"details"?: NonNullable<Json>,"ends_at"?: string | null,"event_type_id": string,"features"?: NonNullable<Json>,"id"?: string,"locales"?: (string)[],"online_until"?: string | null,"package_id"?: string | null,"published_at"?: string | null,"rsvp_deadline"?: string | null,"settings"?: NonNullable<Json>,"slug": string,"starts_at"?: string | null,"status"?: Database["public"]['Enums']["event_status"],"theme_id"?: string | null,"theme_overrides"?: NonNullable<Json>,"timezone"?: string,"title": string,"updated_at"?: string
+                    "blocks"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"data_purged_at"?: string | null,"data_retention_until"?: string | null,"default_locale"?: string,"details"?: NonNullable<Json>,"ends_at"?: string | null,"event_type_id": string,"features"?: NonNullable<Json>,"id"?: string,"locales"?: (string)[],"online_until"?: string | null,"package_id"?: string | null,"published_at"?: string | null,"rsvp_deadline"?: string | null,"settings"?: NonNullable<Json>,"slug": string,"starts_at"?: string | null,"status"?: Database["public"]['Enums']["event_status"],"theme_id"?: string | null,"theme_overrides"?: NonNullable<Json>,"timezone"?: string,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "blocks"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"data_retention_until"?: string | null,"default_locale"?: string,"details"?: NonNullable<Json>,"ends_at"?: string | null,"event_type_id"?: string,"features"?: NonNullable<Json>,"id"?: string,"locales"?: (string)[],"online_until"?: string | null,"package_id"?: string | null,"published_at"?: string | null,"rsvp_deadline"?: string | null,"settings"?: NonNullable<Json>,"slug"?: string,"starts_at"?: string | null,"status"?: Database["public"]['Enums']["event_status"],"theme_id"?: string | null,"theme_overrides"?: NonNullable<Json>,"timezone"?: string,"title"?: string,"updated_at"?: string
+                    "blocks"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"data_purged_at"?: string | null,"data_retention_until"?: string | null,"default_locale"?: string,"details"?: NonNullable<Json>,"ends_at"?: string | null,"event_type_id"?: string,"features"?: NonNullable<Json>,"id"?: string,"locales"?: (string)[],"online_until"?: string | null,"package_id"?: string | null,"published_at"?: string | null,"rsvp_deadline"?: string | null,"settings"?: NonNullable<Json>,"slug"?: string,"starts_at"?: string | null,"status"?: Database["public"]['Enums']["event_status"],"theme_id"?: string | null,"theme_overrides"?: NonNullable<Json>,"timezone"?: string,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -168,6 +188,52 @@ isOneToOne: false
       columns: ["theme_id"]
 isOneToOne: false
       referencedRelation: "themes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"guest_groups": {
+                  Row: {
+                    "created_at": string,"event_id": string,"id": string,"name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"event_id": string,"id"?: string,"name": string
+                  }
+                  Update: {
+                    "created_at"?: string,"event_id"?: string,"id"?: string,"name"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "guest_groups_event_id_fkey"
+      columns: ["event_id"]
+isOneToOne: false
+      referencedRelation: "events"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"guests": {
+                  Row: {
+                    "created_at": string,"email": string | null,"event_id": string,"group_id": string | null,"id": string,"last_opened_at": string | null,"locale": string | null,"max_party": number,"name": string,"notes": string | null,"open_count": number,"opened_at": string | null,"phone": string | null,"reminded_at": string | null,"token": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"email"?: string | null,"event_id": string,"group_id"?: string | null,"id"?: string,"last_opened_at"?: string | null,"locale"?: string | null,"max_party"?: number,"name": string,"notes"?: string | null,"open_count"?: number,"opened_at"?: string | null,"phone"?: string | null,"reminded_at"?: string | null,"token"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"email"?: string | null,"event_id"?: string,"group_id"?: string | null,"id"?: string,"last_opened_at"?: string | null,"locale"?: string | null,"max_party"?: number,"name"?: string,"notes"?: string | null,"open_count"?: number,"opened_at"?: string | null,"phone"?: string | null,"reminded_at"?: string | null,"token"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "guests_event_id_fkey"
+      columns: ["event_id"]
+isOneToOne: false
+      referencedRelation: "events"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "guests_group_id_fkey"
+      columns: ["group_id"]
+isOneToOne: false
+      referencedRelation: "guest_groups"
       referencedColumns: ["id"]
     }
                   ]
@@ -277,6 +343,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "event_forms"
       referencedColumns: ["id","event_id"]
+    },{
+      foreignKeyName: "submissions_guest_id_fkey"
+      columns: ["guest_id"]
+isOneToOne: false
+      referencedRelation: "guests"
+      referencedColumns: ["id"]
     }
                   ]
                 },"themes": {
@@ -317,6 +389,9 @@ isOneToOne: false
 "get_submission_by_token":
 { Args: { "p_token_hash": string }; Returns: Json
                            },
+"guest_open":
+{ Args: { "p_slug": string,"p_token": string,"p_track"?: boolean }; Returns: Json
+                           },
 "is_event_host":
 { Args: { "p_event_id": string }; Returns: boolean
                            },
@@ -335,6 +410,9 @@ isOneToOne: false
 "is_valid_slug":
 { Args: { "slug": string }; Returns: boolean
                            },
+"purge_event_data":
+{ Args: { "p_event_id": string }; Returns: Json
+                           },
 "reserved_slugs":
 { Args: Record<PropertyKey, never>; Returns: (string)[]
                            },
@@ -345,7 +423,7 @@ isOneToOne: false
 { Args: { "p_event_id": string,"p_password": string }; Returns: undefined
                            },
 "submit_form":
-{ Args: { "p_attending": boolean,"p_consent": boolean,"p_data": Json,"p_form_key": string,"p_locale": string,"p_party_size": number,"p_password"?: string,"p_slug": string,"p_token_expires_at": string,"p_token_hash": string }; Returns: Json
+{ Args: { "p_attending": boolean,"p_consent": boolean,"p_data": Json,"p_form_key": string,"p_guest_token"?: string,"p_locale": string,"p_party_size": number,"p_password"?: string,"p_slug": string,"p_token_expires_at": string,"p_token_hash": string }; Returns: Json
                            },
 "track_view":
 { Args: { "p_slug": string }; Returns: undefined

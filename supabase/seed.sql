@@ -10,6 +10,7 @@
 --   viewer-a@lacrado.test   viewer do convite A (só lê)
 --   anfitriao-e2e@lacrado.test / leitor-e2e@lacrado.test  host / viewer de rsvp-teste
 --     (convite só para o e2e de RSVP + admin; ninguém mais faz login com estas contas)
+--     anfitriao-e2e é também host de rsvp-exclusivo (Exclusivo: convidados, galeria — Fase 7)
 -- ─────────────────────────────────────────────────────────────────────────────
 
 -- Utilizadores do Auth (o trigger handle_new_user cria os perfis).
@@ -79,6 +80,14 @@ values
     'published', (select id from public.packages where slug = 'essencial'), array['pt'], 'pt',
     '2027-12-20 20:00+00', '2026-01-01 23:59+00',
     '{"celebrant_name":"Bia"}',
+    '[{"id":"capa","type":"hero","visible":true,"props":{}},{"id":"rsvp","type":"form","visible":true,"props":{"form_key":"rsvp"}}]'),
+  -- Fase 7 (e2e): Exclusivo com lista de convidados, importação, lembretes e galeria.
+  ('10000000-0000-4000-a000-000000000010', 'rsvp-exclusivo', 'Casamento Exclusivo (e2e)',
+    (select id from public.event_types where slug = 'casamento'),
+    (select id from public.themes where slug = 'casamento-minimal'),
+    'published', (select id from public.packages where slug = 'exclusivo'), array['pt'], 'pt',
+    '2027-10-09 16:00+01', '2027-09-01 23:59+01',
+    '{"partner_1_name":"Inês","partner_2_name":"Tomás"}',
     '[{"id":"capa","type":"hero","visible":true,"props":{}},{"id":"rsvp","type":"form","visible":true,"props":{"form_key":"rsvp"}}]');
 
 insert into public.event_members (event_id, user_id, role) values
@@ -86,7 +95,8 @@ insert into public.event_members (event_id, user_id, role) values
   ('10000000-0000-4000-a000-00000000000a', '00000000-0000-4000-a000-000000000004', 'viewer'),
   ('10000000-0000-4000-a000-00000000000b', '00000000-0000-4000-a000-000000000003', 'host'),
   ('10000000-0000-4000-a000-00000000000e', '00000000-0000-4000-a000-000000000005', 'host'),
-  ('10000000-0000-4000-a000-00000000000e', '00000000-0000-4000-a000-000000000006', 'viewer');
+  ('10000000-0000-4000-a000-00000000000e', '00000000-0000-4000-a000-000000000006', 'viewer'),
+  ('10000000-0000-4000-a000-000000000010', '00000000-0000-4000-a000-000000000005', 'host');
 
 -- Formulários: copiados do default_rsvp_schema do tipo (como o Studio fará).
 insert into public.event_forms (id, event_id, key, kind, title, schema)
@@ -101,7 +111,9 @@ from (values
   ('20000000-0000-4000-a000-00000000000e'::uuid, '10000000-0000-4000-a000-00000000000e'::uuid, 'rsvp',
     '{"pt":"Confirme a sua presença"}'::jsonb),
   ('20000000-0000-4000-a000-00000000000f'::uuid, '10000000-0000-4000-a000-00000000000f'::uuid, 'rsvp',
-    '{"pt":"Vens?"}'::jsonb)
+    '{"pt":"Vens?"}'::jsonb),
+  ('20000000-0000-4000-a000-000000000010'::uuid, '10000000-0000-4000-a000-000000000010'::uuid, 'rsvp',
+    '{"pt":"Confirme a sua presença"}'::jsonb)
 ) as v (id, event_id, key, title)
 join public.events e on e.id = v.event_id
 join public.event_types t on t.id = e.event_type_id;

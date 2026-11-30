@@ -83,9 +83,10 @@ prevista · 🔧 melhoria técnica · 💶 custo.
       widget_ com os hostnames `lacrado-dusky.vercel.app` (e depois `lacrado.pt`,
       `*.lacrado.pt`), modo _Managed_. Na Vercel: `TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY`.
       Sem elas o RSVP já tem campo-armadilha, tempo mínimo e limite por IP.
-- [ ] **Tarefas diárias:** `CRON_SECRET` na Vercel (`openssl rand -base64 32`). Estão em
-      `vercel.json`: resumo aos anfitriões (08:00 UTC) e domínios (07:30 UTC: volta a verificar
-      os pendentes e envia os alertas de renovação). Sem a variável, não correm.
+- [ ] **Tarefas diárias:** `CRON_SECRET` na Vercel (`openssl rand -base64 32`). Uma só tarefa
+      em `vercel.json` (`/api/cron/daily`, 08:00 UTC) corre: resumo aos anfitriões, domínios
+      (verificação e alertas de renovação), lembretes aos convidados e retenção RGPD. Sem a
+      variável, nada disto corre.
 - [ ] **`SITE_COOKIE_SECRET`** na Vercel (≥ 32 caracteres): chave própria dos cookies dos
       convites com password. Sem ela é derivada da chave secreta do Supabase (funciona, mas
       rodar a chave do Supabase invalidaria esses acessos).
@@ -130,7 +131,7 @@ prevista · 🔧 melhoria técnica · 💶 custo.
 - [ ] Fotografias/ilustrações próprias para o site (hoje só há ilustrações em CSS/SVG)
 - [ ] Quando houver domínio: confirmar no Google Search Console o `sitemap.xml`
 
-### Fase 6 — Domínios personalizados (em revisão)
+### Fase 6 — Domínios personalizados (concluída — falta a aceitação real)
 
 - [x] Integração com a Vercel Domains API, testada contra um mock (`tests/mock-vercel/`)
 - [x] UI no Studio: estado do domínio, registos DNS, verificação, datas de compra/renovação
@@ -153,16 +154,25 @@ prevista · 🔧 melhoria técnica · 💶 custo.
 - [ ] Domínios `.pt` são comprados fora da Vercel (ex.: PTisp, Amen); outras extensões podem
       ser compradas na própria Vercel. Registar sempre a compra no Studio para os alertas.
 
-### Fase 7 — Extras
+### Fase 7 — Extras (em revisão)
 
-- [ ] Links pessoais por convidado e lista de convidados (com isto passa a existir "sem resposta")
-- [ ] Importar convidados (CSV) e grupos
-- [ ] Saber quem abriu o convite; analytics simples por convite (`page_views` / `track_view`)
-- [ ] Lembretes por email antes do prazo do RSVP
-- [ ] Galeria pós-evento
-- [ ] Save-the-date e música (extras do Exclusivo)
-- [ ] **Job RGPD:** anonimizar/apagar os dados dos convidados depois de
-      `events.data_retention_until` (a coluna e a regra já existem; falta o job agendado)
+- [x] Links pessoais por convidado e lista de convidados, com "sem resposta" no resumo
+- [x] Importar convidados (CSV) e grupos (Exclusivo)
+- [x] Saber quem abriu o convite; analytics simples por convite (visitas por dia, taxa de
+      resposta)
+- [x] Lembretes por email antes do prazo do RSVP (automáticos + "Enviar agora")
+- [x] Galeria pós-evento (anfitriões no `/admin` e owner no Studio; secção "Memórias")
+- [x] **Job RGPD:** anonimização depois de `events.data_retention_until` (tarefa diária)
+- [ ] **Validar em produção:** num convite Premium/Exclusivo, adicionar-se como convidado,
+      abrir o link pessoal noutro browser, responder e ver o estado no `/admin`
+- [ ] Os lembretes só saem com emails ligados (Resend) e `CRON_SECRET` (ver acima)
+- [ ] Texto legal: mencionar a contagem de visitas (agregada, sem cookies) e a abertura do
+      convite pelos convidados com link pessoal (dados vistos pelos anfitriões)
+- [ ] Rever o prazo de retenção (hoje = período online do pacote) antes de ativar com dados
+      reais: depois dele os dados pessoais são apagados sem volta
+- [ ] Save-the-date e música (extras do Exclusivo) — deixados para depois, por decisão
+- [ ] Ideias: o link pessoal permitir também alterar a resposta; exportar a lista de
+      convidados; mensagens de WhatsApp em massa (hoje é um a um)
 
 ---
 

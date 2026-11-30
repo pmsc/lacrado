@@ -83,8 +83,9 @@ prevista · 🔧 melhoria técnica · 💶 custo.
       widget_ com os hostnames `lacrado-dusky.vercel.app` (e depois `lacrado.pt`,
       `*.lacrado.pt`), modo _Managed_. Na Vercel: `TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY`.
       Sem elas o RSVP já tem campo-armadilha, tempo mínimo e limite por IP.
-- [ ] **Resumo diário:** `CRON_SECRET` na Vercel (`openssl rand -base64 32`). A tarefa agendada
-      já está em `vercel.json` (08:00 UTC). Sem a variável, o resumo não corre.
+- [ ] **Tarefas diárias:** `CRON_SECRET` na Vercel (`openssl rand -base64 32`). Estão em
+      `vercel.json`: resumo aos anfitriões (08:00 UTC) e domínios (07:30 UTC: volta a verificar
+      os pendentes e envia os alertas de renovação). Sem a variável, não correm.
 - [ ] **`SITE_COOKIE_SECRET`** na Vercel (≥ 32 caracteres): chave própria dos cookies dos
       convites com password. Sem ela é derivada da chave secreta do Supabase (funciona, mas
       rodar a chave do Supabase invalidaria esses acessos).
@@ -115,7 +116,7 @@ prevista · 🔧 melhoria técnica · 💶 custo.
       apagar/arquivar convites em lote, notas internas (`event_internal.notes`), preços dos
       pacotes editáveis, galeria com reordenação por arrastar
 
-### Fase 5 — Site de marketing (em revisão)
+### Fase 5 — Site de marketing (concluída)
 
 - [x] Todas as páginas (início, como funciona, temas, pacotes, contacto), com a direção A, em PT e EN
 - [x] Demos ao vivo (os 7 convites `demo-*`)
@@ -129,11 +130,28 @@ prevista · 🔧 melhoria técnica · 💶 custo.
 - [ ] Fotografias/ilustrações próprias para o site (hoje só há ilustrações em CSS/SVG)
 - [ ] Quando houver domínio: confirmar no Google Search Console o `sitemap.xml`
 
-### Fase 6 — Domínios personalizados (pacote Exclusivo)
+### Fase 6 — Domínios personalizados (em revisão)
 
-- [ ] Integração com a Vercel Domains API (`VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID`)
-- [ ] UI no Studio: estado do domínio, DNS, datas de compra/renovação e alertas
-- [ ] Proxy por host (domínio próprio → convite)
+- [x] Integração com a Vercel Domains API, testada contra um mock (`tests/mock-vercel/`)
+- [x] UI no Studio: estado do domínio, registos DNS, verificação, datas de compra/renovação
+      e alertas (painel, `/studio/dominios` e email diário)
+- [x] Proxy por host (domínio próprio → convite, com cache), `www` → apex e `/admin` →
+      endereço da plataforma
+- [ ] **Aceitação real (com SSL) — quando houver um domínio de teste:**
+  1. Na Vercel → Account Settings → Tokens, criar um token (âmbito: a equipa do projeto).
+  2. Na Vercel → Environment Variables (Production): `VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID`
+     (Project → Settings → General) e `VERCEL_TEAM_ID` (se o projeto for de uma equipa);
+     fazer redeploy. (Sem token também dá: adicionar o domínio à mão em Project → Settings →
+     Domains e usar "Marcar como ativo" no Studio.)
+  3. No Studio, num convite publicado → separador **Domínio** → adicionar o domínio de teste
+     (ex.: `convite.<o-teu-dominio>`).
+  4. No registrar, criar os registos DNS que o Studio mostra (CNAME para um subdomínio, A
+     para um domínio principal, e o TXT se aparecer).
+  5. Esperar a propagação, carregar em **Verificar agora** → **Ativo**.
+  6. Abrir `https://<domínio>`: o convite abre com cadeado (SSL da Vercel). Testar também
+     `www` → apex, se for um domínio principal.
+- [ ] Domínios `.pt` são comprados fora da Vercel (ex.: PTisp, Amen); outras extensões podem
+      ser compradas na própria Vercel. Registar sempre a compra no Studio para os alertas.
 
 ### Fase 7 — Extras
 
@@ -184,6 +202,8 @@ prevista · 🔧 melhoria técnica · 💶 custo.
 
 <!-- Acrescenta aqui o que for surgindo. -->
 
+- [ ] Comprar domínios pela Vercel a partir do Studio (Vercel Registrar API), para as
+      extensões que a Vercel vende.
 - [ ] Nos emails de pedido de proposta, mostrar o nome do tipo de evento e do pacote (hoje
       vai o identificador, ex.: `casamento`, `premium`).
 - [ ] …

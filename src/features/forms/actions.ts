@@ -34,6 +34,8 @@ export type ResponseState =
         | 'rate_limited'
         | 'captcha'
         | 'unknown'
+        | 'already_answered'
+        | 'too_many'
       fields?: FieldErrors
     }
 
@@ -43,7 +45,17 @@ const metaSchema = z.object({
   locale: z.string().regex(/^[a-z]{2}$/),
 })
 
-const RPC_ERRORS = ['closed', 'not_open', 'full', 'consent_required'] as const
+const RPC_ERRORS = [
+  'closed',
+  'not_open',
+  'full',
+  'consent_required',
+  'already_answered',
+  'too_many',
+] as const
+
+/** Token do link pessoal (`?g=`), enviado pelo formulário quando o convidado é conhecido. */
+const guestTokenSchema = z.string().regex(/^[a-z0-9-]{8,64}$/)
 
 function hashToken(token: string) {
   return createHash('sha256').update(token).digest('hex')
@@ -109,6 +121,7 @@ export async function submitResponse(
   if (formData.get('consent') !== 'on') return { status: 'error', error: 'consent_required' }
 
   const { attending, partySize } = normalizeRsvp(parsed.data)
+  const guestToken = guestTokenSchema.safeParse(formData.get('guest'))
   const token = randomBytes(32).toString('base64url')
   const { data, error } = await createAdminClient().rpc('submit_form', {
     p_slug: slug,
@@ -121,6 +134,7 @@ export async function submitResponse(
     p_token_hash: hashToken(token),
     p_token_expires_at: tokenExpiry(event, form),
     ...(password ? { p_password: password } : {}),
+    ...(guestToken.success && event.features.guest_links ? { p_guest_token: guestToken.data } : {}),
   })
   if (error) {
     console.error(`[rsvp ${slug}] submit_form falhou`, error.message)

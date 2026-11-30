@@ -393,3 +393,14 @@ html[data-opened] .opening {
   border-color: var(--c-primary);
   border-width: 2px;
 }
+
+/* Link pessoal: cumprimento ao convidado (Fase 7). */
+.guest-greeting {
+  margin: 0;
+  padding: 0.85rem 1.25rem;
+  text-align: center;
+  font-size: 1.35rem;
+  color: var(--c-primary);
+  background: var(--c-surface);
+  border-bottom: 1px solid color-mix(in srgb, var(--c-accent) 50%, transparent);
+}

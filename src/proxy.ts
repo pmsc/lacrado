@@ -3,14 +3,17 @@ import createIntlMiddleware from 'next-intl/middleware'
 
 import { routing } from '@/i18n/routing'
 import { loginUrl, SIGN_OUT_PATH } from '@/lib/auth/paths'
+import { createCustomDomainResolver, rpcFetcher } from '@/lib/custom-domains'
 import { clientEnv } from '@/lib/env/client'
-import { BASE_PATH_HEADER, resolveRequest } from '@/lib/hosts'
+import { BASE_PATH_HEADER, resolveRequest, sitePath } from '@/lib/hosts'
+import { inviteBaseUrl } from '@/lib/invite-url'
 import { forbiddenPage, notFoundPage } from '@/lib/http-pages'
 import { carrySession, updateSession, type ProxySession } from '@/lib/supabase/proxy'
 
 /**
  * Proxy (antigo "middleware" — renomeado no Next.js 16). Corre antes de cada pedido:
- *  1. resolve o host → marketing/Studio, convite (subdomínio ou /c/<slug>) ou 404;
+ *  1. resolve o host → marketing/Studio, convite (subdomínio, /c/<slug> ou domínio
+ *     personalizado registado no Studio) ou 404;
  *  2. nas áreas autenticadas (/studio, /admin do convite) renova a sessão e devolve
  *     logo o redirect para o login ou um 403 (com o status HTTP certo);
  *  3. aplica o routing de línguas (next-intl) às páginas de marketing.
@@ -24,6 +27,23 @@ const intl = createIntlMiddleware(routing)
 const hostConfig = {
   rootDomain: clientEnv.NEXT_PUBLIC_ROOT_DOMAIN,
   extraRootHosts: [new URL(clientEnv.NEXT_PUBLIC_SITE_URL).host],
+}
+
+/** Domínio personalizado → convite (cache em memória; ver lib/custom-domains.ts). */
+const resolveCustomDomain = createCustomDomainResolver(
+  rpcFetcher(clientEnv.NEXT_PUBLIC_SUPABASE_URL, clientEnv.NEXT_PUBLIC_SUPABASE_ANON_KEY),
+)
+
+/** Reescreve para a página interna do convite; convites e admin nunca são indexados. */
+function siteRewrite(request: NextRequest, internalPath: string, basePath: string) {
+  const url = request.nextUrl.clone()
+  url.pathname = internalPath
+  const headers = new Headers(request.headers)
+  headers.set(BASE_PATH_HEADER, basePath)
+  const response = NextResponse.rewrite(url, { request: { headers } })
+  // Além do <meta name="robots"> das páginas.
+  response.headers.set('X-Robots-Tag', 'noindex, nofollow')
+  return response
 }
 
 function startsWithSegment(pathname: string, prefix: string) {
@@ -48,20 +68,31 @@ export async function proxy(request: NextRequest) {
 
   switch (resolution.type) {
     case 'not-found':
-    case 'custom-domain': // Fase 6: procurar o domínio em event_domains.
       return notFoundPage()
 
-    case 'site': {
-      const url = request.nextUrl.clone()
-      url.pathname = resolution.pathname
-      const rewrite = (req: NextRequest) => {
-        const headers = new Headers(req.headers)
-        headers.set(BASE_PATH_HEADER, resolution.basePath)
-        const response = NextResponse.rewrite(url, { request: { headers } })
-        // Convites e admin nunca são indexados (além do <meta name="robots">).
-        response.headers.set('X-Robots-Tag', 'noindex, nofollow')
-        return response
+    case 'custom-domain': {
+      const match = await resolveCustomDomain(resolution.host)
+      if (!match) return notFoundPage()
+      const { search, protocol } = request.nextUrl
+      // Domínio secundário (ex.: www) → principal. A Vercel já o faz; isto é o recurso.
+      if (match.redirectTo) {
+        const port = host.match(/:(\d+)$/)?.[0] ?? ''
+        return NextResponse.redirect(
+          `${protocol}//${match.redirectTo}${port}${pathname}${search}`,
+          308,
+        )
       }
+      // O login do anfitrião fica no endereço da plataforma (os URLs de retorno do
+      // Supabase Auth não incluem os domínios dos clientes).
+      if (startsWithSegment(pathname, '/admin')) {
+        return NextResponse.redirect(`${inviteBaseUrl(match.slug)}${pathname}${search}`, 308)
+      }
+      return siteRewrite(request, sitePath(match.slug, pathname), '')
+    }
+
+    case 'site': {
+      const rewrite = (req: NextRequest) =>
+        siteRewrite(req, resolution.pathname, resolution.basePath)
 
       const adminRoot = `/sites/${resolution.slug}/admin`
       if (!startsWithSegment(resolution.pathname, adminRoot)) return rewrite(request)

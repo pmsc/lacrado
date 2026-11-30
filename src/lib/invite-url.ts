@@ -16,3 +16,11 @@ export function inviteBaseUrl(slug: string) {
     (siteHost === root || siteHost === `www.${root}`)
   return siteUrl(slug, { rootDomain: root, siteUrl: site, useSubdomain })
 }
+
+/**
+ * URL público preferido de um convite: o domínio personalizado ativo (Fase 6), se
+ * existir; senão o endereço da plataforma (`inviteBaseUrl`).
+ */
+export function publicInviteUrl(slug: string, customDomain?: string | null) {
+  return customDomain ? `https://${customDomain}` : inviteBaseUrl(slug)
+}

@@ -13,6 +13,7 @@ export async function StudioNav() {
     { href: '/studio/clientes', label: t('clients') },
     { href: '/studio/tipos', label: t('types') },
     { href: '/studio/temas', label: t('themes') },
+    { href: '/studio/dominios', label: t('domains') },
     { href: '/studio/pedidos', label: t('leads') },
   ]
   return (

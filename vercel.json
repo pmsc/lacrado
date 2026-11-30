@@ -5,6 +5,10 @@
     {
       "path": "/api/cron/digest",
       "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron/domains",
+      "schedule": "30 7 * * *"
     }
   ]
 }

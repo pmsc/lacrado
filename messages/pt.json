@@ -48,7 +48,8 @@
       "types": "Tipos de evento",
       "themes": "Temas",
       "new": "Novo convite",
-      "leads": "Pedidos"
+      "leads": "Pedidos",
+      "domains": "Domínios"
     },
     "list": {
       "title": "Convites",
@@ -103,7 +104,8 @@
         "theme": "Tema",
         "forms": "Formulários",
         "people": "Anfitriões",
-        "publish": "Publicar"
+        "publish": "Publicar",
+        "domain": "Domínio"
       },
       "previewBanner": "Pré-visualização do Studio",
       "endsAt": "Fim do evento",
@@ -337,6 +339,75 @@
         "spam": "Spam"
       },
       "reply": "Responder por email"
+    },
+    "domains": {
+      "title": "Domínios",
+      "intro": "Domínios próprios dos convites (pacote Exclusivo ou extra avulso). Os dados de compra só o Studio vê.",
+      "empty": "Ainda não há domínios.",
+      "tabHelp": "Ligue um domínio próprio a este convite (ex.: teresaepaulo.pt ou convite.teresaepaulo.pt). Num domínio principal, o www passa a redirecionar para ele.",
+      "notIncluded": "O pacote deste convite não inclui domínio próprio: conta como extra avulso.",
+      "vercelOff": "A Vercel não está configurada (VERCEL_API_TOKEN e VERCEL_PROJECT_ID). Adicione o domínio à mão no projeto da Vercel e marque-o aqui como ativo quando o convite abrir no domínio.",
+      "add": "Adicionar domínio",
+      "domainLabel": "Domínio",
+      "domainPlaceholder": "teresaepaulo.pt",
+      "adding": "A adicionar…",
+      "statusLabel": "Estado",
+      "statuses": {
+        "pending": "Pendente",
+        "verifying": "A verificar",
+        "active": "Ativo",
+        "error": "Erro",
+        "removed": "Removido"
+      },
+      "redirectsTo": "Redireciona para {domain}",
+      "dnsTitle": "Registos DNS a criar no registrar",
+      "dnsHelp": "Crie estes registos no painel DNS de onde comprou o domínio. A propagação pode demorar até algumas horas; o SSL é emitido automaticamente pela Vercel.",
+      "dnsType": "Tipo",
+      "dnsName": "Nome",
+      "dnsValue": "Valor",
+      "dnsPurpose": {
+        "routing": "Aponta para a Vercel",
+        "verification": "Verificação de propriedade"
+      },
+      "check": "Verificar agora",
+      "checking": "A verificar…",
+      "lastChecked": "Última verificação: {date}",
+      "markActive": "Marcar como ativo",
+      "markPending": "Marcar como pendente",
+      "remove": "Remover",
+      "removeConfirm": "Remover {domain} deste convite? O endereço deixa de abrir o convite.",
+      "open": "Abrir",
+      "registration": "Compra e renovação",
+      "registrar": "Registrar",
+      "purchasedAt": "Comprado em",
+      "renewsAt": "Renova em",
+      "includedUntil": "Incluído no pacote até",
+      "cost": "Custo (€)",
+      "price": "Preço cobrado (€)",
+      "autoRenew": "Renovação automática",
+      "notes": "Notas",
+      "save": "Guardar",
+      "saved": "Guardado.",
+      "errors": {
+        "invalid": "Domínio inválido.",
+        "reserved": "Esse domínio é da plataforma.",
+        "taken": "Esse domínio já está noutro convite.",
+        "vercel": "A Vercel recusou o domínio",
+        "not_configured": "A Vercel não está configurada.",
+        "unknown": "Não foi possível concluir. Tente de novo."
+      },
+      "columns": {
+        "domain": "Domínio",
+        "event": "Convite",
+        "status": "Estado",
+        "renewsAt": "Renova em",
+        "includedUntil": "Incluído até"
+      },
+      "alertsTitle": "Domínios a tratar",
+      "alertRenewal": "{domain}: renovação {when}",
+      "alertIncluded": "{domain}: fim do período incluído {when}",
+      "inDays": "{days, plural, =0 {hoje} one {amanhã} other {daqui a # dias}}",
+      "daysAgo": "{days, plural, one {há 1 dia} other {há # dias}}"
     }
   },
   "admin": {

@@ -48,7 +48,8 @@
       "types": "Event types",
       "themes": "Themes",
       "new": "New invitation",
-      "leads": "Requests"
+      "leads": "Requests",
+      "domains": "Domains"
     },
     "list": {
       "title": "Invitations",
@@ -103,7 +104,8 @@
         "theme": "Theme",
         "forms": "Forms",
         "people": "Hosts",
-        "publish": "Publish"
+        "publish": "Publish",
+        "domain": "Domain"
       },
       "previewBanner": "Studio preview",
       "endsAt": "Event end",
@@ -337,6 +339,75 @@
         "spam": "Spam"
       },
       "reply": "Reply by email"
+    },
+    "domains": {
+      "title": "Domains",
+      "intro": "Custom domains for invitations (Exclusive package or add-on). Purchase details are only visible in the Studio.",
+      "empty": "No domains yet.",
+      "tabHelp": "Connect a custom domain to this invitation (e.g. teresaepaulo.com or invite.teresaepaulo.com). For a root domain, www will redirect to it.",
+      "notIncluded": "This invitation's package does not include a custom domain: it counts as an add-on.",
+      "vercelOff": "Vercel is not configured (VERCEL_API_TOKEN and VERCEL_PROJECT_ID). Add the domain to the Vercel project manually and mark it active here once the invitation opens on it.",
+      "add": "Add domain",
+      "domainLabel": "Domain",
+      "domainPlaceholder": "teresaepaulo.com",
+      "adding": "Adding…",
+      "statusLabel": "Status",
+      "statuses": {
+        "pending": "Pending",
+        "verifying": "Verifying",
+        "active": "Active",
+        "error": "Error",
+        "removed": "Removed"
+      },
+      "redirectsTo": "Redirects to {domain}",
+      "dnsTitle": "DNS records to create at the registrar",
+      "dnsHelp": "Create these records in the DNS panel where the domain was bought. Propagation can take a few hours; Vercel issues SSL automatically.",
+      "dnsType": "Type",
+      "dnsName": "Name",
+      "dnsValue": "Value",
+      "dnsPurpose": {
+        "routing": "Points to Vercel",
+        "verification": "Ownership verification"
+      },
+      "check": "Check now",
+      "checking": "Checking…",
+      "lastChecked": "Last checked: {date}",
+      "markActive": "Mark as active",
+      "markPending": "Mark as pending",
+      "remove": "Remove",
+      "removeConfirm": "Remove {domain} from this invitation? The address will stop opening it.",
+      "open": "Open",
+      "registration": "Purchase and renewal",
+      "registrar": "Registrar",
+      "purchasedAt": "Purchased on",
+      "renewsAt": "Renews on",
+      "includedUntil": "Included in package until",
+      "cost": "Cost (€)",
+      "price": "Price charged (€)",
+      "autoRenew": "Auto-renew",
+      "notes": "Notes",
+      "save": "Save",
+      "saved": "Saved.",
+      "errors": {
+        "invalid": "Invalid domain.",
+        "reserved": "That domain belongs to the platform.",
+        "taken": "That domain is already on another invitation.",
+        "vercel": "Vercel rejected the domain",
+        "not_configured": "Vercel is not configured.",
+        "unknown": "Could not complete. Please try again."
+      },
+      "columns": {
+        "domain": "Domain",
+        "event": "Invitation",
+        "status": "Status",
+        "renewsAt": "Renews on",
+        "includedUntil": "Included until"
+      },
+      "alertsTitle": "Domains needing attention",
+      "alertRenewal": "{domain}: renewal {when}",
+      "alertIncluded": "{domain}: end of included period {when}",
+      "inDays": "{days, plural, =0 {today} one {tomorrow} other {in # days}}",
+      "daysAgo": "{days, plural, one {1 day ago} other {# days ago}}"
     }
   },
   "admin": {

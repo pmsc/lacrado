@@ -3,12 +3,8 @@
   "framework": "nextjs",
   "crons": [
     {
-      "path": "/api/cron/digest",
+      "path": "/api/cron/daily",
       "schedule": "0 8 * * *"
-    },
-    {
-      "path": "/api/cron/domains",
-      "schedule": "30 7 * * *"
     }
   ]
 }

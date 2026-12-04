@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Lacrado — bespoke digital invitations",
+    "title": "RSVP Studio — digital invitations with RSVP",
     "description": "Elegant digital invitations for weddings, birthdays, christenings and events. Designed for you, with replies neatly organised.",
-    "siteName": "Lacrado"
+    "siteName": "RSVP Studio"
   },
   "notFound": {
     "title": "Page not found",
@@ -663,7 +663,7 @@
       "ics": "Apple / Outlook (.ics)"
     },
     "footer": {
-      "madeWith": "Invitation made with Lacrado"
+      "madeWith": "Invitation made with RSVP Studio"
     },
     "state": {
       "ended": "This event has already happened. Thank you to everyone who celebrated with us!"
@@ -694,13 +694,13 @@
       "optional": "optional",
       "consent": "I agree that the hosts may keep this information to organise the event.",
       "privacy": "Privacy policy",
-      "successTitle": "It's sealed.",
+      "successTitle": "RSVP sent.",
       "successBody": "We have your reply. You can change it until the deadline:",
       "editLink": "Change my reply",
       "copyLink": "Copy link",
       "linkCopied": "Link copied",
       "editTitle": "Change your reply",
-      "editSaved": "Reply updated. Still sealed.",
+      "editSaved": "RSVP updated.",
       "editClosed": "This reply can no longer be changed: replies are closed.",
       "editNotFound": "This link is no longer valid. If you need to change your reply, please contact the hosts.",
       "backToInvite": "Back to the invitation",
@@ -741,8 +741,8 @@
     }
   },
   "email": {
-    "guestSubject": "It's sealed: we have your reply · {event}",
-    "guestTitle": "It's sealed.",
+    "guestSubject": "RSVP received · {event}",
+    "guestTitle": "RSVP sent.",
     "guestIntro": "Thank you, {name}! We have your reply to {event}.",
     "guestEditNote": "You can change your reply until {date}.",
     "guestEditNoteNoDate": "You can change your reply using the link below.",
@@ -757,7 +757,7 @@
     "digestTitle": "Last 24 hours",
     "digestIntro": "{count, plural, one {# new reply} other {# new replies}} to {event}.",
     "digestTotals": "So far: {yes} attending ({people} people) and {no} not attending.",
-    "footer": "Sent by Lacrado — digital invitations.",
+    "footer": "Sent by RSVP Studio — digital invitations.",
     "yes": "Yes",
     "no": "No",
     "reminderSubject": "Reminder: please RSVP · {event}",
@@ -770,12 +770,12 @@
   "privacy": {
     "title": "Privacy policy",
     "placeholder": "PLACEHOLDER — provisional legal text, to be reviewed by a lawyer before launch.",
-    "intro": "This page briefly explains how the information you leave on a Lacrado invitation is handled.",
-    "who": "Who handles it: the event hosts (controllers) and Lacrado (processor), which hosts the invitation and the replies.",
+    "intro": "This page briefly explains how the information you leave on a RSVP Studio invitation is handled.",
+    "who": "Who handles it: the event hosts (controllers) and RSVP Studio (processor), which hosts the invitation and the replies.",
     "what": "What information: whatever you fill in on the invitation form (for example name, contact, attendance and dietary needs).",
     "why": "What for: only to organise the event you replied to. It is not used for advertising or shared with third parties.",
     "how": "For how long: until the end of the period the invitation stays online; after that it is anonymised or deleted.",
-    "rights": "Your rights: you can ask the hosts, or Lacrado, to access, correct or delete your information."
+    "rights": "Your rights: you can ask the hosts, or RSVP Studio, to access, correct or delete your information."
   },
   "site": {
     "nav": {
@@ -795,13 +795,13 @@
       "privacy": "Privacy policy",
       "terms": "Terms and conditions",
       "cookies": "Cookies",
-      "rights": "© {year} Lacrado. All rights reserved.",
+      "rights": "© {year} RSVP Studio. All rights reserved.",
       "clients": "Host area",
       "clientsHelp": "Hosts sign in through their invitation link."
     },
     "home": {
       "eyebrow": "Digital invitations · made for you",
-      "title": "The invitation arrives <em>sealed</em>. Excitement opens it.",
+      "title": "The invitation that <em>replies</em> for you.",
       "subtitle": "We design your digital invitation, send you the link to share and take care of the RSVPs. All you need to choose is the song for the first dance.",
       "ctaPrimary": "Request a quote",
       "ctaSecondary": "See example invitations",
@@ -877,12 +877,12 @@
           "a": "Yes, with the Exclusive package we handle everything, including the domain for the first year."
         }
       },
-      "ctaTitle": "Shall we seal your invitation?",
+      "ctaTitle": "Shall we create your invitation?",
       "ctaBody": "Tell us what you're planning. We'll reply with a tailored quote, no strings attached."
     },
     "how": {
       "title": "How it works",
-      "intro": "A Lacrado invitation is made by us, for you. No complicated editors or generic templates: we talk to you, design it and hand over an invitation ready to share.",
+      "intro": "A RSVP Studio invitation is made by us, for you. No complicated editors or generic templates: we talk to you, design it and hand over an invitation ready to share.",
       "stepsTitle": "Step by step",
       "steps": {
         "1": {
@@ -990,11 +990,11 @@
       "packageUnsure": "Not sure yet",
       "message": "Message",
       "messagePlaceholder": "E.g. wedding for 120 guests, ceremony in Sintra and reception at the same estate…",
-      "consent": "I agree that Lacrado may use this information to reply to my request.",
+      "consent": "I agree that RSVP Studio may use this information to reply to my request.",
       "privacy": "Privacy policy",
       "submit": "Send request",
       "submitting": "Sending…",
-      "successTitle": "It's sealed.",
+      "successTitle": "Request received.",
       "successBody": "We have your request and will reply soon to the email you gave us.",
       "errors": {
         "invalid": "Please check the highlighted fields.",
@@ -1011,7 +1011,7 @@
       "placeholder": "PLACEHOLDER — provisional legal text, to be reviewed by a lawyer before launch.",
       "termsTitle": "Terms and conditions",
       "terms": [
-        "These terms govern Lacrado services (designing and publishing digital invitations and the host area).",
+        "These terms govern RSVP Studio services (designing and publishing digital invitations and the host area).",
         "Price, package and revision rounds are those of the quote accepted by the client.",
         "The client confirms they may use the texts and images they send us and that they inform guests about how their data is handled.",
         "The invitation stays online for the package period; after that, guest data is anonymised or deleted.",
@@ -1029,13 +1029,13 @@
       "ownerTitle": "New quote request",
       "ownerIntro": "{name} requested a quote on the website.",
       "ownerButton": "See requests in the Studio",
-      "leadSubject": "We have your request · Lacrado",
-      "leadTitle": "It's sealed.",
+      "leadSubject": "We have your request · RSVP Studio",
+      "leadTitle": "Request received.",
       "leadIntro": "Hello {name}, thank you for getting in touch! We have your request and will reply soon.",
-      "footer": "Sent by Lacrado — digital invitations."
+      "footer": "Sent by RSVP Studio — digital invitations."
     },
     "og": {
-      "title": "Bespoke digital invitations",
+      "title": "Digital invitations with RSVP",
       "subtitle": "Weddings, birthdays, christenings and events — with replies neatly organised."
     }
   }

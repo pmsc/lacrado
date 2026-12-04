@@ -65,7 +65,7 @@ export async function buildPdf(opts: {
   })
 
   const doc = (
-    <Document title={opts.title} author="Lacrado" language="pt-PT">
+    <Document title={opts.title} author="RSVP Studio" language="pt-PT">
       <Page size="A4" orientation="landscape" style={s.page}>
         <Text style={s.title}>{opts.title}</Text>
         <Text style={s.subtitle}>
@@ -106,7 +106,7 @@ export async function buildPdf(opts: {
           </View>
         ))}
         <View style={s.footer} fixed>
-          <Text>Lacrado · convites digitais</Text>
+          <Text>RSVP Studio · convites digitais</Text>
           <Text render={({ pageNumber, totalPages }) => `${pageNumber} / ${totalPages}`} />
         </View>
       </Page>

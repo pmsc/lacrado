@@ -11,7 +11,9 @@ export async function SiteFooter() {
         <div className="space-y-3">
           <div className="flex items-center gap-3">
             <Seal size={36} />
-            <span className="font-serif text-2xl font-semibold text-primary">Lacrado</span>
+            <span className="font-serif text-2xl font-semibold whitespace-nowrap text-primary">
+              RSVP Studio
+            </span>
           </div>
           <p className="max-w-sm text-sm text-muted-foreground">{t('footer.tagline')}</p>
         </div>

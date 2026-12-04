@@ -11,7 +11,7 @@ import { isValidSlug } from './reserved-slugs'
  */
 
 export type HostConfig = {
-  /** Domínio raiz dos convites, ex. `lacrado.pt` ou `localhost:3000`. */
+  /** Domínio raiz dos convites, ex. `rsvpstudio.app` ou `localhost:3000`. */
   rootDomain: string
   /** Hosts extra a tratar como principais (ex.: o host de NEXT_PUBLIC_SITE_URL). */
   extraRootHosts?: string[]

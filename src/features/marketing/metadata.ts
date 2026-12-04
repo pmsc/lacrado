@@ -13,7 +13,7 @@ export async function pageMetadata(
   { title, description }: { title?: string; description?: string } = {},
 ): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'meta' })
-  const fullTitle = title ? `${title} · Lacrado` : t('title')
+  const fullTitle = title ? `${title} · RSVP Studio` : t('title')
   const desc = description ?? t('description')
   const image = `${clientEnv.NEXT_PUBLIC_SITE_URL}/api/og/site?lang=${locale}`
   return {

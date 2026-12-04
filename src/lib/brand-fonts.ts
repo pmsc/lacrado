@@ -1,7 +1,7 @@
 import { Cormorant_Garamond, Inter } from 'next/font/google'
 
 /**
- * Fontes da marca Lacrado (direção A): Cormorant Garamond nos títulos, Inter no corpo.
+ * Fontes da marca RSVP Studio (direção A): Cormorant Garamond nos títulos, Inter no corpo.
  * Usadas no marketing, login, Studio e admin. Os convites usam as fontes do tema.
  */
 export const brandSerif = Cormorant_Garamond({

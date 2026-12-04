@@ -89,7 +89,7 @@ test('o owner cria, preenche e publica um Workshop; o cliente convidado vê as i
   await form.getByLabel(/Aceito que os anfitriões/).check()
   await guest.waitForTimeout(3_200)
   await form.getByRole('button', { name: 'Enviar resposta' }).click()
-  await expect(guest.getByText('Está lacrado.')).toBeVisible()
+  await expect(guest.getByText('RSVP enviado.')).toBeVisible()
   await guest.close()
 
   // 8. O cliente entra pelo link e vê a inscrição no admin do convite.

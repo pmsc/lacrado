@@ -12,7 +12,7 @@ export async function GET(request: Request) {
   const title = t('title')
   const subtitle = t('subtitle')
   const [heading, body] = await Promise.all([
-    loadFont('Cormorant Garamond', `LACRADO${title}`),
+    loadFont('Cormorant Garamond', `RSVP STUDIO${title}`),
     loadFont('Inter', subtitle),
   ])
   return new ImageResponse(
@@ -41,7 +41,7 @@ export async function GET(request: Request) {
             fontFamily: heading ? 'Heading' : undefined,
           }}
         >
-          LACRADO
+          RSVP STUDIO
         </div>
         <div
           style={{

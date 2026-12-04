@@ -44,19 +44,19 @@ async function sendAccessEmail(email: string, name: string, link: string, eventT
   if (!emailConfigured()) return false
   const mail = renderEmail({
     lang: 'pt',
-    preheader: 'O seu acesso ao Lacrado',
-    title: 'O seu acesso ao Lacrado',
+    preheader: 'O seu acesso ao RSVP Studio',
+    title: 'O seu acesso ao RSVP Studio',
     paragraphs: [
       `Olá${name ? `, ${name}` : ''}!`,
       eventTitle
         ? `Já pode acompanhar as respostas ao convite "${eventTitle}".`
-        : 'A sua conta no Lacrado está pronta.',
+        : 'A sua conta no RSVP Studio está pronta.',
       'O botão abaixo é válido durante pouco tempo. Depois, entre com o seu email e o código que lhe enviarmos.',
     ],
     button: { href: link, label: 'Entrar' },
-    footer: 'Enviado por Lacrado — convites digitais.',
+    footer: 'Enviado por RSVP Studio — convites digitais.',
   })
-  return (await sendMail({ to: email, subject: 'O seu acesso ao Lacrado', ...mail })) === 'sent'
+  return (await sendMail({ to: email, subject: 'O seu acesso ao RSVP Studio', ...mail })) === 'sent'
 }
 
 const inviteSchema = z.object({

@@ -4,7 +4,7 @@ import Link from 'next/link'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: '404 · Lacrado',
+  title: '404 · RSVP Studio',
   robots: { index: false },
 }
 

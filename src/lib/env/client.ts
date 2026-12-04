@@ -12,7 +12,7 @@ const clientSchema = z.object({
     .trim()
     .transform((v) => v.replace(/\/+$/, ''))
     .pipe(z.url()),
-  /** Domínio raiz dos convites, sem protocolo. Ex.: `lacrado.pt` ou `localhost:3000`. */
+  /** Domínio raiz dos convites, sem protocolo. Ex.: `rsvpstudio.app` ou `localhost:3000`. */
   NEXT_PUBLIC_ROOT_DOMAIN: z
     .string()
     .trim()

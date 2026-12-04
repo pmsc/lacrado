@@ -39,15 +39,15 @@ aceitável porque são superfícies diferentes. O 404 de rotas inexistentes vive
 `src/lib/hosts.ts` (`resolveRequest`) é uma função pura, coberta por testes unitários, que o
 `proxy.ts` usa para decidir o que servir:
 
-| Host / caminho                                    | Resultado                                      |
-| ------------------------------------------------- | ---------------------------------------------- |
-| `lacrado.pt`, `www.`, `*.vercel.app`, `localhost` | site principal (marketing, `/studio`, `/auth`) |
-| … + `/c/<slug>/…`                                 | rewrite para `/sites/<slug>/…`                 |
-| `<slug>.lacrado.pt`, `<slug>.localhost:3000`      | rewrite para `/sites/<slug>/…`                 |
-| subdomínio reservado/inválido/multinível          | 404                                            |
-| `/sites/…` pedido diretamente                     | 404                                            |
-| `/api/*`, `/auth/confirm`, `/auth/signout`        | servidos em qualquer host                      |
-| outro host                                        | domínio personalizado (Fase 6; por agora 404)  |
+| Host / caminho                                        | Resultado                                      |
+| ----------------------------------------------------- | ---------------------------------------------- |
+| `rsvpstudio.app`, `www.`, `*.vercel.app`, `localhost` | site principal (marketing, `/studio`, `/auth`) |
+| … + `/c/<slug>/…`                                     | rewrite para `/sites/<slug>/…`                 |
+| `<slug>.rsvpstudio.app`, `<slug>.localhost:3000`      | rewrite para `/sites/<slug>/…`                 |
+| subdomínio reservado/inválido/multinível              | 404                                            |
+| `/sites/…` pedido diretamente                         | 404                                            |
+| `/api/*`, `/auth/confirm`, `/auth/signout`            | servidos em qualquer host                      |
+| outro host                                            | domínio personalizado (Fase 6; por agora 404)  |
 
 - **Fallback `/c/<slug>`**: os URLs `*.vercel.app` (previews e produção antes de haver
   domínio) não suportam subdomínios wildcard. O fallback por caminho garante que tudo
@@ -198,8 +198,8 @@ Diferenças em relação à proposta da especificação, e porquê:
   dígitos. Os dois formatos foram testados contra o Supabase local.
 - Os pedidos nunca revelam se um email tem conta: a resposta é sempre "se este email tiver
   acesso, recebeu um código".
-- **Cookies por host:** o login no admin de `ana.lacrado.pt` vale para esse host, e o do
-  Studio para `lacrado.pt`. Nada é partilhado entre convites.
+- **Cookies por host:** o login no admin de `ana.rsvpstudio.app` vale para esse host, e o do
+  Studio para `rsvpstudio.app`. Nada é partilhado entre convites.
 - **Duas camadas de verificação:**
   1. o `proxy.ts` renova a sessão e devolve logo `307` → login (sem sessão) ou `403` (sem
      permissão), com o status HTTP certo;
@@ -252,7 +252,7 @@ entre três propostas guardadas em `docs/brand/`. Aplicada ao backoffice (`globa
 
 ### Rotas e cache
 
-- O proxy reescreve `slug.lacrado.pt/<rest>` e `/c/<slug>/<rest>` para
+- O proxy reescreve `slug.rsvpstudio.app/<rest>` e `/c/<slug>/<rest>` para
   `/sites/<slug>/<língua>/<rest>`; sem língua no caminho usa-se `pt` (`/en` para inglês).
   O admin fica em `/sites/<slug>/admin`. A root layout dos convites está em `[slug]/[lang]`,
   para o `<html lang>` corresponder à língua.
@@ -526,3 +526,16 @@ Exclusivo (casamento) e o Premium (aniversário).
 - `runRetention()` procura os convites com `data_retention_until < now()` e `data_purged_at` nulo.
 - Para cada um: apaga os ficheiros da galeria (API do Storage) e chama `purge_event_data`. Respostas ficam sem dados, e convidados, grupos e fotos são apagados.
 - Mantêm-se a presença, o nº de pessoas e as visitas por dia.
+
+## Nova marca: RSVP Studio (antes "Lacrado")
+
+- **Muda tudo o que se vê:**
+  - textos (`messages/*`), logótipo (selo com "R") e wordmark, títulos e metadados;
+  - imagens OG, emails, templates do Supabase Auth, PDF e Excel, `.ics` (UID `@rsvpstudio.app`);
+  - páginas 404/403 do proxy;
+  - nome do tema universal ("Clássico") e conteúdo das demos (migration `…_rebrand_rsvp_studio.sql`).
+- **Não muda, de propósito (identificadores internos, invisíveis para quem usa a app):**
+  - cookies `lacrado_auth_next` e `lacrado_acesso_<slug>`, e o HKDF `'lacrado'`. Mudá-los terminaria sessões e acessos a convites com password;
+  - o header `x-lacrado-base-path`, a chave `lacrado:aberto:*` do localStorage e o `project_id` do Supabase local;
+  - o slug do tema `lacrado-classico`, o repositório, o projeto da Vercel e os emails de teste `@lacrado.test`.
+- `lacrado` continua nos slugs reservados, e entram `rsvp`, `rsvpstudio` e `rsvp-studio`. O teste de sincronização lê a definição mais recente de `reserved_slugs()` nas migrations.

@@ -35,7 +35,7 @@ export async function GET(request: Request, { params }: RouteContext<'/api/og/[s
         }}
       >
         <SealMark color={t.primary} ink="#F2D9B8" size={180} />
-        <div style={{ display: 'flex' }}>Lacrado</div>
+        <div style={{ display: 'flex' }}>RSVP Studio</div>
       </div>,
       { ...size, headers: { 'Cache-Control': 'public, max-age=3600' } },
     )

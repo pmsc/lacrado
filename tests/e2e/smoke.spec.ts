@@ -5,10 +5,10 @@ const PORT = Number(process.env.PORT ?? 3000)
 test.describe('Smoke', () => {
   test('a página inicial renderiza em PT-PT', async ({ page }) => {
     await page.goto('/')
-    await expect(page).toHaveTitle(/Lacrado/)
+    await expect(page).toHaveTitle(/RSVP Studio/)
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-PT')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'O convite chega lacrado. A emoção abre-o.',
+      'O convite que responde por si.',
     )
   })
 
@@ -16,7 +16,7 @@ test.describe('Smoke', () => {
     await page.goto('/en')
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'The invitation arrives sealed. Excitement opens it.',
+      'The invitation that replies for you.',
     )
   })
 

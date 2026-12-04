@@ -3,7 +3,7 @@ import { clientEnv } from '@/lib/env/client'
 import { siteUrl } from './hosts'
 
 /**
- * URL público de um convite. Usa o subdomínio (`slug.lacrado.pt`) só quando o site
+ * URL público de um convite. Usa o subdomínio (`slug.rsvpstudio.app`) só quando o site
  * principal está no domínio raiz; até lá (vercel.app, localhost) usa `/c/<slug>`.
  */
 export function inviteBaseUrl(slug: string) {

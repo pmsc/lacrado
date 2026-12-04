@@ -58,7 +58,7 @@ export function buildIcs(event: CalendarEvent, now = new Date()) {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Lacrado//Convites//PT',
+    'PRODID:-//RSVP Studio//Convites//PT',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',

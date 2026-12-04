@@ -18,7 +18,7 @@ export type Mail = {
 
 export type SendResult = 'sent' | 'skipped' | 'failed'
 
-const DEV_FROM = 'Lacrado <convites@lacrado.test>'
+const DEV_FROM = 'RSVP Studio <convites@lacrado.test>'
 
 export function emailConfigured() {
   const env = serverEnv()

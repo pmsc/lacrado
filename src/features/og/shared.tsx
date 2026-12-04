@@ -47,7 +47,11 @@ export function SealMark({
         strokeOpacity="0.4"
         strokeWidth="4"
       />
-      <path d="M82 60h18v62h28v16H82z" fill={ink} />
+      <path
+        d="M78 58H113C128 58 137 68 137 81C137 92 131 100 121 103L138 144H116L101.5 106H98V144H78ZM98 74V91H112C117 91 120 87.5 120 82.5C120 77.5 117 74 112 74Z"
+        fill={ink}
+        fillRule="evenodd"
+      />
     </svg>
   )
 }

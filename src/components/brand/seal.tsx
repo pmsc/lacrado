@@ -1,5 +1,5 @@
 /**
- * Selo de cera do Lacrado (direção visual A · Lacre — ver docs/brand/).
+ * Selo de cera do RSVP Studio (direção visual A · Lacre — ver docs/brand/).
  * SVG próprio, sem dependências: serve de logótipo, favicon e de selo na abertura
  * animada dos convites (com as cores do tema).
  */
@@ -34,7 +34,7 @@ type SealProps = {
 
 export function Seal({
   size = 48,
-  monogram = 'L',
+  monogram = 'R',
   wax = BRAND.wax,
   ring = BRAND.waxDark,
   ink = BRAND.cream,
@@ -80,12 +80,14 @@ export function Seal({
   )
 }
 
-/** Logótipo horizontal: selo + "Lacrado". */
+/** Logótipo horizontal: selo + "RSVP Studio". */
 export function Wordmark({ size = 36 }: { size?: number }) {
   return (
     <span className="inline-flex items-center gap-3">
       <Seal size={size} />
-      <span className="font-serif text-2xl font-semibold text-primary">Lacrado</span>
+      <span className="font-serif text-2xl font-semibold whitespace-nowrap text-primary">
+        RSVP Studio
+      </span>
     </span>
   )
 }

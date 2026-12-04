@@ -16,7 +16,7 @@ export async function buildXlsx(opts: {
   primary: string
 }) {
   const workbook = new ExcelJS.Workbook()
-  workbook.creator = 'Lacrado'
+  workbook.creator = 'RSVP Studio'
   workbook.created = new Date()
 
   const sheet = workbook.addWorksheet('Respostas', { views: [{ state: 'frozen', ySplit: 1 }] })

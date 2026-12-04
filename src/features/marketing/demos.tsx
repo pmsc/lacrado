@@ -56,7 +56,7 @@ function interleaved() {
   return out
 }
 
-const UNIVERSAL_NAME = { pt: 'Lacrado clássico', en: 'Lacrado classic' }
+const UNIVERSAL_NAME = { pt: 'Clássico', en: 'Classic' }
 
 export async function DemoGrid({ locale, limit }: { locale: string; limit?: number }) {
   const [t, { themeGroups, eventTypes }] = await Promise.all([

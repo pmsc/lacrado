@@ -59,11 +59,11 @@ export async function runDomainJobs() {
         href: `${clientEnv.NEXT_PUBLIC_SITE_URL}/studio/dominios`,
         label: 'Ver domínios no Studio',
       },
-      footer: 'Enviado por Lacrado — tarefa diária dos domínios.',
+      footer: 'Enviado por RSVP Studio — tarefa diária dos domínios.',
     })
     email = await sendMail({
       to: env.OWNER_EMAIL,
-      subject: `Lacrado · ${alerts.length} domínio(s) a tratar`,
+      subject: `RSVP Studio · ${alerts.length} domínio(s) a tratar`,
       ...mail,
     })
   }

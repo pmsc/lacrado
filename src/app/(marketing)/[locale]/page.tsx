@@ -31,7 +31,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Lacrado',
+    name: 'RSVP Studio',
     url: clientEnv.NEXT_PUBLIC_SITE_URL,
     logo: `${clientEnv.NEXT_PUBLIC_SITE_URL}/icon.svg`,
   }

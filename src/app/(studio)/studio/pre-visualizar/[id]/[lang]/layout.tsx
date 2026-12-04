@@ -7,7 +7,7 @@ import { uiLocale } from '@/features/invite/context'
 import '@/styles/invite.css'
 
 export const metadata: Metadata = {
-  title: 'Pré-visualização · Studio Lacrado',
+  title: 'Pré-visualização · RSVP Studio',
   robots: { index: false, follow: false },
 }
 

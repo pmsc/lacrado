@@ -19,7 +19,7 @@ export async function StudioNav() {
   return (
     <header className="border-b bg-card">
       <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link href="/studio" aria-label="Studio Lacrado">
+        <Link href="/studio" aria-label="RSVP Studio — painel">
           <Wordmark size={32} />
         </Link>
         <nav aria-label="Studio" className="flex flex-wrap items-center gap-1 text-sm">

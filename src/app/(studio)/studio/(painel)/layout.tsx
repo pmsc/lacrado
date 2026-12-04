@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 import { AppDocument } from '@/components/app-document'
 
 export const metadata: Metadata = {
-  title: { default: 'Studio · Lacrado', template: '%s · Studio Lacrado' },
+  title: { default: 'Painel · RSVP Studio', template: '%s · RSVP Studio' },
   robots: { index: false, follow: false },
 }
 

@@ -9,7 +9,7 @@ export function calendarEventFor(ctx: BlockContext): CalendarEvent | null {
   if (!event.starts_at) return null
   const place = mainLocation(ctx)
   return {
-    uid: `${event.id}@lacrado.pt`,
+    uid: `${event.id}@rsvpstudio.app`,
     title: eventHeadline(ctx),
     start: new Date(event.starts_at),
     end: event.ends_at ? new Date(event.ends_at) : undefined,

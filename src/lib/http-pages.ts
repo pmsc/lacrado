@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 /** Página HTML mínima devolvida diretamente pelo proxy (404, 403), bilingue. */
 export function htmlPage(status: number, title: string, body: string, links: string = '') {
   return new NextResponse(
-    `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title} · Lacrado</title></head><body style="font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#222"><main style="text-align:center;padding:2rem;max-width:32rem"><h1 style="font-weight:500">${title}</h1><p>${body}</p>${links}</main></body></html>`,
+    `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title} · RSVP Studio</title></head><body style="font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#222"><main style="text-align:center;padding:2rem;max-width:32rem"><h1 style="font-weight:500">${title}</h1><p>${body}</p>${links}</main></body></html>`,
     {
       status,
       headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store' },

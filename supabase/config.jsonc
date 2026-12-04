@@ -286,11 +286,11 @@
       // Templates em PT-PT (versionados; em produção colam-se no painel do Supabase).
       "template": {
         "magic_link": {
-          "subject": "O seu acesso ao Lacrado",
+          "subject": "O seu acesso ao RSVP Studio",
           "content_path": "./supabase/templates/magic_link.html"
         },
         "invite": {
-          "subject": "Foi convidado para o Lacrado",
+          "subject": "Foi convidado para o RSVP Studio",
           "content_path": "./supabase/templates/invite.html"
         }
       },

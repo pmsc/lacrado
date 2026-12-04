@@ -4,7 +4,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { AppDocument } from '@/components/app-document'
 
 export const metadata: Metadata = {
-  title: 'Entrar · Lacrado',
+  title: 'Entrar · RSVP Studio',
   robots: { index: false, follow: false },
 }
 

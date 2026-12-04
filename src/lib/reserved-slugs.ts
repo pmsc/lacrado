@@ -36,6 +36,9 @@ export const RESERVED_SLUGS = [
   'convites',
   'c',
   'sites',
+  'rsvp',
+  'rsvpstudio',
+  'rsvp-studio',
 ] as const
 
 const reserved = new Set<string>(RESERVED_SLUGS)

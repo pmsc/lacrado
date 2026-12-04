@@ -1,3 +1,5 @@
+> **Nota (2026-12-04):** a marca mudou de "Lacrado" para **RSVP Studio** (domínio de referência `rsvpstudio.app`). Esta é a especificação original e fica como estava.
+
 # Lacrado — Plataforma de convites digitais
 
 ## Contexto

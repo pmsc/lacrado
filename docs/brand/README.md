@@ -23,3 +23,7 @@ temas e o selo do convite.
 - tema `lacrado-classico` dos convites e abertura "quebrar o selo".
 
 O site de marketing completo (Fase 5) parte desta direção.
+
+> **Nota (2026-12-04):** a marca passou a chamar-se **RSVP Studio**. As 3 direções foram
+> exploradas com o nome antigo ("Lacrado"). Na app mantém-se a direção A (papel, vinho, selo de
+> cera), com o monograma "R".

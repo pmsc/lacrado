@@ -1,4 +1,4 @@
-# Lacrado — o que falta fazer
+# RSVP Studio — o que falta fazer
 
 Lista viva de tudo o que ficou por fazer ou por decidir. Marca com `[x]` o que estiver feito e
 acrescenta tarefas novas onde fizer sentido (ou na secção **Ideias e tarefas para depois**, no fim).
@@ -10,27 +10,40 @@ prevista · 🔧 melhoria técnica · 💶 custo.
 
 ## 🔴 Antes de ter clientes reais
 
+### Nova marca: RSVP Studio (antes "Lacrado")
+
+- [ ] **Validar a marca:** "RSVP Studio" é muito descritivo, por isso o registo pode ser
+      recusado ou fraco. Pesquisar no INPI e no EUIPO (classes 35, 41, 42) antes de investir em
+      logótipo e domínio.
+- [ ] (Opcional) Renomear o repositório GitHub (`pmsc/lacrado`) e o projeto da Vercel
+      (`lacrado-dusky.vercel.app`). Depois, atualizar os Redirect URLs do Supabase e o
+      `db-deploy.yml`.
+- [ ] Rever os textos novos (tom "RSVP"): página inicial, confirmação ("RSVP enviado."), emails.
+- [ ] Logótipo definitivo: hoje é o selo de cera com um "R" (provisório, feito em código).
+
 ### Domínio
 
-- [ ] **Comprar `lacrado.pt`** 💶 (num registrar `.pt`, ex.: PTisp, Amen, Dominios.pt).
-- [ ] **Vercel → Settings → Domains:** adicionar `lacrado.pt`, `www.lacrado.pt` e o wildcard
-      `*.lacrado.pt` (os convites ficam em `slug.lacrado.pt`). O wildcard exige os nameservers da
+- [ ] **Comprar `rsvpstudio.app`** 💶 — pode ser na própria Vercel (Domains → Buy) ou noutro
+      registrar. Em 2026-12-04 não aparecia registado (RDAP); `rsvpstudio.com` e `rsvp.studio`
+      já têm dono. Os `.app` só funcionam com HTTPS (a Vercel trata disso).
+- [ ] **Vercel → Settings → Domains:** adicionar `rsvpstudio.app`, `www.rsvpstudio.app` e o wildcard
+      `*.rsvpstudio.app` (os convites ficam em `slug.rsvpstudio.app`). O wildcard exige os nameservers da
       Vercel no domínio (a Vercel mostra as instruções).
-- [ ] **Vercel → Environment Variables (Production):** `NEXT_PUBLIC_SITE_URL=https://lacrado.pt` e
-      `NEXT_PUBLIC_ROOT_DOMAIN=lacrado.pt`; fazer redeploy.
-- [ ] **Supabase → Authentication → URL Configuration:** _Site URL_ `https://lacrado.pt` e, em
-      _Redirect URLs_, juntar `https://lacrado.pt/**` e `https://*.lacrado.pt/**`
+- [ ] **Vercel → Environment Variables (Production):** `NEXT_PUBLIC_SITE_URL=https://rsvpstudio.app` e
+      `NEXT_PUBLIC_ROOT_DOMAIN=rsvpstudio.app`; fazer redeploy.
+- [ ] **Supabase → Authentication → URL Configuration:** _Site URL_ `https://rsvpstudio.app` e, em
+      _Redirect URLs_, juntar `https://rsvpstudio.app/**` e `https://*.rsvpstudio.app/**`
       ([abrir](https://supabase.com/dashboard/project/jwmxwiihajrhbujeilgi/auth/url-configuration)).
 - [ ] Verificar no log do workflow "Deploy da BD" (passo "Configuração do Auth") que os URLs
       novos aparecem sem avisos.
 
 ### Emails (Resend — plano gratuito: 3 000 emails/mês, 100/dia)
 
-- [ ] Criar conta em [resend.com](https://resend.com) e adicionar o domínio `lacrado.pt`.
+- [ ] Criar conta em [resend.com](https://resend.com) e adicionar o domínio `rsvpstudio.app`.
 - [ ] Criar os registos DNS que o Resend indica (SPF, DKIM e, recomendado, DMARC) e esperar
       pela verificação.
 - [ ] Criar uma API key (permissão _Sending access_).
-- [ ] **Vercel:** `RESEND_API_KEY` e `EMAIL_FROM` (ex.: `Lacrado <convites@lacrado.pt>`). A partir
+- [ ] **Vercel:** `RESEND_API_KEY` e `EMAIL_FROM` (ex.: `RSVP Studio <convites@rsvpstudio.app>`). A partir
       daí saem os emails da app: confirmação ao convidado, aviso ao anfitrião e resumo diário.
 - [ ] Enviar uma resposta de teste num convite e confirmar que os dois emails chegam (e não vão
       para o spam).
@@ -42,25 +55,25 @@ prevista · 🔧 melhoria técnica · 💶 custo.
 
 - [ ] **Supabase → Authentication → Emails → SMTP Settings:** ativar _Custom SMTP_ com o Resend
       (host `smtp.resend.com`, porta `465`, utilizador `resend`, password = API key do Resend,
-      remetente `convites@lacrado.pt`).
+      remetente `convites@rsvpstudio.app`).
 - [ ] Subir o limite em **Authentication → Rate Limits** (emails por hora) para um valor razoável.
 - [ ] Colar os templates em PT-PT (Authentication → Emails → Templates):
-  - [ ] _Magic Link_ ← `supabase/templates/magic_link.html` (assunto: "O seu acesso ao Lacrado")
-  - [ ] _Invite user_ ← `supabase/templates/invite.html` (assunto: "Foi convidado para o Lacrado")
+  - [ ] _Magic Link_ ← `supabase/templates/magic_link.html` (assunto: "O seu acesso ao RSVP Studio")
+  - [ ] _Invite user_ ← `supabase/templates/invite.html` (assunto: "Foi convidado para o RSVP Studio")
 - [ ] Testar o login de um cliente (não-membro da equipa) com o código de 6 dígitos.
 
 ### Textos legais e preços
 
 - [ ] **Política de privacidade definitiva** — hoje é um texto PLACEHOLDER em `/privacidade`
       (mensagens `privacy` em `messages/pt.json` e `messages/en.json`). Rever com um jurista:
-      responsáveis (anfitriões) vs. subcontratante (Lacrado), bases legais, prazos, direitos,
+      responsáveis (anfitriões) vs. subcontratante (RSVP Studio), bases legais, prazos, direitos,
       contacto do responsável e da CNPD.
 - [ ] **Termos e condições** do serviço (para os clientes) — hoje é um texto PLACEHOLDER em
       `/termos` (mensagens `site.legal.terms`).
 - [ ] **Política de cookies** — PLACEHOLDER em `/cookies` (`site.legal.cookies`). Hoje só há
       cookies técnicos (sessão, língua, acesso a convites com password); confirmar antes de
       ativar analytics.
-- [ ] Confirmar o texto do consentimento do pedido de proposta ("Aceito que a Lacrado use
+- [ ] Confirmar o texto do consentimento do pedido de proposta ("Aceito que o RSVP Studio use
       estes dados…").
 - [ ] **Preços reais dos pacotes** — hoje `PLACEHOLDER` na tabela `packages` (`price_cents`,
       `price_label`). Mudam-se numa migration nova ou no Studio (Fase 4). Definir também o preço
@@ -73,15 +86,15 @@ prevista · 🔧 melhoria técnica · 💶 custo.
       Vercel, Resend e (se usado) Cloudflare.
 - [ ] Escolher a região dos dados (o projeto Supabase está numa região da UE? confirmar).
 - [ ] Registo das atividades de tratamento (documento interno).
-- [ ] Decidir o contacto para pedidos dos titulares (email `privacidade@lacrado.pt`?).
+- [ ] Decidir o contacto para pedidos dos titulares (email `privacidade@rsvpstudio.app`?).
 
 ---
 
 ## 🟡 Configuração opcional / recomendada
 
 - [ ] **Cloudflare Turnstile** (anti-spam do RSVP, gratuito): Cloudflare → Turnstile → _Add
-      widget_ com os hostnames `lacrado-dusky.vercel.app` (e depois `lacrado.pt`,
-      `*.lacrado.pt`), modo _Managed_. Na Vercel: `TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY`.
+      widget_ com os hostnames `lacrado-dusky.vercel.app` (e depois `rsvpstudio.app`,
+      `*.rsvpstudio.app`), modo _Managed_. Na Vercel: `TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY`.
       Sem elas o RSVP já tem campo-armadilha, tempo mínimo e limite por IP.
 - [ ] **Tarefas diárias:** `CRON_SECRET` na Vercel (`openssl rand -base64 32`). Uma só tarefa
       em `vercel.json` (`/api/cron/daily`, 08:00 UTC) corre: resumo aos anfitriões, domínios
@@ -151,8 +164,8 @@ prevista · 🔧 melhoria técnica · 💶 custo.
   5. Esperar a propagação, carregar em **Verificar agora** → **Ativo**.
   6. Abrir `https://<domínio>`: o convite abre com cadeado (SSL da Vercel). Testar também
      `www` → apex, se for um domínio principal.
-- [ ] Domínios `.pt` são comprados fora da Vercel (ex.: PTisp, Amen); outras extensões podem
-      ser compradas na própria Vercel. Registar sempre a compra no Studio para os alertas.
+- [ ] Domínios `.pt` dos clientes são comprados fora da Vercel (ex.: PTisp, Amen); outras
+      extensões podem ser compradas na própria Vercel. Registar sempre a compra no Studio.
 
 ### Fase 7 — Extras (em revisão)
 

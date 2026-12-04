@@ -1,4 +1,4 @@
-# Lacrado
+# RSVP Studio
 
 Plataforma de convites digitais (one-page sites partilháveis por URL), no modelo
 _done-for-you_: o dono da plataforma cria os convites num backoffice privado (Studio) e
@@ -97,7 +97,7 @@ mensagem clara. **Nunca** fazer commit de valores reais (`.env*` está no `.giti
 | Variável                                                  | Obrigatória | Onde se obtém / notas                                                                                                  |
 | --------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`                                    | sim         | URL público do site, sem barra final                                                                                   |
-| `NEXT_PUBLIC_ROOT_DOMAIN`                                 | sim         | Domínio dos convites, só o host (`lacrado.pt`; em dev `localhost:3000`)                                                |
+| `NEXT_PUBLIC_ROOT_DOMAIN`                                 | sim         | Domínio dos convites, só o host (`rsvpstudio.app`; em dev `localhost:3000`)                                            |
 | `NEXT_PUBLIC_SUPABASE_URL`                                | sim         | Supabase → Project Settings → API                                                                                      |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY`                           | sim         | Supabase → API Keys → _Publishable key_ (ou a _anon key_ em projetos antigos)                                          |
 | `SUPABASE_SERVICE_ROLE_KEY`                               | sim         | Supabase → API Keys → _Secret key_ (ou _service_role_). **Só servidor**                                                |
@@ -209,15 +209,15 @@ visitante, quando houver emails ligados. Os pedidos aparecem no Studio em **Pedi
 
 Com a app a correr (`pnpm dev` ou `pnpm build && pnpm start`) e o Supabase local:
 
-| Endereço                                             | O que é                                                    |
-| ---------------------------------------------------- | ---------------------------------------------------------- |
-| `/c/demo-casamento`                                  | Casamento, tema Lacrado clássico (quebrar o selo), PT + EN |
-| `/c/demo-casamento-romantico` · `-minimal` · `-boho` | O mesmo casamento nos 3 temas de Casamento                 |
-| `/c/demo-aniversario` · `-noturno` · `-pastel`       | Aniversário nos 3 temas de Aniversário                     |
-| `/c/demo-casamento/en`                               | Versão em inglês (seletor de língua no canto)              |
-| `demo-casamento.localhost:3000`                      | O mesmo convite por subdomínio (como `slug.lacrado.pt`)    |
-| `/c/jantar-secreto`                                  | Convite com password (`segredo`) — só no seed local        |
-| `/api/ics/<slug>?lang=pt` · `/api/og/<slug>`         | Ficheiro de calendário · imagem de partilha                |
+| Endereço                                             | O que é                                                     |
+| ---------------------------------------------------- | ----------------------------------------------------------- |
+| `/c/demo-casamento`                                  | Casamento, tema Clássico (quebrar o selo), PT + EN          |
+| `/c/demo-casamento-romantico` · `-minimal` · `-boho` | O mesmo casamento nos 3 temas de Casamento                  |
+| `/c/demo-aniversario` · `-noturno` · `-pastel`       | Aniversário nos 3 temas de Aniversário                      |
+| `/c/demo-casamento/en`                               | Versão em inglês (seletor de língua no canto)               |
+| `demo-casamento.localhost:3000`                      | O mesmo convite por subdomínio (como `slug.rsvpstudio.app`) |
+| `/c/jantar-secreto`                                  | Convite com password (`segredo`) — só no seed local         |
+| `/api/ics/<slug>?lang=pt` · `/api/og/<slug>`         | Ficheiro de calendário · imagem de partilha                 |
 
 Os 7 convites `demo-*` vêm de uma migration de dados, por isso existem também em produção
 (`https://lacrado-dusky.vercel.app/c/demo-casamento`). Todo o conteúdo é fictício.
@@ -257,11 +257,11 @@ Para experimentar localmente (seed): responder em `/c/rsvp-teste` e entrar em
 ### Ativar em produção (quando houver domínio)
 
 1. **Emails (Resend, plano gratuito):** criar conta em resend.com, adicionar o domínio
-   (`lacrado.pt`) e os registos DNS que o Resend indica; criar uma API key.
-   Na Vercel: `RESEND_API_KEY` e `EMAIL_FROM` (ex.: `Lacrado <convites@lacrado.pt>`).
+   (`rsvpstudio.app`) e os registos DNS que o Resend indica; criar uma API key.
+   Na Vercel: `RESEND_API_KEY` e `EMAIL_FROM` (ex.: `RSVP Studio <convites@rsvpstudio.app>`).
    Até lá, o RSVP funciona e as respostas ficam guardadas; só não sai email.
 2. **Turnstile (opcional, gratuito):** Cloudflare → Turnstile → Add widget, com os hostnames
-   `lacrado-dusky.vercel.app` (e mais tarde `lacrado.pt` e `*.lacrado.pt`); modo _Managed_.
+   `lacrado-dusky.vercel.app` (e mais tarde `rsvpstudio.app` e `*.rsvpstudio.app`); modo _Managed_.
    Na Vercel: `TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY`.
 3. **Tarefa diária** (`/api/cron/daily`: resumo aos anfitriões, domínios, lembretes e retenção RGPD): na Vercel, `CRON_SECRET` (gerar com `openssl rand -base64 32`).
    A tarefa agendada está em `vercel.json` (todos os dias às 08:00 UTC).
@@ -306,10 +306,10 @@ No painel do Supabase do projeto. Os links abrem diretamente a página certa do 
    (os clientes são convidados; ninguém se regista sozinho). Manter o provider Email ligado.
 2. **Authentication → URL Configuration**
    ([abrir](https://supabase.com/dashboard/project/jwmxwiihajrhbujeilgi/auth/url-configuration)):
-   - _Site URL_: `https://lacrado-dusky.vercel.app` (mais tarde `https://lacrado.pt`);
+   - _Site URL_: `https://lacrado-dusky.vercel.app` (mais tarde `https://rsvpstudio.app`);
    - _Redirect URLs_: `https://lacrado-dusky.vercel.app/**`, `https://*-after26.vercel.app/**`
-     (previews) e `http://localhost:3000/**`. Quando houver domínio: `https://lacrado.pt/**` e
-     `https://*.lacrado.pt/**`.
+     (previews) e `http://localhost:3000/**`. Quando houver domínio: `https://rsvpstudio.app/**` e
+     `https://*.rsvpstudio.app/**`.
 
    O passo "Configuração do Auth (produção)" do `db-deploy.yml` mostra no log estes valores
    e avisa se faltar algum.
@@ -328,7 +328,7 @@ Antes do primeiro cliente real (Fase 3, junto com os emails de RSVP) é **obriga
 SMTP próprio, porque sem ele o Supabase recusa enviar emails para os clientes. Plano previsto,
 sem mensalidade:
 
-1. comprar o domínio `lacrado.pt` (o Resend só envia a partir de um domínio verificado);
+1. comprar o domínio `rsvpstudio.app` (o Resend só envia a partir de um domínio verificado);
 2. conta no **Resend** (plano gratuito) e verificar o domínio (registos DNS);
 3. **Authentication → Emails → SMTP Settings**
    ([abrir](https://supabase.com/dashboard/project/jwmxwiihajrhbujeilgi/auth/smtp)): ligar o SMTP
@@ -336,8 +336,8 @@ sem mensalidade:
 4. **Authentication → Emails → Templates**
    ([abrir](https://supabase.com/dashboard/project/jwmxwiihajrhbujeilgi/auth/templates)): colar os
    templates PT-PT (_Magic Link_ ← `supabase/templates/magic_link.html`, assunto
-   `O seu acesso ao Lacrado`; _Invite user_ ← `supabase/templates/invite.html`, assunto
-   `Foi convidado para o Lacrado`). A partir daí o email traz também o código de 6 dígitos;
+   `O seu acesso ao RSVP Studio`; _Invite user_ ← `supabase/templates/invite.html`, assunto
+   `Foi convidado para o RSVP Studio`). A partir daí o email traz também o código de 6 dígitos;
 5. **Authentication → Rate Limits**: subir o limite de emails por hora.
 
 Depois do primeiro deploy da BD (merge para a `main`):
@@ -363,18 +363,18 @@ Previews automáticos por PR e produção a partir da branch `main`.
    O framework (Next.js) e o pnpm são detetados automaticamente.
 2. Em **Settings → Environment Variables**, definir para _Production_ e _Preview_:
    - `NEXT_PUBLIC_SITE_URL` — por agora o URL que a Vercel atribui (ex.: `https://lacrado.vercel.app`)
-   - `NEXT_PUBLIC_ROOT_DOMAIN` — `lacrado.pt`
+   - `NEXT_PUBLIC_ROOT_DOMAIN` — `rsvpstudio.app`
    - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
      — do teu projeto Supabase
 3. Em **Settings → Git**, confirmar que a _Production Branch_ é `main`.
 4. Fazer merge do PR para `main` → a Vercel publica em produção. A página inicial deve
    mostrar **Supabase: ligado**, e `/api/health` deve devolver `{"app":"ok","supabase":"ok"}`.
 
-Enquanto o domínio `lacrado.pt` não estiver comprado, os convites abrem em
+Enquanto o domínio `rsvpstudio.app` não estiver comprado, os convites abrem em
 `https://<projeto>.vercel.app/c/<slug>` (os URLs `*.vercel.app` não suportam subdomínios).
 Quando o domínio existir: adicioná-lo ao projeto na Vercel com os nameservers da Vercel,
-juntar o domínio wildcard `*.lacrado.pt`, e atualizar `NEXT_PUBLIC_SITE_URL` para
-`https://lacrado.pt`.
+juntar o domínio wildcard `*.rsvpstudio.app`, e atualizar `NEXT_PUBLIC_SITE_URL` para
+`https://rsvpstudio.app`.
 
 > Há um único projeto Supabase (produção). Os previews da Vercel usam essa base de dados —
 > ver "Ambientes" em `docs/ARCHITECTURE.md`.

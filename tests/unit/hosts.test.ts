@@ -3,44 +3,46 @@ import { describe, expect, it } from 'vitest'
 import { resolveRequest, siteUrl } from '@/lib/hosts'
 import { isValidSlug } from '@/lib/reserved-slugs'
 
-const prod = { rootDomain: 'lacrado.pt' }
+const prod = { rootDomain: 'rsvpstudio.app' }
 const dev = { rootDomain: 'localhost:3000' }
 
 describe('resolveRequest — produção', () => {
   it('domínio raiz e www servem o site principal', () => {
-    expect(resolveRequest('lacrado.pt', '/', prod)).toEqual({ type: 'root' })
-    expect(resolveRequest('www.lacrado.pt', '/en', prod)).toEqual({ type: 'root' })
-    expect(resolveRequest('LACRADO.PT.', '/studio', prod)).toEqual({ type: 'root' })
+    expect(resolveRequest('rsvpstudio.app', '/', prod)).toEqual({ type: 'root' })
+    expect(resolveRequest('www.rsvpstudio.app', '/en', prod)).toEqual({ type: 'root' })
+    expect(resolveRequest('RSVPSTUDIO.APP.', '/studio', prod)).toEqual({ type: 'root' })
   })
 
   it('subdomínio reescreve para o convite', () => {
-    expect(resolveRequest('teresa-e-paulo.lacrado.pt', '/', prod)).toEqual({
+    expect(resolveRequest('teresa-e-paulo.rsvpstudio.app', '/', prod)).toEqual({
       type: 'site',
       slug: 'teresa-e-paulo',
       pathname: '/sites/teresa-e-paulo/pt',
       basePath: '',
     })
-    expect(resolveRequest('teresa-e-paulo.lacrado.pt', '/admin/login', prod)).toMatchObject({
+    expect(resolveRequest('teresa-e-paulo.rsvpstudio.app', '/admin/login', prod)).toMatchObject({
       type: 'site',
       pathname: '/sites/teresa-e-paulo/admin/login',
     })
   })
 
   it('subdomínios reservados, inválidos ou multinível dão 404', () => {
-    expect(resolveRequest('studio.lacrado.pt', '/', prod)).toEqual({ type: 'not-found' })
-    expect(resolveRequest('api.lacrado.pt', '/', prod)).toEqual({ type: 'not-found' })
-    expect(resolveRequest('-mau.lacrado.pt', '/', prod)).toEqual({ type: 'not-found' })
-    expect(resolveRequest('a.b.lacrado.pt', '/', prod)).toEqual({ type: 'not-found' })
+    expect(resolveRequest('studio.rsvpstudio.app', '/', prod)).toEqual({ type: 'not-found' })
+    expect(resolveRequest('api.rsvpstudio.app', '/', prod)).toEqual({ type: 'not-found' })
+    expect(resolveRequest('-mau.rsvpstudio.app', '/', prod)).toEqual({ type: 'not-found' })
+    expect(resolveRequest('a.b.rsvpstudio.app', '/', prod)).toEqual({ type: 'not-found' })
   })
 
   it('callback de auth e API passam em qualquer host', () => {
-    expect(resolveRequest('ana.lacrado.pt', '/auth/confirm', prod)).toEqual({ type: 'root' })
-    expect(resolveRequest('ana.lacrado.pt', '/api/health', prod)).toEqual({ type: 'root' })
+    expect(resolveRequest('ana.rsvpstudio.app', '/auth/confirm', prod)).toEqual({ type: 'root' })
+    expect(resolveRequest('ana.rsvpstudio.app', '/api/health', prod)).toEqual({ type: 'root' })
   })
 
   it('/sites é interno e nunca é acessível diretamente', () => {
-    expect(resolveRequest('lacrado.pt', '/sites/ana', prod)).toEqual({ type: 'not-found' })
-    expect(resolveRequest('ana.lacrado.pt', '/sites/outro', prod)).toEqual({ type: 'not-found' })
+    expect(resolveRequest('rsvpstudio.app', '/sites/ana', prod)).toEqual({ type: 'not-found' })
+    expect(resolveRequest('ana.rsvpstudio.app', '/sites/outro', prod)).toEqual({
+      type: 'not-found',
+    })
   })
 
   it('outros hosts são tratados como domínio personalizado', () => {
@@ -54,7 +56,7 @@ describe('resolveRequest — produção', () => {
 describe('resolveRequest — língua do convite no caminho', () => {
   it('sem língua = pt; /en e ficheiros do convite mantêm-se', () => {
     const at = (path: string) =>
-      (resolveRequest('ana.lacrado.pt', path, prod) as { pathname: string }).pathname
+      (resolveRequest('ana.rsvpstudio.app', path, prod) as { pathname: string }).pathname
     expect(at('/')).toBe('/sites/ana/pt')
     expect(at('/en')).toBe('/sites/ana/en')
     expect(at('/en/')).toBe('/sites/ana/en')
@@ -79,14 +81,14 @@ describe('resolveRequest — fallback por caminho (/c/<slug>)', () => {
       pathname: '/sites/ana-e-rui/pt',
       basePath: '/c/ana-e-rui',
     })
-    expect(resolveRequest('lacrado.pt', '/c/ana-e-rui/admin', prod)).toMatchObject({
+    expect(resolveRequest('rsvpstudio.app', '/c/ana-e-rui/admin', prod)).toMatchObject({
       pathname: '/sites/ana-e-rui/admin',
     })
   })
 
   it('slug inválido ou em falta dá 404', () => {
-    expect(resolveRequest('lacrado.pt', '/c', prod)).toEqual({ type: 'not-found' })
-    expect(resolveRequest('lacrado.pt', '/c/studio', prod)).toEqual({ type: 'not-found' })
+    expect(resolveRequest('rsvpstudio.app', '/c', prod)).toEqual({ type: 'not-found' })
+    expect(resolveRequest('rsvpstudio.app', '/c/studio', prod)).toEqual({ type: 'not-found' })
   })
 
   it('hosts extra (SITE_URL) contam como principais', () => {
@@ -129,14 +131,14 @@ describe('siteUrl', () => {
   it('usa subdomínio quando há domínio, senão o caminho', () => {
     expect(
       siteUrl('ana', {
-        rootDomain: 'lacrado.pt',
-        siteUrl: 'https://lacrado.pt',
+        rootDomain: 'rsvpstudio.app',
+        siteUrl: 'https://rsvpstudio.app',
         useSubdomain: true,
       }),
-    ).toBe('https://ana.lacrado.pt')
+    ).toBe('https://ana.rsvpstudio.app')
     expect(
       siteUrl('ana', {
-        rootDomain: 'lacrado.pt',
+        rootDomain: 'rsvpstudio.app',
         siteUrl: 'https://lacrado.vercel.app/',
         useSubdomain: false,
       }),

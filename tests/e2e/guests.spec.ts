@@ -64,7 +64,7 @@ test('o convidado abre o link pessoal e responde', async ({ page }) => {
   await expect(page.getByRole('alert').filter({ hasText: 'superior ao previsto' })).toBeVisible()
   await form.getByLabel(/Número de pessoas/).fill('2')
   await form.getByRole('button', { name: 'Enviar resposta' }).click()
-  await expect(page.getByText('Está lacrado.')).toBeVisible()
+  await expect(page.getByText('RSVP enviado.')).toBeVisible()
 
   // Ao voltar pelo mesmo link: já respondeu.
   await page.goto(anaLink)

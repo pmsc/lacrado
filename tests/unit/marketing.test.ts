@@ -14,15 +14,15 @@ describe('localizedPath', () => {
 
 describe('robotsTxt', () => {
   it('no host principal indexa o site, sem Studio/API/convites, e aponta o sitemap', () => {
-    const txt = robotsTxt(true, 'https://lacrado.pt/')
+    const txt = robotsTxt(true, 'https://rsvpstudio.app/')
     expect(txt).toContain('Allow: /\n')
     for (const p of ['/studio', '/auth', '/api', '/c/', '/sites'])
       expect(txt).toContain(`Disallow: ${p}\n`)
     expect(txt).toContain('Allow: /api/og/')
-    expect(txt).toContain('Sitemap: https://lacrado.pt/sitemap.xml')
+    expect(txt).toContain('Sitemap: https://rsvpstudio.app/sitemap.xml')
   })
   it('nos convites (outros hosts) não deixa indexar nada além das imagens OG', () => {
-    expect(robotsTxt(false, 'https://lacrado.pt')).toBe(
+    expect(robotsTxt(false, 'https://rsvpstudio.app')).toBe(
       'User-agent: *\nAllow: /api/og/\nDisallow: /\n',
     )
   })
@@ -30,13 +30,15 @@ describe('robotsTxt', () => {
 
 describe('sitemapEntries', () => {
   it('cada página em PT e EN com hreflang', () => {
-    const entries = sitemapEntries('https://lacrado.pt')
+    const entries = sitemapEntries('https://rsvpstudio.app')
     expect(entries).toHaveLength(MARKETING_PAGES.length * 2)
     expect(entries[0]).toMatchObject({
-      url: 'https://lacrado.pt',
-      alternates: { languages: { 'pt-PT': 'https://lacrado.pt', en: 'https://lacrado.pt/en' } },
+      url: 'https://rsvpstudio.app',
+      alternates: {
+        languages: { 'pt-PT': 'https://rsvpstudio.app', en: 'https://rsvpstudio.app/en' },
+      },
     })
-    expect(entries.map((e) => e.url)).toContain('https://lacrado.pt/en/contacto')
+    expect(entries.map((e) => e.url)).toContain('https://rsvpstudio.app/en/contacto')
   })
 })
 

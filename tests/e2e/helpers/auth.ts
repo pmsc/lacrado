@@ -9,7 +9,7 @@ export const hasSupabase = process.env.E2E_SUPABASE === '1'
 type MailpitMessage = { ID: string; Created: string; Subject: string; To: { Address: string }[] }
 
 /** Assunto do email de login (supabase/config.jsonc); a caixa também recebe os emails da app. */
-const LOGIN_SUBJECT = 'O seu acesso ao Lacrado'
+const LOGIN_SUBJECT = 'O seu acesso ao RSVP Studio'
 
 /** Espera pelo email de login mais recente para `email`, enviado depois de `since`. */
 export async function waitForLoginEmail(email: string, since: Date) {

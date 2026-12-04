@@ -19,16 +19,22 @@ describe('normalizeDomain / checkDomain', () => {
     expect(normalizeDomain('exemplo.pt.')).toBe('exemplo.pt')
   })
   it('aceita domínios válidos e recusa os da plataforma', () => {
-    expect(checkDomain('TeresaEPaulo.pt', 'lacrado.pt')).toEqual({
+    expect(checkDomain('TeresaEPaulo.pt', 'rsvpstudio.app')).toEqual({
       ok: true,
       domain: 'teresaepaulo.pt',
     })
-    expect(checkDomain('convite.ana.com.pt', 'lacrado.pt').ok).toBe(true)
-    expect(checkDomain('sem-ponto', 'lacrado.pt')).toEqual({ ok: false, error: 'invalid' })
-    expect(checkDomain('-mau.pt', 'lacrado.pt')).toEqual({ ok: false, error: 'invalid' })
-    expect(checkDomain('ana.lacrado.pt', 'lacrado.pt')).toEqual({ ok: false, error: 'reserved' })
-    expect(checkDomain('lacrado.pt', 'lacrado.pt')).toEqual({ ok: false, error: 'reserved' })
-    expect(checkDomain('x.vercel.app', 'lacrado.pt')).toEqual({ ok: false, error: 'reserved' })
+    expect(checkDomain('convite.ana.com.pt', 'rsvpstudio.app').ok).toBe(true)
+    expect(checkDomain('sem-ponto', 'rsvpstudio.app')).toEqual({ ok: false, error: 'invalid' })
+    expect(checkDomain('-mau.pt', 'rsvpstudio.app')).toEqual({ ok: false, error: 'invalid' })
+    expect(checkDomain('ana.rsvpstudio.app', 'rsvpstudio.app')).toEqual({
+      ok: false,
+      error: 'reserved',
+    })
+    expect(checkDomain('rsvpstudio.app', 'rsvpstudio.app')).toEqual({
+      ok: false,
+      error: 'reserved',
+    })
+    expect(checkDomain('x.vercel.app', 'rsvpstudio.app')).toEqual({ ok: false, error: 'reserved' })
   })
   it('apexOf conhece sufixos de dois níveis', () => {
     expect(apexOf('convite.ana.pt')).toBe('ana.pt')
@@ -187,7 +193,7 @@ describe('createCustomDomainResolver', () => {
 })
 
 describe('resolveRequest (domínios personalizados)', () => {
-  const config = { rootDomain: 'lacrado.pt' }
+  const config = { rootDomain: 'rsvpstudio.app' }
   it('qualquer outro host é um domínio personalizado; /api é partilhado', () => {
     expect(resolveRequest('teresaepaulo.pt', '/', config)).toEqual({
       type: 'custom-domain',

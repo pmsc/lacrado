@@ -95,10 +95,10 @@ test.describe('Pedido de proposta', () => {
     await page.getByLabel(/^Tipo de evento/).selectOption('casamento')
     await page.getByLabel(/^Data do evento/).fill('2027-09-18')
     await page.getByLabel('Mensagem').fill('Casamento para 120 pessoas em Sintra.')
-    await page.getByLabel(/Aceito que a Lacrado/).check()
+    await page.getByLabel(/Aceito que o RSVP Studio/).check()
     await page.waitForTimeout(3_200)
     await page.getByRole('button', { name: 'Enviar pedido' }).click()
-    await expect(page.getByRole('status')).toContainText('Está lacrado.')
+    await expect(page.getByRole('status')).toContainText('Pedido recebido.')
 
     // Email ao owner (Mailpit).
     await expect

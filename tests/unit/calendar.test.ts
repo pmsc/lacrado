@@ -4,7 +4,7 @@ import { buildIcs, googleCalendarUrl } from '@/lib/calendar/ics'
 import { googleMapsUrl, osmEmbedUrl, wazeUrl } from '@/lib/maps'
 
 const event = {
-  uid: 'abc@lacrado.pt',
+  uid: 'abc@rsvpstudio.app',
   title: 'Inês & Duarte',
   location: 'Capela, Sintra; Portugal',
   start: new Date('2027-09-18T15:00:00Z'),

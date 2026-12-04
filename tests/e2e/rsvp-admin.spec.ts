@@ -66,13 +66,13 @@ test.describe('convidado (telemóvel)', () => {
     await form.getByLabel(/Aceito que os anfitriões/).check()
     await waitAntiSpam(page)
     await form.getByRole('button', { name: 'Enviar resposta' }).click()
-    await expect(page.getByText('Está lacrado.')).toBeVisible()
+    await expect(page.getByText('RSVP enviado.')).toBeVisible()
     editUrl =
       (await page.getByRole('link', { name: 'Alterar a resposta' }).getAttribute('href')) ?? ''
     expect(editUrl).toMatch(/\/c\/rsvp-teste\/resposta\/[\w-]{40,}$/)
 
     // Emails: confirmação ao convidado (com o link) e aviso ao anfitrião.
-    const confirmation = await mailTo(GUEST_EMAIL, /^Está lacrado/)
+    const confirmation = await mailTo(GUEST_EMAIL, /^RSVP recebido/)
     expect(confirmation.Text).toContain(editUrl)
     expect(confirmation.Text).toContain('Sem lactose')
     const notice = await mailTo(HOST, /^Nova resposta: Marta Convidada/)
@@ -85,7 +85,7 @@ test.describe('convidado (telemóvel)', () => {
     await page.getByLabel(/Número de pessoas/).fill('3')
     await waitAntiSpam(page)
     await page.getByRole('button', { name: 'Guardar alterações' }).click()
-    await expect(page.getByText('Resposta atualizada')).toBeVisible()
+    await expect(page.getByText('RSVP atualizado.')).toBeVisible()
   })
 
   test('link de edição inválido e respostas fechadas', async ({ page }) => {
